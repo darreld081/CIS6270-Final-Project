@@ -5,11 +5,13 @@ Inference-time joint-jump sampling for masked Discrete Flow Matching (DFM) on 20
 ## Repository Structure
 
 ```text
-├── checkpoints/                 # Frozen Stage 1 base denoiser and FBD embedder
+├── checkpoints/                 # Frozen base denoiser and FBD embedder
 ├── data/raw/                    # DNA-Diffusion DHS table (dhs.txt)
 ├── papers/                      # Project outline PDF
 ├── scripts/
-│   └── train_base.py            # Validation-selected base DFM training script
+│   ├── train_base.py                    # Validation-selected base DFM training
+│   ├── run_baselines_and_ablation.py    # Pilot gamma sweep, baselines, 2x2 ablation
+│   └── run_policy_and_eval.py           # Equal-budget policy selection & final test eval
 ├── src/dfm/
 │   ├── alphabet.py              # A/C/G/T/M vocabulary, revcomp, canonical keys
 │   ├── data.py                  # K562 filtering, leak-free splits, manifest
@@ -17,15 +19,19 @@ Inference-time joint-jump sampling for masked Discrete Flow Matching (DFM) on 20
 │   ├── model.py                 # Dilated residual CNN denoiser (5 in, 4 out)
 │   ├── module.py                # MaskedDFM PyTorch Lightning module
 │   ├── sampler.py               # Unguided Euler DFM sampler
+│   ├── motif.py                 # MotifSpec, hit rates, outside & spanning k-mer JSD
+│   ├── guided_sampler.py        # Overwrite, clamp, 2x2 joint-jump sampler, exact kernels
+│   ├── policies.py              # Sandboxed AST policies, constant/hand/searched/LLM loaders
+│   ├── experiment.py            # Multi-seed runner, aggregation, bootstrap CIs
 │   ├── metrics.py               # GC content, k-mer JSD, diversity, memorization
-│   └── fbd.py                   # 4-cell-line CNN embedder & Fréchet Biological Distance
-├── tests/                       # Stage 1 unit and correctness tests
+│   └── fbd.py                   # 4-cell-line CNN embedder, FBD, K562 probability
+├── tests/                       # Stage 1 + Stage 2 unit, kernel, and policy tests
 └── masked_dfm_unguided.ipynb    # Stage 1 exploratory notebook
 ```
 
 ## Setup
 
-Python 3.11+ is required. Using `uv` or `pip`:
+Python 3.11+ is required:
 
 ```bash
 pip install -e ".[dev]"
@@ -37,17 +43,57 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-The test suite verifies vocabulary round-trips, zero canonical reverse-complement leakage across `train`/`val`/`test`, mask-path marginal probabilities and masked cross-entropy, model shapes and logit centering, empirical mask-survival consistency ($\Pr(X_{k,i} = \mathtt{M}) = 1 - t_k$), metrics, and loading of the committed checkpoints.
+Covers vocabulary round-trips, leak-free canonical data splits, mask-path probabilities and masked cross-entropy, CNN shapes and logit centering, empirical mask survival ($\Pr(X_{k,i}=\mathtt{M}) = 1 - t_k$), exact 2-site and 3-site transition-kernel enumeration (Appendix A.2), $|B|=1$ rate preservation ($\rho=0$ fallback), irreversible mismatch fallback ($r=w=0$), overwrite invariance, sandboxed policy AST validation, and checkpoint smoke tests.
 
-## Training a Base Denoiser (Validation-Selected)
+## Reproducing Experiments
 
-The training script selects the best checkpoint by validation masked cross-entropy on `chr2` (`val_loss`), keeps `chr1` strictly held out for final test evaluation, and writes `manifest.json` and `run_config.json` alongside `best.ckpt`:
+### 1. Train Validation-Selected Base Denoisers (Multi-Seed)
+
+Selects `best.ckpt` by validation masked cross-entropy on `chr2` (`val_loss`), keeping `chr1` strictly held out:
 
 ```bash
 python scripts/train_base.py --seed 0 --epochs 200 --out-dir runs/base_seed0
+python scripts/train_base.py --seed 1 --epochs 200 --out-dir runs/base_seed1
+python scripts/train_base.py --seed 2 --epochs 200 --out-dir runs/base_seed2
 ```
 
-For multi-seed denoiser confirmation, repeat with `--seed 1`, `--seed 2`, etc.
+### 2. Pilot $\gamma$ Sweep, Baselines, and 2×2 Timing-by-Value Ablation (Validation `chr2`)
+
+```bash
+# Sweep guidance strength gamma on chr2 (val)
+python scripts/run_baselines_and_ablation.py --mode gamma_sweep \
+    --checkpoint runs/base_seed0/best.ckpt --out-dir runs/val_gamma_sweep
+
+# Establish baselines (unguided, overwrite, clamp, ind. guidance) + full 2x2 ablation on chr2
+python scripts/run_baselines_and_ablation.py --mode baselines_and_ablation \
+    --checkpoint runs/base_seed0/best.ckpt --gamma 5000 --num-samples 512 \
+    --seeds 0 1 2 --out-dir runs/val_ablation
+```
+
+This also writes `llm_prompt_with_excerpts.txt` and `llm_prompt_no_excerpts.txt` for offline LLM candidate generation.
+
+### 3. Equal-Budget Policy Selection (Validation `chr2`)
+
+Compares constant, hand-written, simple searched, and offline LLM-proposed rules under equal validation budgets (`--budget 8`) and freezes `selected_policies.json`:
+
+```bash
+python scripts/run_policy_and_eval.py --mode select_policies \
+    --checkpoint runs/base_seed0/best.ckpt --gamma 5000 --steps 128 \
+    --num-samples 512 --seeds 0 1 2 --budget 8 \
+    --llm-with-excerpts runs/llm_with_excerpts.json \
+    --llm-no-excerpts runs/llm_no_excerpts.json \
+    --out-dir runs/val_policy_selection
+```
+
+### 4. Frozen Final Evaluation (Test `chr1`, Second Budget $K$, Held-Out Motifs, Multi-Seed Denoisers)
+
+```bash
+python scripts/run_policy_and_eval.py --mode evaluate_final \
+    --checkpoints runs/base_seed0/best.ckpt runs/base_seed1/best.ckpt runs/base_seed2/best.ckpt \
+    --selected-policies runs/val_policy_selection/selected_policies.json \
+    --gamma 5000 --steps 128 --second-steps 32 --held-out-motifs \
+    --num-samples 1024 --seeds 0 1 2 --out-dir runs/final_test_eval
+```
 
 ## Upstream Attributions
 
