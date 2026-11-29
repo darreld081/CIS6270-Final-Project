@@ -1,0 +1,33 @@
+{
+  "gamma": 20000.0,
+  "steps": 32,
+  "budget_per_family": 8,
+  "max_ast_nodes": 40,
+  "winners": {
+    "constant": {
+      "name": "const_0.00",
+      "expr": "0.0",
+      "feasible": true
+    },
+    "hand_written": {
+      "name": "hw_late_rescue",
+      "expr": "0.25 if t < 0.35 else (1.0 if (m1 + m2) >= 2 else 0.0)",
+      "feasible": true
+    },
+    "searched": {
+      "name": "search_2",
+      "expr": "0.82 if (r >= 0.00155 and m1 > 0 and m2 > 0) else 0.37",
+      "feasible": true
+    },
+    "llm_with_excerpts": {
+      "name": "llm_6",
+      "expr": "0.9 if m1 + m2 <= 3 else 0.25",
+      "feasible": true
+    },
+    "llm_no_excerpts": {
+      "name": "llm_1",
+      "expr": "0.5",
+      "feasible": true
+    }
+  }
+}

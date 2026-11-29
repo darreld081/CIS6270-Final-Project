@@ -1,0 +1,26 @@
+{
+  "source_url": "https://raw.githubusercontent.com/pinellolab/DNA-Diffusion/main/data/K562_hESCT0_HepG2_GM12878_12k_sequences_per_group.txt",
+  "raw_sha256": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+  "cell_tag": "K562_ENCLB843GMH",
+  "seq_length": 200,
+  "test_chromosomes": [
+    "chr1"
+  ],
+  "val_chromosomes": [
+    "chr2"
+  ],
+  "counts": {
+    "raw_rows": 47872,
+    "cell_tag_rows": 11968,
+    "valid_rows": 11968,
+    "dropped_invalid": 0,
+    "dedup_rows": 11968,
+    "dropped_duplicates_or_revcomp": 0,
+    "cross_split_groups_reassigned": 0
+  },
+  "split_sizes": {
+    "train": 9769,
+    "val": 878,
+    "test": 1321
+  }
+}

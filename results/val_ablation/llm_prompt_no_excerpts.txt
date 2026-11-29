@@ -1,0 +1,60 @@
+You are designing coupling policies rho(t, m1, m2, r) in [0, 1] for a masked Discrete Flow Matching (DFM) DNA sampler.
+
+Target motif: half1=CTG (len 3), spacer=9 bp, half2=GATA (len 4), start=92 on length-200 K562 DNA.
+
+Role of rho: at each step with >=2 masked motif positions and no visible mismatch (r > 0), with probability rho all remaining masked motif positions share one Bernoulli(d_k) reveal coin; with probability 1 - rho they reveal independently. Per-site mask survival 1 - t_k is preserved.
+
+Validation summaries from unguided, independent guidance, clamp, and overwrite baselines:
+
+{
+  "unguided": {
+    "hit_rate_mean": 0.0006510416666666666,
+    "half1_hit_rate_mean": 0.026692708333333332,
+    "half2_hit_rate_mean": 0.00390625,
+    "outside_4mer_jsd": 0.0014201177676978233,
+    "spanning_4mer_jsd": 0.007904673188799562,
+    "fbd_mean": 0.7687064510111128,
+    "diversity_mean": 0.7498987333333332,
+    "ever_mismatched_mean": null,
+    "ms_per_seq_mean": 14.84173813020817
+  },
+  "overwrite": {
+    "hit_rate_mean": 1.0,
+    "half1_hit_rate_mean": 1.0,
+    "half2_hit_rate_mean": 1.0,
+    "outside_4mer_jsd": 0.0014201177676978233,
+    "spanning_4mer_jsd": 0.11442712356865314,
+    "fbd_mean": 0.2503631822786403,
+    "diversity_mean": 0.7236267999999999,
+    "ever_mismatched_mean": null,
+    "ms_per_seq_mean": 14.841941912109155
+  },
+  "clamp": {
+    "hit_rate_mean": 1.0,
+    "half1_hit_rate_mean": 1.0,
+    "half2_hit_rate_mean": 1.0,
+    "outside_4mer_jsd": 0.0012272813325907557,
+    "spanning_4mer_jsd": 0.11519616975565716,
+    "fbd_mean": 2.0978296871766218,
+    "diversity_mean": 0.7206035666666667,
+    "ever_mismatched_mean": 0.0,
+    "ms_per_seq_mean": 14.795153916015972
+  },
+  "ind_qi": {
+    "hit_rate_mean": 0.22265625,
+    "half1_hit_rate_mean": 0.23697916666666666,
+    "half2_hit_rate_mean": 0.2265625,
+    "outside_4mer_jsd": 0.0013524253277733284,
+    "spanning_4mer_jsd": 0.013797632040968686,
+    "fbd_mean": 0.42120916960826094,
+    "diversity_mean": 0.7482185666666666,
+    "ever_mismatched_mean": 0.77734375,
+    "ms_per_seq_mean": 15.154058348307112
+  }
+}
+
+Propose exactly 8 diverse candidate rules as a JSON object:
+
+{"model": "<model-name>", "include_excerpts": false, "candidates": [{"name": "llm_0", "expr": "<expression>", "rationale": "<brief>"}]}
+
+STRICT RULES for each expr: single Python expression using ONLY variables ['m1', 'm2', 'r', 't'], numeric constants, +, -, *, /, **, comparisons, and/or/not, inline `a if cond else b`, and functions ['abs', 'clip', 'exp', 'log', 'max', 'min', 'sqrt', 'where']. Maximum 40 AST nodes. Return values in [0, 1]. Invalid expressions are rejected and still count against the budget.
