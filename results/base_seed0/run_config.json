@@ -1,0 +1,33 @@
+{
+  "git_commit": "bdf997f359aa28691b9a1a610e78b208ded817ea",
+  "seed": 0,
+  "val_seed": 0,
+  "epochs": 200,
+  "max_steps": -1,
+  "batch_size": 256,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "embed_dim": 256,
+  "hidden_dim": 256,
+  "kernel_size": 9,
+  "dilations": [
+    1,
+    1,
+    4,
+    16,
+    64
+  ],
+  "center_logits": true,
+  "precision": "bf16-mixed",
+  "device": "NVIDIA L4",
+  "elapsed_seconds": 512.64,
+  "best_val_loss": 1.3067660331726074,
+  "best_checkpoint": "/content/CIS6270-Final-Project/runs/base_seed0/best.ckpt",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "pytorch_lightning": "2.6.6",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  }
+}

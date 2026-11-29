@@ -1,0 +1,46 @@
+{
+  "model": "GPT-6.2",
+  "include_excerpts": false,
+  "candidates": [
+    {
+      "name": "llm_0",
+      "expr": "1.0",
+      "rationale": "Maximal coupling baseline. Tests whether eliminating partial motif reveals improves joint hit rate without substantially degrading distributional fidelity."
+    },
+    {
+      "name": "llm_1",
+      "expr": "0.5",
+      "rationale": "Constant moderate coupling. Balances coordinated motif completion against independent sampling flexibility, targeting a favorable hit-rate and diversity trade-off."
+    },
+    {
+      "name": "llm_2",
+      "expr": "(1-t)**2",
+      "rationale": "Front-loaded coupling. Suppresses early partial motif reveals while progressively restoring independent behavior as the surrounding sequence becomes established."
+    },
+    {
+      "name": "llm_3",
+      "expr": "t**2",
+      "rationale": "Back-loaded coupling. Preserves early sampling flexibility and increasingly coordinates remaining motif reveals when more contextual information is available."
+    },
+    {
+      "name": "llm_4",
+      "expr": "4*t*(1-t)",
+      "rationale": "Mid-trajectory coupling. Concentrates coordination at intermediate denoising stages while retaining predominantly independent reveals near both temporal endpoints."
+    },
+    {
+      "name": "llm_5",
+      "expr": "clip((m1+m2-1)/6,0,1)",
+      "rationale": "Mask-count-adaptive coupling. Maximizes coordination when all seven motif positions remain masked and reduces coupling as the remaining joint completion problem becomes smaller."
+    },
+    {
+      "name": "llm_6",
+      "expr": "0.9 if m1>0 and m2>0 else 0.1",
+      "rationale": "Cross-half-aware coupling. Strongly coordinates reveals while both half-sites remain incomplete, then favors independent refinement within the remaining half-site."
+    },
+    {
+      "name": "llm_7",
+      "expr": "0.15+0.85/(1+abs(r))",
+      "rationale": "Residual-score-adaptive coupling. Tests stronger coordination at small positive r and weaker coordination at larger r, without assuming r is normalized or imposing a hard threshold."
+    }
+  ]
+}

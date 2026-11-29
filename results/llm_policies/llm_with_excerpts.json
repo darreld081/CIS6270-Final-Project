@@ -1,0 +1,46 @@
+{
+  "model": "GPT-6.2",
+  "include_excerpts": true,
+  "candidates": [
+    {
+      "name": "llm_0",
+      "expr": "0.8 if r > 0 and m1 + m2 >= 2 else 0",
+      "rationale": "Strong constant coupling on eligible states. Tests whether coordinated revelation alone improves composite motif satisfaction without temporal scheduling."
+    },
+    {
+      "name": "llm_1",
+      "expr": "clip((t - 0.15) / 0.5, 0, 1)",
+      "rationale": "Delayed increasing coupling. Allows early flanking context accumulation before progressively favoring coordinated motif completion."
+    },
+    {
+      "name": "llm_2",
+      "expr": "0.05 + 0.95 * (1 - t) ** 2",
+      "rationale": "Early protective coupling. Reduces fragmented early revelation when irreversible mismatches are particularly consequential, then relaxes coupling as context develops."
+    },
+    {
+      "name": "llm_3",
+      "expr": "0.15 + 0.85 * exp(-((t - 0.55) / 0.24) ** 2)",
+      "rationale": "Mid-trajectory Gaussian coupling. Concentrates synchronization around an intermediate context-rich stage while avoiding sustained maximal coupling."
+    },
+    {
+      "name": "llm_4",
+      "expr": "0.95 if m1 > 0 and m2 > 0 else 0.15",
+      "rationale": "Cross-half coordination. Strongly couples unresolved CTG and GATA positions while both binding halves remain incomplete, relaxing once either half is satisfied."
+    },
+    {
+      "name": "llm_5",
+      "expr": "min(0.95, 0.12 + 0.12 * (m1 + m2))",
+      "rationale": "Mask-count-adaptive coupling. Prioritizes synchronization when many unresolved positions create more opportunities for fragmented revelation."
+    },
+    {
+      "name": "llm_6",
+      "expr": "0.9 if m1 + m2 <= 3 else 0.25",
+      "rationale": "Late-state completion strategy. Preserves substantial independence during initial motif formation but strongly couples the final unresolved positions."
+    },
+    {
+      "name": "llm_7",
+      "expr": "clip(0.15 + 0.65 * t + 0.3 * min(m1 / 3, m2 / 4), 0, 1)",
+      "rationale": "Joint temporal and half-site occupancy policy. Increases coupling with context maturity and simultaneous unresolved fractions in both halves. Seeks improved hit rates while retaining the favorable spanning-4mer JSD and diversity of independent guidance. Coefficients are heuristic and require validation."
+    }
+  ]
+}

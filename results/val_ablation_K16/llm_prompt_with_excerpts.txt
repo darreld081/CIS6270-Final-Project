@@ -1,0 +1,62 @@
+You are designing coupling policies rho(t, m1, m2, r) in [0, 1] for a masked Discrete Flow Matching (DFM) DNA sampler.
+
+Target motif: half1=CTG (len 3), spacer=9 bp, half2=GATA (len 4), start=92 on length-200 K562 DNA.
+
+Role of rho: at each step with >=2 masked motif positions and no visible mismatch (r > 0), with probability rho all remaining masked motif positions share one Bernoulli(d_k) reveal coin; with probability 1 - rho they reveal independently. Per-site mask survival 1 - t_k is preserved.
+
+Source excerpt (Kassouf et al., Genome Research 2010, erythroid TAL1 targets): A composite E-box/GATA motif consisting of a short half-site (CTG, 3 bp) separated by a 9-bp unconstrained spacer from a GATA core (GATA, 4 bp) defines a coordinated two-half binding pattern. Because both halves must be satisfied at exact spacing while sitting inside accessible regulatory chromatin (200-bp K562 DHS DNA), revealing motif positions asynchronously risks early irreversible base mismatches, whereas revealing all motif sites too early at t~0 denies the denoiser flanking context needed for natural motif-flank integration.
+
+Validation summaries from unguided, independent guidance, clamp, and overwrite baselines:
+
+{
+  "unguided": {
+    "hit_rate_mean": 0.0,
+    "half1_hit_rate_mean": 0.0234375,
+    "half2_hit_rate_mean": 0.0026041666666666665,
+    "outside_4mer_jsd": 0.002071750065203787,
+    "spanning_4mer_jsd": 0.007884316156560245,
+    "fbd_mean": 1.138858505205467,
+    "diversity_mean": 0.7497790666666666,
+    "ever_mismatched_mean": null,
+    "ms_per_seq_mean": 2.1721721621101864
+  },
+  "overwrite": {
+    "hit_rate_mean": 1.0,
+    "half1_hit_rate_mean": 1.0,
+    "half2_hit_rate_mean": 1.0,
+    "outside_4mer_jsd": 0.002071750065203787,
+    "spanning_4mer_jsd": 0.11156566067786171,
+    "fbd_mean": 0.2005932571803465,
+    "diversity_mean": 0.7235472000000001,
+    "ever_mismatched_mean": null,
+    "ms_per_seq_mean": 2.17239839192788
+  },
+  "clamp": {
+    "hit_rate_mean": 1.0,
+    "half1_hit_rate_mean": 1.0,
+    "half2_hit_rate_mean": 1.0,
+    "outside_4mer_jsd": 0.0015695678296159088,
+    "spanning_4mer_jsd": 0.11327357754754201,
+    "fbd_mean": 1.8341852823019902,
+    "diversity_mean": 0.7208523333333333,
+    "ever_mismatched_mean": 0.0,
+    "ms_per_seq_mean": 1.8521152636719052
+  },
+  "ind_qi": {
+    "hit_rate_mean": 0.4446614583333333,
+    "half1_hit_rate_mean": 0.4641927083333333,
+    "half2_hit_rate_mean": 0.447265625,
+    "outside_4mer_jsd": 0.001858606730545746,
+    "spanning_4mer_jsd": 0.03208802675013774,
+    "fbd_mean": 0.3368612639356054,
+    "diversity_mean": 0.7439823666666666,
+    "ever_mismatched_mean": 0.5553385416666666,
+    "ms_per_seq_mean": 1.8812534707031148
+  }
+}
+
+Propose exactly 8 diverse candidate rules as a JSON object:
+
+{"model": "<model-name>", "include_excerpts": true, "candidates": [{"name": "llm_0", "expr": "<expression>", "rationale": "<brief>"}]}
+
+STRICT RULES for each expr: single Python expression using ONLY variables ['m1', 'm2', 'r', 't'], numeric constants, +, -, *, /, **, comparisons, and/or/not, inline `a if cond else b`, and functions ['abs', 'clip', 'exp', 'log', 'max', 'min', 'sqrt', 'where']. Maximum 40 AST nodes. Return values in [0, 1]. Invalid expressions are rejected and still count against the budget.
