@@ -12,6 +12,7 @@ sequence.
 
 from __future__ import annotations
 
+import hashlib
 import urllib.request
 from pathlib import Path
 
@@ -28,8 +29,10 @@ __all__ = [
     "VAL_CHROMOSOMES",
     "SPLITS",
     "download",
+    "file_sha256",
     "load_table",
     "build_splits",
+    "build_splits_with_manifest",
     "CELL_TAGS",
     "build_labeled_splits",
 ]
@@ -80,6 +83,15 @@ def download(raw_dir: Path | str, url: str = SOURCE_URL, force: bool = False) ->
     return destination
 
 
+def file_sha256(path: Path | str) -> str:
+    """Compute the SHA-256 hex digest of a file for reproducibility manifests."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        while chunk := handle.read(1 << 20):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def load_table(path: Path | str) -> pd.DataFrame:
     """Read the raw table, keeping only the columns we use."""
     frame = pd.read_csv(path, sep="\t", usecols=USED_COLUMNS, dtype=str)
@@ -97,24 +109,24 @@ def _assign_split(chromosome: str) -> str:
     return "train"
 
 
-def build_splits(
+def build_splits_with_manifest(
     frame: pd.DataFrame,
     cell_tag: str = K562_TAG,
     seq_length: int = SEQ_LENGTH,
-) -> dict[str, np.ndarray]:
-    """Filter, group, split, and encode.
-
-    Returns a dict mapping each split name to an ``int8[N, seq_length]`` array
-    of token ids.
-    """
+    raw_path: Path | str | None = None,
+) -> tuple[dict[str, np.ndarray], dict]:
+    """Filter, group, split, and encode, also returning a reproducibility manifest."""
+    raw_rows = int(len(frame))
     frame = frame[frame["TAG"] == cell_tag].copy()
     if frame.empty:
         raise ValueError(f"no rows with TAG == {cell_tag!r}")
+    cell_tag_rows = int(len(frame))
 
     frame["sequence"] = frame["sequence"].str.upper()
     frame = frame[frame["sequence"].map(lambda s: is_valid(s, length=seq_length))].copy()
     if frame.empty:
         raise ValueError("every row was dropped by the validity filter")
+    valid_rows = int(len(frame))
 
     # Group exact duplicates together with reverse-complement pairs.
     frame["canonical"] = frame["sequence"].map(canonical)
@@ -126,17 +138,57 @@ def build_splits(
     frame["group_split"] = (
         priority.groupby(frame["canonical"]).transform("min").map(_PRIORITY_SPLIT)
     )
+    cross_split_groups = int(
+        (frame.groupby("canonical")["split"].nunique() > 1).sum()
+    )
 
     # One representative per group: first occurrence in file order, which keeps
     # the observed reference strand rather than flipping to the canonical one.
     frame = frame.drop_duplicates(subset="canonical", keep="first")
+    dedup_rows = int(len(frame))
 
-    return {
+    splits = {
         name: encode_many(
             frame.loc[frame["group_split"] == name, "sequence"].tolist(), length=seq_length
         )
         for name in SPLITS
     }
+
+    manifest: dict = {
+        "source_url": SOURCE_URL,
+        "raw_sha256": file_sha256(raw_path) if raw_path is not None else None,
+        "cell_tag": cell_tag,
+        "seq_length": int(seq_length),
+        "test_chromosomes": list(TEST_CHROMOSOMES),
+        "val_chromosomes": list(VAL_CHROMOSOMES),
+        "counts": {
+            "raw_rows": raw_rows,
+            "cell_tag_rows": cell_tag_rows,
+            "valid_rows": valid_rows,
+            "dropped_invalid": cell_tag_rows - valid_rows,
+            "dedup_rows": dedup_rows,
+            "dropped_duplicates_or_revcomp": valid_rows - dedup_rows,
+            "cross_split_groups_reassigned": cross_split_groups,
+        },
+        "split_sizes": {name: int(len(splits[name])) for name in SPLITS},
+    }
+    return splits, manifest
+
+
+def build_splits(
+    frame: pd.DataFrame,
+    cell_tag: str = K562_TAG,
+    seq_length: int = SEQ_LENGTH,
+) -> dict[str, np.ndarray]:
+    """Filter, group, split, and encode.
+
+    Returns a dict mapping each split name to an ``int8[N, seq_length]`` array
+    of token ids.
+    """
+    splits, _ = build_splits_with_manifest(
+        frame, cell_tag=cell_tag, seq_length=seq_length
+    )
+    return splits
 
 
 def build_labeled_splits(
