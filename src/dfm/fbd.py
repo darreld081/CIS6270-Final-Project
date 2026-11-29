@@ -21,20 +21,23 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .alphabet import NUM_BASES
-from .data import CELL_TAGS
+from .data import CELL_TAGS, K562_TAG
 from .metrics import frechet_distance
 
 __all__ = [
     "EMBED_DIM",
+    "K562_CLASS_INDEX",
     "CellTypeCNN",
     "train_classifier",
     "save_classifier",
     "load_classifier",
     "embed",
+    "k562_probability",
     "fbd",
 ]
 
 EMBED_DIM = 128
+K562_CLASS_INDEX = CELL_TAGS.index(K562_TAG)
 
 
 class CellTypeCNN(nn.Module):
@@ -156,6 +159,25 @@ def embed(model: CellTypeCNN, sequences: np.ndarray, batch_size: int = 512,
     for i in range(0, len(sequences), batch_size):
         xb = torch.from_numpy(sequences[i:i + batch_size]).long().to(device)
         out.append(model.embed(xb).float().cpu().numpy())
+    return np.concatenate(out)
+
+
+@torch.no_grad()
+def k562_probability(
+    model: CellTypeCNN,
+    sequences: np.ndarray,
+    batch_size: int = 512,
+    device: str = "cpu",
+    class_index: int = K562_CLASS_INDEX,
+) -> np.ndarray:
+    """Predicted cell-type probability for K562, shape ``(N,)`` in ``[0, 1]``."""
+    model.eval()
+    sequences = np.asarray(sequences)
+    out = []
+    for i in range(0, len(sequences), batch_size):
+        xb = torch.from_numpy(sequences[i:i + batch_size]).long().to(device)
+        probs = F.softmax(model(xb), dim=-1)[:, class_index]
+        out.append(probs.float().cpu().numpy())
     return np.concatenate(out)
 
 
