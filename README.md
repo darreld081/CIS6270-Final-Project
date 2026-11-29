@@ -5,13 +5,15 @@ Inference-time joint-jump sampling for masked Discrete Flow Matching (DFM) on 20
 ## Repository Structure
 
 ```text
-├── checkpoints/                 # Frozen base denoiser and FBD embedder
+├── checkpoints/                 # Frozen Stage 1 base denoiser and FBD embedder
 ├── data/raw/                    # DNA-Diffusion DHS table (dhs.txt)
 ├── papers/                      # Project outline PDF
+├── results/                     # Saved JSON logs, LLM prompts/rules, tables.tex, figures/
 ├── scripts/
 │   ├── train_base.py                    # Validation-selected base DFM training
 │   ├── run_baselines_and_ablation.py    # Pilot gamma sweep, baselines, 2x2 ablation
-│   └── run_policy_and_eval.py           # Equal-budget policy selection & final test eval
+│   ├── run_policy_and_eval.py           # Equal-budget policy selection & final test eval
+│   └── make_figures_and_tables.py       # Regenerate all paper figures & LaTeX tables
 ├── src/dfm/
 │   ├── alphabet.py              # A/C/G/T/M vocabulary, revcomp, canonical keys
 │   ├── data.py                  # K562 filtering, leak-free splits, manifest
@@ -26,6 +28,8 @@ Inference-time joint-jump sampling for masked Discrete Flow Matching (DFM) on 20
 │   ├── metrics.py               # GC content, k-mer JSD, diversity, memorization
 │   └── fbd.py                   # 4-cell-line CNN embedder, FBD, K562 probability
 ├── tests/                       # Stage 1 + Stage 2 unit, kernel, and policy tests
+├── reproduce_experiments.ipynb  # Clean, token-free end-to-end reproduction notebook
+├── colab_experiments.ipynb      # Executed Colab L4 experiment log
 └── masked_dfm_unguided.ipynb    # Stage 1 exploratory notebook
 ```
 
@@ -87,13 +91,23 @@ python scripts/run_policy_and_eval.py --mode select_policies \
 
 ### 4. Frozen Final Evaluation (Test `chr1`, Second Budget $K$, Held-Out Motifs, Multi-Seed Denoisers)
 
+The three validation-selected base denoiser checkpoints (`base_seed0/1/2/best.ckpt`) are hosted publicly on Hugging Face at [imperorrp/cis6270-dfm-checkpoints](https://huggingface.co/imperorrp/cis6270-dfm-checkpoints) (no token required for download; see `reproduce_experiments.ipynb`).
+
 ```bash
 python scripts/run_policy_and_eval.py --mode evaluate_final \
     --checkpoints runs/base_seed0/best.ckpt runs/base_seed1/best.ckpt runs/base_seed2/best.ckpt \
-    --selected-policies runs/val_policy_selection/selected_policies.json \
-    --gamma 5000 --steps 128 --second-steps 32 --held-out-motifs \
+    --selected-policies results/val_policy_selection/selected_policies.json \
+    --gamma 20000 --steps 32 --second-steps 16 --held-out-motifs \
     --num-samples 1024 --seeds 0 1 2 --out-dir runs/final_test_eval
 ```
+
+### 5. Regenerate All Figures and LaTeX Tables (CPU, ~2 seconds)
+
+```bash
+python scripts/make_figures_and_tables.py --results-dir results
+```
+
+Writes `results/figures/fig{1..4}_*.{pdf,png}` and `results/tables.tex` directly from the saved JSON logs in `results/`.
 
 ## Upstream Attributions
 

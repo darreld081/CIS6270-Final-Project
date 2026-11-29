@@ -17,6 +17,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest",
+    "matplotlib",
+    "huggingface_hub",
 ]
 
 [tool.setuptools.packages.find]
