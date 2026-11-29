@@ -32,6 +32,7 @@ class MaskedDFM(pl.LightningModule):
         eps: float = 1e-8,
         warmup_frac: float = 0.1,
         min_lr_scale: float = 0.1,
+        val_seed: int = 0,
     ):
         super().__init__()
         self.save_hyperparameters()
@@ -58,6 +59,24 @@ class MaskedDFM(pl.LightningModule):
             loss,
             prog_bar=True,
             on_step=True,
+            on_epoch=True,
+            batch_size=x_1.shape[0],
+        )
+        return loss
+
+    def validation_step(self, batch, batch_idx: int) -> Tensor:
+        x_1 = as_ids(batch)
+        val_seed = int(self.hparams.get("val_seed", 0))
+        generator = torch.Generator(device=x_1.device)
+        generator.manual_seed(val_seed + batch_idx)
+        t = sample_t(x_1.shape[0], device=x_1.device, generator=generator)
+        x_t = sample_x_t(x_1, t, generator=generator)
+        loss = masked_cross_entropy(self.model(x_t, t), x_1, x_t)
+        self.log(
+            "val_loss",
+            loss,
+            prog_bar=True,
+            on_step=False,
             on_epoch=True,
             batch_size=x_1.shape[0],
         )
