@@ -13,6 +13,7 @@ from torch import nn
 from .data import build_splits_with_manifest, download, load_table
 from .fbd import CellTypeCNN, load_classifier
 from .guided_sampler import (
+    ControlPolicyFn,
     PolicyFn,
     TimingMode,
     ValueMode,
@@ -31,6 +32,7 @@ __all__ = [
     "paired_bootstrap_diff_ci",
     "run_method_seeds",
     "format_summary_markdown",
+    "benchmark_method",
 ]
 
 
@@ -104,6 +106,14 @@ def aggregate_run_metrics(
         "ms_per_seq_mean": ms_m,
         "ms_per_seq_std": ms_s,
     }
+    # Derived GC errors have a meaningful direction; raw GC mean does not.
+    for raw, name in (("gc_abs_difference", "gc_abs_difference"),
+                      ("gc_std_ratio", "gc_std_ratio_error")):
+        if all(raw in r for r in per_run):
+            vals = [abs(r[raw] - 1.0) if raw == "gc_std_ratio" else r[raw] for r in per_run]
+            summary[f"{name}_mean"], summary[f"{name}_std"] = _mean_std(vals)
+    if all("valid" in r for r in per_run):
+        summary["valid_fraction"] = float(np.mean([bool(r["valid"]) for r in per_run]))
 
     if "memorization_fraction" in per_run[0]:
         mem_m, mem_s = _mean_std([r["memorization_fraction"] for r in per_run])
@@ -160,6 +170,54 @@ def paired_bootstrap_diff_ci(
     return {"diff": point, "ci_low": lo, "ci_high": hi}
 
 
+def benchmark_method(method: str, model: nn.Module, spec: MotifSpec, *,
+                     num_samples: int, num_steps: int, batch_size: int,
+                     seed: int, device: str, gamma: float = 0.0,
+                     timing: TimingMode = "independent", value: ValueMode = "independent",
+                     policy: PolicyFn | None = None, repeats: int = 3,
+                     control_policy: ControlPolicyFn | None = None,
+                     gamma_max: float = 250000.0) -> list[float]:
+    """One warmup plus repeated, synchronized inference-only timings in ms/seq.
+
+    Every method uses the same repeat count, sample count, and model-call budget.
+    Metrics, trajectory diagnostics, and file writes are outside the timed region.
+    Overwrite includes the cost of generating its unconditional starting sequences.
+    """
+    if repeats < 3:
+        raise ValueError("runtime comparisons require at least three timed repeats")
+    if control_policy is not None and (method != "motif_dfm" or policy is not None):
+        raise ValueError("control_policy requires motif_dfm and may not be combined with policy")
+    kwargs = dict(num_samples=num_samples, num_steps=num_steps,
+                  batch_size=batch_size, device=device, seed=seed)
+
+    def generate():
+        if method in ("unguided", "overwrite"):
+            seqs = sample_unguided(model, seq_length=spec.seq_length, **kwargs)
+            return apply_overwrite(seqs, spec) if method == "overwrite" else seqs
+        if method == "clamp":
+            return sample_clamp(model, spec=spec, return_diagnostics=False, **kwargs)
+        if method == "motif_dfm":
+            return sample_motif_dfm(model, spec=spec, gamma=gamma, timing=timing,
+                                    value=value, policy=policy, control_policy=control_policy,
+                                    gamma_max=gamma_max, return_diagnostics=False, **kwargs)
+        raise ValueError(f"unknown method: {method}")
+
+    def synchronize():
+        if str(device).startswith("cuda"):
+            torch.cuda.synchronize(device)
+
+    generate()
+    synchronize()
+    measurements = []
+    for _ in range(repeats):
+        synchronize()
+        start = time.perf_counter()
+        generate()
+        synchronize()
+        measurements.append(1000 * (time.perf_counter() - start) / num_samples)
+    return measurements
+
+
 def run_method_seeds(
     method: str,
     model: nn.Module,
@@ -181,6 +239,8 @@ def run_method_seeds(
     num_pairs: int = 50_000,
     precomputed_unguided: dict[int, tuple[np.ndarray, float]] | None = None,
     return_sequences: bool = False,
+    control_policy: ControlPolicyFn | None = None,
+    gamma_max: float = 250000.0,
 ) -> dict[str, Any]:
     """Run one sampler configuration across independent seeds and aggregate metrics.
 
@@ -191,6 +251,8 @@ def run_method_seeds(
         - ``"motif_dfm"`` (controlled 2x2 sampler with ``gamma, timing, value, policy``)
     """
     per_run: list[dict[str, Any]] = []
+    if control_policy is not None and (method != "motif_dfm" or policy is not None):
+        raise ValueError("control_policy requires motif_dfm and may not be combined with policy")
     sequences_by_seed: dict[int, np.ndarray] = {}
 
     for seed in seeds:
@@ -256,7 +318,9 @@ def run_method_seeds(
                 gamma=gamma,
                 timing=timing,
                 value=value,
-                policy=policy or constant_policy(0.0 if timing == "independent" else 1.0),
+                policy=(policy or constant_policy(0.0 if timing == "independent" else 1.0)) if control_policy is None else None,
+                control_policy=control_policy,
+                gamma_max=gamma_max,
                 batch_size=batch_size,
                 device=device,
                 seed=seed,

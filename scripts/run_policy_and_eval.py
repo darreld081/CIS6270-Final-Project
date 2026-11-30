@@ -49,6 +49,7 @@ from dfm.motif import MotifSpec, default_tal1_motif, held_out_motif_specs
 from dfm.policies import (
     DEFAULT_MAX_AST_NODES,
     DEFAULT_POLICY_BUDGET,
+    AdaptiveExpressionPolicy,
     ExpressionPolicy,
     constant_candidates,
     hand_written_candidates,
@@ -286,7 +287,7 @@ def _eval_suite_for_spec(
     batch_size: int,
     seeds: list[int],
     gamma: float,
-    policies: dict[str, ExpressionPolicy],
+    policies: dict[str, ExpressionPolicy | AdaptiveExpressionPolicy],
     device: str,
 ) -> dict[str, dict]:
     out: dict[str, dict] = {}
@@ -375,7 +376,9 @@ def _eval_suite_for_spec(
             gamma=gamma,
             timing="shared",
             value="joint",
-            policy=pol,
+            policy=None if isinstance(pol, AdaptiveExpressionPolicy) else pol,
+            control_policy=pol if isinstance(pol, AdaptiveExpressionPolicy) else None,
+            gamma_max=pol.gamma_max if isinstance(pol, AdaptiveExpressionPolicy) else 250000.0,
             device=device,
         )
     return out
@@ -383,13 +386,24 @@ def _eval_suite_for_spec(
 
 def _run_final_evaluation(args: argparse.Namespace) -> None:
     ckpts = args.checkpoints or [args.checkpoint]
-    policies: dict[str, ExpressionPolicy] = {}
+    policies: dict[str, ExpressionPolicy | AdaptiveExpressionPolicy] = {}
     if args.selected_policies is not None:
         blob = json.loads(args.selected_policies.read_text(encoding="utf-8"))
+        controls = blob.get("policy_controls", "rho")
+        if controls not in ("rho", "rho_gamma"):
+            raise ValueError("unknown frozen policy_controls")
+        if controls == "rho_gamma" and args.gamma != blob["gamma"]:
+            raise ValueError(f"adaptive policies require their frozen nominal --gamma {blob['gamma']}")
         for fam, item in blob.get("winners", {}).items():
-            policies[fam] = ExpressionPolicy(
-                item["expr"], name=item["name"], family=fam, max_ast_nodes=args.max_ast_nodes
-            )
+            if controls == "rho_gamma":
+                policies[fam] = AdaptiveExpressionPolicy(item["expr"], item["gamma_expr"],
+                    name=item["name"], family=fam, max_ast_nodes=args.max_ast_nodes,
+                    gamma_max=blob["gamma_max"])
+            else:
+                if item.get("gamma_expr") is not None:
+                    raise ValueError("gamma_expr cannot be ignored by a rho-only frozen policy file")
+                policies[fam] = ExpressionPolicy(
+                    item["expr"], name=item["name"], family=fam, max_ast_nodes=args.max_ast_nodes)
     else:
         # Fallback defaults if user runs evaluate_final before policy search
         policies["constant"] = ExpressionPolicy("1.0", name="const_1.00", family="constant")

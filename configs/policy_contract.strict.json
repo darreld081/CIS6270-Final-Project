@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "description": "Strict example: zero allowed degradation, all named comparators, all performance metrics. No qualifying policy is a valid outcome. Choose any scientific noninferiority margins before running a new search.",
+  "require_all_metrics": true,
+  "comparators": [
+    "unguided",
+    "overwrite",
+    "clamp",
+    "ind_qi",
+    "ind_qb",
+    "shared_qi",
+    "shared_qb",
+    "constant",
+    "hand_written",
+    "searched"
+  ],
+  "metrics": {
+    "hit_rate_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "half1_hit_rate_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "half2_hit_rate_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "full_kmer_jsd_mean.3": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "full_kmer_jsd_mean.4": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "full_kmer_jsd_mean.6": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "outside_kmer_jsd_mean.3": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "outside_kmer_jsd_mean.4": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "outside_kmer_jsd_mean.6": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "spanning_kmer_jsd_mean.3": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "spanning_kmer_jsd_mean.4": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "spanning_kmer_jsd_mean.6": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "fbd_mean": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "k562_prob_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "diversity_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "unique_mean": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "memorization_mean": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "valid_fraction": {
+      "direction": "max",
+      "noninferiority_margin": 0.0
+    },
+    "gc_abs_difference_mean": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "gc_std_ratio_error_mean": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    },
+    "ms_per_seq_mean": {
+      "direction": "min",
+      "noninferiority_margin": 0.0
+    }
+  },
+  "improvement_metric": "spanning_kmer_jsd_mean.4",
+  "minimum_improvement": 0.0,
+  "alpha": 0.05
+}

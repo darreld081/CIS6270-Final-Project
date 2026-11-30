@@ -19,6 +19,7 @@ Rate-accounting safety (Equations 5-6):
 from __future__ import annotations
 
 import itertools
+import math
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -36,6 +37,7 @@ __all__ = [
     "TimingMode",
     "ValueMode",
     "PolicyFn",
+    "ControlPolicyFn",
     "SamplerDiagnostics",
     "constant_policy",
     "apply_overwrite",
@@ -50,6 +52,35 @@ ValueMode = Literal["independent", "joint"]
 
 # Policy signature: (t_k, masked_half1, masked_half2, r) -> rho tensor of shape (B,)
 PolicyFn = Callable[[float, Tensor, Tensor, Tensor], Tensor]
+ControlPolicyFn = Callable[[dict[str, Tensor]], tuple[Tensor, Tensor]]
+
+
+def _control_state(t_k: float, m1: Tensor, m2: Tensor, r: Tensor,
+                   p_motif: Tensor, p_target: Tensor, is_masked: Tensor,
+                   nominal_gamma: float) -> dict[str, Tensor]:
+    """Features from one existing forward pass; w uses nominal, not adaptive gamma."""
+    count = (m1 + m2).clamp(min=1).to(torch.float64)
+    feasible = r > 0
+    q = torch.exp(torch.log(r.clamp(min=1e-300)) / count)
+    minimum = torch.where(is_masked, p_target, torch.ones_like(p_target)).min(dim=1).values
+    site_entropy = -(p_motif * torch.log(p_motif.clamp(min=1e-300))).sum(dim=-1) / math.log(4)
+    entropy = (site_entropy * is_masked).sum(dim=1) / count
+    return {
+        "t": torch.full_like(r, t_k), "m1": m1.to(torch.float64), "m2": m2.to(torch.float64), "r": r,
+        "q": torch.where(feasible, q, torch.zeros_like(q)).clamp(0, 1),
+        "p_min": torch.where(feasible, minimum, torch.zeros_like(minimum)).clamp(0, 1),
+        "entropy": torch.where(feasible, entropy, torch.zeros_like(entropy)).clamp(0, 1),
+        "w": (nominal_gamma * r) / (1.0 + nominal_gamma * r),
+    }
+
+
+def _bounded_control(value: Tensor | float, ref: Tensor, upper: float) -> Tensor:
+    result = torch.as_tensor(value, device=ref.device, dtype=torch.float64)
+    if result.ndim == 0:
+        result = result.expand_as(ref)
+    if result.shape != ref.shape:
+        raise ValueError(f"control must return shape {tuple(ref.shape)} or scalar, got {tuple(result.shape)}")
+    return torch.nan_to_num(result, nan=0.0, posinf=upper, neginf=0.0).clamp(0, upper)
 
 
 def constant_policy(rho_value: float) -> PolicyFn:
@@ -81,6 +112,10 @@ class SamplerDiagnostics:
     joint_branch_fraction: list[float] = field(default_factory=list)
     joint_reveal_fraction: list[float] = field(default_factory=list)
     mean_rho_eligible: list[float] = field(default_factory=list)
+    mean_gamma_eligible: list[float] = field(default_factory=list)
+    guidance_eligible_fraction: list[float] = field(default_factory=list)
+    joint_eligible_fraction: list[float] = field(default_factory=list)
+    control_feature_means: dict[str, list[float]] = field(default_factory=dict)
     # First step index k at which an irreversible mismatch occurred (-1 if never)
     first_mismatch_step: np.ndarray | None = None
 
@@ -98,6 +133,10 @@ class SamplerDiagnostics:
             "joint_branch_fraction": self.joint_branch_fraction,
             "joint_reveal_fraction": self.joint_reveal_fraction,
             "mean_rho_eligible": self.mean_rho_eligible,
+            "mean_gamma_eligible": self.mean_gamma_eligible,
+            "guidance_eligible_fraction": self.guidance_eligible_fraction,
+            "joint_eligible_fraction": self.joint_eligible_fraction,
+            "control_feature_means": self.control_feature_means,
         }
         if self.first_mismatch_step is not None:
             mismatched = self.first_mismatch_step[self.first_mismatch_step >= 0]
@@ -150,6 +189,8 @@ def _motif_step_update(
     value: ValueMode,
     policy: PolicyFn,
     generator: torch.Generator | None,
+    control_policy: ControlPolicyFn | None = None,
+    gamma_max: float = 250000.0,
 ) -> tuple[Tensor, dict[str, Tensor]]:
     """Apply one parallel discrete-time transition step to batch ``x``.
 
@@ -183,7 +224,18 @@ def _motif_step_update(
     r = factors.prod(dim=1) * visible_match.to(torch.float64)
     r = torch.where(num_masked > 0, r, torch.zeros_like(r))
 
-    if gamma > 0.0:
+    state = None
+    control_rho = None
+    effective_gamma = torch.full_like(r, gamma)
+    if control_policy is not None:
+        if not math.isfinite(gamma_max) or not 0 < gamma_max or not 0 <= gamma <= gamma_max:
+            raise ValueError("adaptive controls require 0 <= nominal gamma <= finite positive gamma_max")
+        state = _control_state(t_k, m1, m2, r, p_motif, p_target, is_masked, gamma)
+        raw_rho, raw_gamma = control_policy(state)
+        control_rho = _bounded_control(raw_rho, r, 1.0)
+        effective_gamma = _bounded_control(raw_gamma, r, gamma_max)
+        w = (effective_gamma * r) / (1.0 + effective_gamma * r)
+    elif gamma > 0.0:
         w = (gamma * r) / (1.0 + gamma * r)
     else:
         w = torch.zeros_like(r)
@@ -215,7 +267,7 @@ def _motif_step_update(
     if timing == "independent":
         rho = torch.zeros((batch_size,), device=device, dtype=torch.float64)
     elif timing == "shared":
-        raw_rho = policy(t_k, m1, m2, r).to(device=device, dtype=torch.float64)
+        raw_rho = control_rho if control_rho is not None else policy(t_k, m1, m2, r).to(device=device, dtype=torch.float64)
         if raw_rho.ndim == 0:
             raw_rho = raw_rho.expand(batch_size)
         if raw_rho.shape != (batch_size,):
@@ -273,7 +325,11 @@ def _motif_step_update(
         "next_mismatch": next_mismatch,
         "masked_frac": (x == MASK_ID).float().mean(dim=1),
         "motif_masked_frac": is_masked.float().mean(dim=1),
+        "effective_gamma": effective_gamma,
+        "guidance_eligible": r > 0,
     }
+    if state is not None:
+        step_info.update({f"feature_{name}": state[name] for name in ("r", "q", "w", "entropy", "p_min")})
     return x_next, step_info
 
 
@@ -288,6 +344,8 @@ def sample_motif_dfm(
     timing: TimingMode = "shared",
     value: ValueMode = "joint",
     policy: PolicyFn | None = None,
+    control_policy: ControlPolicyFn | None = None,
+    gamma_max: float = 250000.0,
     batch_size: int | None = None,
     device: torch.device | str | None = None,
     seed: int | None = None,
@@ -306,6 +364,10 @@ def sample_motif_dfm(
         policy: coupling policy ``rho_psi(t, m1, m2, r) -> rho in [0, 1]``;
             defaults to ``constant_policy(0.0)`` when ``timing == "independent"``
             and ``constant_policy(1.0)`` when ``timing == "shared"``.
+        control_policy: optional state -> (rho, gamma) controller, mutually exclusive
+            with policy. Uses t,m1,m2,r,q,w,entropy,p_min, with no extra model calls.
+        gamma_max: finite positive cap on adaptive gamma. The nominal gamma must
+            not exceed it. Fixed-gamma legacy sampling is not capped by this option.
         batch_size: sequences per forward pass; defaults to ``num_samples``.
         device: defaults to ``model``'s parameter device.
         seed: random seed for reproducibility.
@@ -315,9 +377,14 @@ def sample_motif_dfm(
         raise ValueError(f"num_samples must be positive, got {num_samples}")
     if num_steps < 1:
         raise ValueError(f"num_steps must be at least 1, got {num_steps}")
-    if gamma < 0.0:
+    if not math.isfinite(gamma) or gamma < 0.0:
         raise ValueError(f"gamma must be non-negative, got {gamma}")
 
+    if control_policy is not None:
+        if policy is not None:
+            raise ValueError("supply either policy or control_policy, not both")
+        if not math.isfinite(gamma_max) or not 0 < gamma_max or gamma > gamma_max:
+            raise ValueError("adaptive controls require nominal gamma <= finite positive gamma_max")
     if policy is None:
         policy = constant_policy(0.0 if timing == "independent" else 1.0)
 
@@ -343,6 +410,10 @@ def sample_motif_dfm(
     sum_joint_reveal = np.zeros(num_steps, dtype=np.float64)
     sum_rho_elig = np.zeros(num_steps, dtype=np.float64)
     cnt_elig = np.zeros(num_steps, dtype=np.float64)
+    sum_gamma = np.zeros(num_steps, dtype=np.float64)
+    cnt_guidance = np.zeros(num_steps, dtype=np.float64)
+    sum_features = {key: np.zeros(num_steps, dtype=np.float64)
+                    for key in ("r", "q", "w", "entropy", "p_min")} if control_policy else {}
     first_mismatch_chunks: list[np.ndarray] = []
 
     was_training = model.training
@@ -376,6 +447,8 @@ def sample_motif_dfm(
                     value=value,
                     policy=policy,
                     generator=generator,
+                    control_policy=control_policy,
+                    gamma_max=gamma_max,
                 )
 
                 newly_mm = info["next_mismatch"] & (first_mm < 0)
@@ -393,6 +466,11 @@ def sample_motif_dfm(
                     cnt_elig[k] += float(elig.sum().item())
                     if elig.any():
                         sum_rho_elig[k] += float(info["rho"][elig].sum().item())
+                    guidance_elig = info["guidance_eligible"]
+                    cnt_guidance[k] += float(guidance_elig.sum().item())
+                    sum_gamma[k] += float(info["effective_gamma"][guidance_elig].sum().item())
+                    for key in sum_features:
+                        sum_features[key][k] += float(info[f"feature_{key}"][guidance_elig].sum().item())
 
             chunks.append(x)
             if return_diagnostics:
@@ -429,6 +507,12 @@ def sample_motif_dfm(
             float(sum_rho_elig[k] / cnt_elig[k]) if cnt_elig[k] > 0 else 0.0
             for k in range(num_steps)
         ],
+        mean_gamma_eligible=[float(sum_gamma[k] / cnt_guidance[k]) if cnt_guidance[k] else 0.0
+                             for k in range(num_steps)],
+        guidance_eligible_fraction=(cnt_guidance / num_samples).tolist(),
+        joint_eligible_fraction=(cnt_elig / num_samples).tolist(),
+        control_feature_means={key: [float(vals[k] / cnt_guidance[k]) if cnt_guidance[k] else 0.0
+                                     for k in range(num_steps)] for key, vals in sum_features.items()},
         first_mismatch_step=np.concatenate(first_mismatch_chunks, axis=0),
     )
     return seqs, diag
@@ -565,6 +649,10 @@ def exact_motif_step_kernel(
     d_k: float,
     timing: TimingMode,
     value: ValueMode,
+    control_policy: ControlPolicyFn | None = None,
+    t_k: float = 0.0,
+    masked_half1: int | None = None,
+    gamma_max: float = 250000.0,
 ) -> dict[tuple[int, ...], float]:
     """Exact discrete transition distribution over masked motif sites ``B``.
 
@@ -579,8 +667,23 @@ def exact_motif_step_kernel(
         raise ValueError("shape mismatch between p_masked and target_ids")
     if m < 1 or m > 4:
         raise ValueError(f"exact enumeration supports 1 <= |B| <= 4, got {m}")
+    if not math.isfinite(gamma) or gamma < 0:
+        raise ValueError("gamma must be finite and nonnegative")
 
     r = float(np.prod([p[i, tgt[i]] for i in range(m)])) if visible_match else 0.0
+    if control_policy is not None:
+        if masked_half1 is None or not 0 <= masked_half1 <= m:
+            raise ValueError("adaptive enumeration requires masked_half1 in [0, |B|]")
+        if not math.isfinite(gamma_max) or not 0 < gamma_max or gamma > gamma_max:
+            raise ValueError("invalid adaptive guidance bounds")
+        p_tensor = torch.from_numpy(p).unsqueeze(0)
+        targets = p_tensor.gather(-1, torch.from_numpy(tgt).view(1, m, 1)).squeeze(-1)
+        ref = torch.tensor([r], dtype=torch.float64)
+        state = _control_state(t_k, torch.tensor([masked_half1]), torch.tensor([m - masked_half1]),
+                               ref, p_tensor, targets, torch.ones((1, m), dtype=torch.bool), gamma)
+        raw_rho, raw_gamma = control_policy(state)
+        rho = float(_bounded_control(raw_rho, ref, 1.0).item())
+        gamma = float(_bounded_control(raw_gamma, ref, gamma_max).item())
     w = (gamma * r) / (1.0 + gamma * r) if gamma > 0.0 else 0.0
 
     # Enforce explicit fallback: rho = 0 whenever |B| < 2 or r == 0 or independent timing

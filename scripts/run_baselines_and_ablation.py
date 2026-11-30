@@ -275,29 +275,16 @@ def main() -> None:
     print("\n" + table_md)
     (args.out_dir / "baselines_and_ablation.md").write_text(table_md + "\n", encoding="utf-8")
 
-    # Build concise validation summary + ready-to-use offline LLM prompts (with/without excerpts)
-    val_summary_for_llm = {
-        k: {
-            "hit_rate_mean": results[k]["summary"]["hit_rate_mean"],
-            "half1_hit_rate_mean": results[k]["summary"]["half1_hit_rate_mean"],
-            "half2_hit_rate_mean": results[k]["summary"]["half2_hit_rate_mean"],
-            "outside_4mer_jsd": results[k]["summary"]["outside_kmer_jsd_mean"]["4"],
-            "spanning_4mer_jsd": results[k]["summary"]["spanning_kmer_jsd_mean"]["4"],
-            "fbd_mean": results[k]["summary"].get("fbd_mean"),
-            "diversity_mean": results[k]["summary"]["diversity_mean"],
-            "ever_mismatched_mean": results[k]["summary"].get("ever_mismatched_mean"),
-            "ms_per_seq_mean": results[k]["summary"]["ms_per_seq_mean"],
-        }
-        for k in ("unguided", "overwrite", "clamp", "ind_qi")
-    }
-    (args.out_dir / "llm_prompt_with_excerpts.txt").write_text(
-        build_llm_prompt(spec, val_summary_for_llm, include_excerpts=True) + "\n",
-        encoding="utf-8",
-    )
-    (args.out_dir / "llm_prompt_no_excerpts.txt").write_text(
-        build_llm_prompt(spec, val_summary_for_llm, include_excerpts=False) + "\n",
-        encoding="utf-8",
-    )
+    # Export all comparator metrics, but never feed held-out test scores to the LLM.
+    if args.split == "val":
+        val_summary_for_llm = {k: result["summary"] for k, result in results.items()}
+        for include, filename in ((True, "llm_prompt_with_excerpts.txt"),
+                                  (False, "llm_prompt_no_excerpts.txt")):
+            (args.out_dir / filename).write_text(
+                build_llm_prompt(spec, val_summary_for_llm, include_excerpts=include,
+                                 gamma=args.gamma, num_steps=args.steps) + "\n",
+                encoding="utf-8",
+            )
 
     (args.out_dir / "baselines_and_ablation.json").write_text(
         json.dumps(
