@@ -166,7 +166,10 @@ def build_reward_prompt(
         json.dumps(baselines, indent=2),
         "",
         f"Propose exactly {budget} diverse candidate objectives as a JSON object:",
+        # The placeholder deliberately uses filler content: this arm must derive the
+        # motifs and placements from the goal, so the example must not contain them.
         '{"model": "<model-name>", "candidates": [{"name": "reward_0", "elements": '
-        '[{"name": "ebox", "motif": "CTG", "start": 92}], "rationale": "<brief>"}]}',
+        '[{"name": "<element-name>", "motif": "<ACGT>", "start": <int>}], '
+        '"rationale": "<brief>"}]}',
     ]
     return "\n".join(parts)

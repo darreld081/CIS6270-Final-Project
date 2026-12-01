@@ -121,6 +121,12 @@ def test_reward_prompt_withholds_positions_but_states_the_goal() -> None:
     for leak in ("CTG", "92", "104", "40", "9-bp", "9 bp"):
         assert leak not in DEFAULT_GOAL
     assert "IRREVERSIBLE" in prompt
+    # The whole prompt, format example included, must not contain the answer: this arm
+    # has to derive the motifs and placements from the goal alone.
+    intended = composite_plus_gata_grammar()
+    for element in intended.elements:
+        assert element.motif not in prompt or element.motif == "GATA"
+        assert str(element.start) not in prompt
 
 
 def test_default_goal_is_shared_between_arms() -> None:

@@ -95,11 +95,34 @@ def parse_args() -> argparse.Namespace:
         help="LLM-authored objectives (De Santi-style control arm)",
     )
     parser.add_argument("--goal", type=str, default=DEFAULT_GOAL)
+    parser.add_argument(
+        "--reward-excerpt",
+        action="store_true",
+        help="also give the control arm the source excerpt (it names the motif verbatim)",
+    )
     parser.add_argument("--blocks", type=Path, default=None, help="frozen selected_blocks.json")
     parser.add_argument("--skip-oracle", action="store_true")
     parser.add_argument("--max-outside-jsd-delta", type=float, default=0.005)
     parser.add_argument("--device", type=str, default=None)
     return parser.parse_args()
+
+
+def _load_excerpt() -> str | None:
+    """Pull just the biology paragraph out of the frozen Stage 2 prompt.
+
+    The Stage 2 prompt file continues past the excerpt into that stage's own validation
+    dump and its ``rho``-expression output contract. Only the single paragraph following
+    the "Source excerpt" heading is the excerpt; anything after the first blank line
+    belongs to a different task and must not be spliced into a Stage 3 prompt.
+    """
+    path = REPO_ROOT / "results" / "val_ablation_K32" / "llm_prompt_with_excerpts.txt"
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8")
+    if "Source excerpt" not in text:
+        return None
+    paragraph = text.split("Source excerpt", 1)[1].split("\n\n", 1)[0].strip()
+    return paragraph.lstrip(":").strip() or None
 
 
 def _strength(args: argparse.Namespace) -> dict[str, float | None]:
@@ -334,12 +357,9 @@ def _run_selection(args: argparse.Namespace) -> None:
     digest = _baseline_digest(
         {k: results[k] for k in ("unguided", "overwrite", "independent", "one_block", "per_element")}
     )
-    excerpt = None
-    legacy_prompt = REPO_ROOT / "results" / "val_ablation_K32" / "llm_prompt_with_excerpts.txt"
-    if legacy_prompt.exists():
-        text = legacy_prompt.read_text(encoding="utf-8")
-        if "Source excerpt" in text:
-            excerpt = text.split("Source excerpt", 1)[1].split("\n\n", 1)[-1].strip()
+    excerpt = _load_excerpt()
+    if excerpt is None:
+        print("WARNING: no source excerpt found; both block prompts will be identical", flush=True)
     (out_dir / "block_prompt_with_excerpts.txt").write_text(
         build_block_prompt(constraints, digest, budget=args.budget, excerpt=excerpt),
         encoding="utf-8",
@@ -348,13 +368,16 @@ def _run_selection(args: argparse.Namespace) -> None:
         build_block_prompt(constraints, digest, budget=args.budget, excerpt=None),
         encoding="utf-8",
     )
+    # The excerpt names the motif content verbatim ("CTG", "GATA core", the spacer
+    # length), which is precisely what the control arm is asked to derive from the goal.
+    # Including it would hand that arm the answer, so it is withheld unless asked for.
     (out_dir / "reward_prompt.txt").write_text(
         build_reward_prompt(
             args.goal,
             digest,
             seq_length=constraints.seq_length,
             budget=args.budget,
-            excerpt=excerpt,
+            excerpt=excerpt if args.reward_excerpt else None,
         ),
         encoding="utf-8",
     )
