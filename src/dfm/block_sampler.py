@@ -1,0 +1,395 @@
+"""Block-structured joint-jump sampler for masked DFM (Stage 3).
+
+Generalizes :func:`dfm.guided_sampler.sample_motif_dfm` from a single hard-coded motif
+block to an arbitrary programmed :class:`~dfm.blocks.BlockStructure` over a
+:class:`~dfm.constraints.ConstraintSet`. Each block gets:
+
+* its own feasibility score ``r_b`` (product of target probabilities over the block's
+  masked positions, gated by the block's visible match),
+* its own tilt weight ``w_b = gamma_b r_b / (1 + gamma_b r_b)``,
+* **one shared value draw** when ``value="joint"`` -- coherent adoption within the
+  block, independent across blocks,
+* its own reveal-timing coin when ``timing="shared"``, with the Stage 2 fallbacks
+  (``rho = 0`` whenever the block has fewer than two masked positions or ``r_b == 0``).
+
+Invariants preserved for *any* accepted block structure, including adversarial ones:
+every position -- constrained or not -- is revealed with marginal probability ``d_k``,
+so ``Pr(X_{k,i} = M) = 1 - t_k`` holds regardless of what was programmed. This is what
+makes an untrusted LLM-authored structure safe to execute.
+
+Guidance strength may be given either as a raw ``gamma`` (Stage 2 compatible) or as
+``w_ref``, the *early tilt weight* a fully-masked block receives. ``w_ref`` removes the
+scale confound in the Stage 2 sweep, where ``r ~ 4^-7`` meant ``gamma = 2e4`` silently
+corresponded to ``w ~ 0.55`` at the most consequential reveals.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+import torch
+from torch import Tensor, nn
+
+from .alphabet import MASK_ID, NUM_BASES
+from .blocks import BlockStructure
+from .constraints import ConstraintSet
+from .guided_sampler import PolicyFn, TimingMode, ValueMode, constant_policy
+from .path import reveal_probability, time_grid
+
+__all__ = [
+    "BlockSamplerDiagnostics",
+    "gamma_from_w_ref",
+    "sample_block_dfm",
+]
+
+
+def gamma_from_w_ref(w_ref: float, block_size: int) -> float:
+    """``gamma`` giving tilt weight ``w_ref`` to a fully-masked block of ``block_size``.
+
+    Solves ``w_ref = gamma * r_ref / (1 + gamma * r_ref)`` at ``r_ref = 4^-block_size``,
+    the probability a uniform denoiser assigns to the block's exact target.
+    """
+    if not (0.0 <= w_ref < 1.0):
+        raise ValueError(f"w_ref must be in [0, 1), got {w_ref}")
+    if block_size < 1:
+        raise ValueError(f"block_size must be positive, got {block_size}")
+    if w_ref == 0.0:
+        return 0.0
+    return (w_ref / (1.0 - w_ref)) * float(NUM_BASES**block_size)
+
+
+@dataclass
+class BlockSamplerDiagnostics:
+    """Runtime and trajectory diagnostics for the block-structured sampler."""
+
+    num_samples: int
+    num_steps: int
+    num_blocks: int
+    elapsed_seconds: float
+    ms_per_seq: float
+    block_sizes: tuple[int, ...] = ()
+    gammas: tuple[float, ...] = ()
+    mean_masked_fraction: list[float] = field(default_factory=list)
+    constrained_masked_fraction: list[float] = field(default_factory=list)
+    mismatch_fraction: list[float] = field(default_factory=list)
+    mean_w_per_block: list[list[float]] = field(default_factory=list)
+    first_mismatch_step: np.ndarray | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "num_samples": self.num_samples,
+            "num_steps": self.num_steps,
+            "num_blocks": self.num_blocks,
+            "elapsed_seconds": self.elapsed_seconds,
+            "ms_per_seq": self.ms_per_seq,
+            "block_sizes": list(self.block_sizes),
+            "gammas": list(self.gammas),
+            "mean_masked_fraction": self.mean_masked_fraction,
+            "constrained_masked_fraction": self.constrained_masked_fraction,
+            "mismatch_fraction": self.mismatch_fraction,
+            "mean_w_per_block": self.mean_w_per_block,
+        }
+        if self.first_mismatch_step is not None:
+            mm = self.first_mismatch_step[self.first_mismatch_step >= 0]
+            out["ever_mismatched_fraction"] = float(len(mm) / self.num_samples)
+            out["mean_first_mismatch_step"] = float(mm.mean()) if len(mm) else None
+            out["median_first_mismatch_step"] = float(np.median(mm)) if len(mm) else None
+        return out
+
+
+def _make_generator(device: torch.device, seed: int | None) -> torch.Generator | None:
+    if seed is None:
+        return None
+    gen = torch.Generator(device=device)
+    gen.manual_seed(seed)
+    return gen
+
+
+def _block_step_update(
+    x: Tensor,
+    probs: Tensor,
+    t_k: float,
+    d_k: float,
+    is_final_step: bool,
+    cons_pos: Tensor,
+    cons_target: Tensor,
+    block_local: list[Tensor],
+    gammas: Tensor,
+    abort: str,
+    timing: TimingMode,
+    value: ValueMode,
+    policy: PolicyFn,
+    generator: torch.Generator | None,
+) -> tuple[Tensor, dict[str, Tensor]]:
+    """One parallel transition step under a programmed block structure."""
+    batch_size, seq_length = x.shape
+    device = x.device
+    num_cons = cons_pos.shape[0]
+    num_blocks = len(block_local)
+
+    # 1. Unguided base proposal at every position.
+    y_base = torch.multinomial(
+        probs.reshape(-1, NUM_BASES), num_samples=1, generator=generator
+    ).reshape(batch_size, seq_length)
+
+    cons_state = x[:, cons_pos]  # (B, C)
+    is_masked = cons_state == MASK_ID
+    target_row = cons_target.unsqueeze(0)  # (1, C)
+    p_cons = probs[:, cons_pos, :].to(torch.float64)
+    p_target = p_cons.gather(
+        -1, cons_target.view(1, num_cons, 1).expand(batch_size, num_cons, 1)
+    ).squeeze(-1)  # (B, C)
+
+    # 2. Per-block feasibility r_b and tilt weight w_b.
+    visible_ok_cons = is_masked | (cons_state == target_row)  # (B, C)
+    global_ok = visible_ok_cons.all(dim=1)  # (B,)
+
+    r_blocks = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
+    w_blocks = torch.zeros_like(r_blocks)
+    m_blocks = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
+    for b, idx in enumerate(block_local):
+        masked_b = is_masked[:, idx]
+        num_masked_b = masked_b.sum(dim=1)
+        m_blocks[:, b] = num_masked_b.to(torch.float64)
+        if abort == "global":
+            ok_b = global_ok
+        elif abort == "block":
+            ok_b = visible_ok_cons[:, idx].all(dim=1)
+        else:  # "none"
+            ok_b = torch.ones((batch_size,), device=device, dtype=torch.bool)
+        factors = torch.where(masked_b, p_target[:, idx], torch.ones_like(p_target[:, idx]))
+        r_b = factors.prod(dim=1) * ok_b.to(torch.float64)
+        r_b = torch.where(num_masked_b > 0, r_b, torch.zeros_like(r_b))
+        r_blocks[:, b] = r_b
+        g_b = gammas[b]
+        if float(g_b) > 0.0:
+            w_blocks[:, b] = (g_b * r_b) / (1.0 + g_b * r_b)
+
+    m_total = m_blocks.sum(dim=1)  # (B,)
+
+    # 3. Value draws: one shared coin per block ("joint") or per position.
+    y_cons_base = y_base[:, cons_pos]
+    target_grid = target_row.expand(batch_size, num_cons)
+    if value == "joint":
+        u_val = torch.rand(
+            (batch_size, num_blocks), device=device, generator=generator, dtype=torch.float64
+        )
+        take_target = torch.zeros((batch_size, num_cons), device=device, dtype=torch.bool)
+        for b, idx in enumerate(block_local):
+            take_target[:, idx] = (u_val[:, b] < w_blocks[:, b]).unsqueeze(1)
+    elif value == "independent":
+        u_val = torch.rand(
+            (batch_size, num_cons), device=device, generator=generator, dtype=torch.float64
+        )
+        w_per_pos = torch.zeros((batch_size, num_cons), device=device, dtype=torch.float64)
+        for b, idx in enumerate(block_local):
+            w_per_pos[:, idx] = w_blocks[:, b].unsqueeze(1)
+        take_target = u_val < w_per_pos
+    else:
+        raise ValueError(f"unknown value mode: {value!r}")
+    y_cons = torch.where(take_target, target_grid, y_cons_base)
+
+    # 4. Reveal timing: per-block shared coin with the |B| < 2 / r == 0 fallbacks.
+    rho = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
+    if timing == "shared":
+        for b in range(num_blocks):
+            eligible = (m_blocks[:, b] >= 2) & (r_blocks[:, b] > 0.0)
+            raw = policy(t_k, m_blocks[:, b], m_total, r_blocks[:, b])
+            raw = raw.to(device=device, dtype=torch.float64)
+            if raw.ndim == 0:
+                raw = raw.expand(batch_size)
+            if raw.shape != (batch_size,):
+                raise ValueError(
+                    f"policy must return shape ({batch_size},) or scalar, got {tuple(raw.shape)}"
+                )
+            rho[:, b] = torch.where(eligible, raw.clamp(0.0, 1.0), torch.zeros_like(raw))
+    elif timing != "independent":
+        raise ValueError(f"unknown timing mode: {timing!r}")
+
+    use_shared = (
+        torch.rand(
+            (batch_size, num_blocks), device=device, generator=generator, dtype=torch.float64
+        )
+        < rho
+    )
+
+    if is_final_step or d_k >= 1.0:
+        reveal_all = x == MASK_ID
+        reveal_cons = is_masked
+    else:
+        u_all = torch.rand((batch_size, seq_length), device=device, generator=generator)
+        reveal_all = (u_all < d_k) & (x == MASK_ID)
+
+        u_shared = torch.rand(
+            (batch_size, num_blocks), device=device, generator=generator, dtype=torch.float32
+        )
+        shared_fired = u_shared < d_k
+
+        u_ind = torch.rand((batch_size, num_cons), device=device, generator=generator)
+        reveal_ind = (u_ind < d_k) & is_masked
+        reveal_cons = reveal_ind.clone()
+        for b, idx in enumerate(block_local):
+            shared_b = (shared_fired[:, b] & use_shared[:, b]).unsqueeze(1) & is_masked[:, idx]
+            reveal_cons[:, idx] = torch.where(
+                use_shared[:, b].unsqueeze(1), shared_b, reveal_ind[:, idx]
+            )
+
+    proposal = y_base.clone()
+    proposal[:, cons_pos] = y_cons
+    reveal = reveal_all.clone()
+    reveal[:, cons_pos] = reveal_cons
+    x_next = torch.where(reveal, proposal, x)
+
+    next_cons = x_next[:, cons_pos]
+    next_masked = next_cons == MASK_ID
+    next_mismatch = ~(next_masked | (next_cons == target_row)).all(dim=1)
+
+    return x_next, {
+        "next_mismatch": next_mismatch,
+        "masked_frac": (x == MASK_ID).float().mean(dim=1),
+        "cons_masked_frac": is_masked.float().mean(dim=1),
+        "w_blocks": w_blocks,
+    }
+
+
+@torch.no_grad()
+def sample_block_dfm(
+    model: nn.Module,
+    num_samples: int,
+    constraints: ConstraintSet,
+    structure: BlockStructure,
+    *,
+    num_steps: int = 32,
+    gamma: float | None = None,
+    w_ref: float | None = None,
+    timing: TimingMode = "independent",
+    value: ValueMode = "joint",
+    policy: PolicyFn | None = None,
+    batch_size: int | None = None,
+    device: torch.device | str | None = None,
+    seed: int | None = None,
+    return_diagnostics: bool = False,
+) -> np.ndarray | tuple[np.ndarray, BlockSamplerDiagnostics]:
+    """Sample under a programmed block structure.
+
+    Exactly one of ``gamma`` (applied to every block) or ``w_ref`` (per-block gamma
+    calibrated to block size) must be given.
+    """
+    if num_samples < 1:
+        raise ValueError(f"num_samples must be positive, got {num_samples}")
+    if num_steps < 1:
+        raise ValueError(f"num_steps must be at least 1, got {num_steps}")
+    if (gamma is None) == (w_ref is None):
+        raise ValueError("provide exactly one of gamma or w_ref")
+
+    structure.validate(constraints)
+    if policy is None:
+        policy = constant_policy(0.0 if timing == "independent" else 1.0)
+
+    dev = torch.device(device) if device is not None else next(model.parameters()).device
+    generator = _make_generator(dev, seed)
+    batch_size = batch_size or num_samples
+
+    cons_pos = torch.tensor(constraints.positions, dtype=torch.long, device=dev)
+    cons_target = torch.tensor(
+        np.asarray(constraints.target_ids), dtype=torch.long, device=dev
+    )
+    local = structure.local_blocks(constraints)
+    block_local = [torch.tensor(b, dtype=torch.long, device=dev) for b in local]
+
+    if gamma is not None:
+        if gamma < 0.0:
+            raise ValueError(f"gamma must be non-negative, got {gamma}")
+        gamma_list = [float(gamma)] * structure.num_blocks
+    else:
+        gamma_list = [gamma_from_w_ref(float(w_ref), len(b)) for b in local]
+    gammas = torch.tensor(gamma_list, dtype=torch.float64, device=dev)
+
+    grid = time_grid(num_steps, device=dev)
+    sum_masked = np.zeros(num_steps, dtype=np.float64)
+    sum_cons_masked = np.zeros(num_steps, dtype=np.float64)
+    sum_mismatch = np.zeros(num_steps, dtype=np.float64)
+    sum_w = np.zeros((num_steps, structure.num_blocks), dtype=np.float64)
+    first_mismatch_chunks: list[np.ndarray] = []
+
+    was_training = model.training
+    model.eval()
+    start_time = time.perf_counter()
+    try:
+        chunks: list[Tensor] = []
+        remaining = num_samples
+        while remaining > 0:
+            bs = min(batch_size, remaining)
+            x = torch.full(
+                (bs, constraints.seq_length), MASK_ID, dtype=torch.long, device=dev
+            )
+            first_mm = torch.full((bs,), -1, dtype=torch.long, device=dev)
+
+            for k in range(num_steps):
+                t_k = float(grid[k].item())
+                d_k = float(reveal_probability(grid[k], grid[k + 1]).item())
+                probs = torch.softmax(model(x, grid[k]), dim=-1)
+
+                x, info = _block_step_update(
+                    x=x,
+                    probs=probs,
+                    t_k=t_k,
+                    d_k=d_k,
+                    is_final_step=(k == num_steps - 1),
+                    cons_pos=cons_pos,
+                    cons_target=cons_target,
+                    block_local=block_local,
+                    gammas=gammas,
+                    abort=structure.abort,
+                    timing=timing,
+                    value=value,
+                    policy=policy,
+                    generator=generator,
+                )
+
+                newly_mm = info["next_mismatch"] & (first_mm < 0)
+                first_mm = torch.where(newly_mm, torch.full_like(first_mm, k), first_mm)
+
+                if return_diagnostics:
+                    sum_masked[k] += float(info["masked_frac"].sum().item())
+                    sum_cons_masked[k] += float(info["cons_masked_frac"].sum().item())
+                    sum_mismatch[k] += float(info["next_mismatch"].sum().item())
+                    sum_w[k] += info["w_blocks"].sum(dim=0).cpu().numpy()
+
+            chunks.append(x)
+            if return_diagnostics:
+                first_mismatch_chunks.append(first_mm.cpu().numpy())
+            remaining -= bs
+
+        if dev.type == "cuda":
+            torch.cuda.synchronize(dev)
+        elapsed = time.perf_counter() - start_time
+        x_all = torch.cat(chunks, dim=0)
+    finally:
+        model.train(was_training)
+
+    if (x_all == MASK_ID).any():
+        raise RuntimeError("sampling finished with masked positions remaining")
+
+    seqs = x_all.to(torch.int8).cpu().numpy()
+    if not return_diagnostics:
+        return seqs
+
+    diag = BlockSamplerDiagnostics(
+        num_samples=num_samples,
+        num_steps=num_steps,
+        num_blocks=structure.num_blocks,
+        elapsed_seconds=elapsed,
+        ms_per_seq=1000.0 * elapsed / num_samples,
+        block_sizes=structure.sizes,
+        gammas=tuple(gamma_list),
+        mean_masked_fraction=(sum_masked / num_samples).tolist(),
+        constrained_masked_fraction=(sum_cons_masked / num_samples).tolist(),
+        mismatch_fraction=(sum_mismatch / num_samples).tolist(),
+        mean_w_per_block=(sum_w / num_samples).tolist(),
+        first_mismatch_step=np.concatenate(first_mismatch_chunks, axis=0),
+    )
+    return seqs, diag
