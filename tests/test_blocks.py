@@ -19,7 +19,12 @@ import torch
 from torch import Tensor, nn
 
 from dfm.alphabet import MASK_ID, NUM_BASES, SEQ_LENGTH
-from dfm.block_sampler import gamma_from_w_ref, sample_block_dfm
+from dfm.block_sampler import (
+    _remask,
+    corrector_rates,
+    gamma_from_w_ref,
+    sample_block_dfm,
+)
 from dfm.blocks import (
     BlockStructure,
     BlockStructureError,
@@ -223,6 +228,138 @@ def test_mask_survival_preserved_for_any_structure(build) -> None:
     assert np.allclose(observed, expected, atol=0.02), (
         f"mask survival violated for {structure.name}: {observed} vs {expected}"
     )
+
+
+# --- reversible generation: the remasking corrector ------------------------------
+
+
+def test_corrector_rates_restore_the_marginal() -> None:
+    """m' * (1 - b) == m for every masked fraction and every eta."""
+    for m in (0.0, 0.1, 0.5, 0.9, 1.0):
+        for eta in (0.05, 0.25, 0.5, 1.0):
+            a, b, t_eff = corrector_rates(m, eta)
+            m_prime = m + (1.0 - m) * eta
+            assert m_prime * (1.0 - b) == pytest.approx(m, abs=1e-12)
+            # The denoiser is queried at the time matching the re-masked density.
+            assert t_eff == pytest.approx(1.0 - m_prime)
+            assert 0.0 <= b <= 1.0
+    with pytest.raises(ValueError):
+        corrector_rates(0.5, 1.5)
+
+
+def test_corrector_is_a_noop_when_disabled(grammar: ConstraintSet) -> None:
+    """corrector_steps=0 and eta=0 leave the irreversible sampler bit-for-bit alone."""
+    model = TinyDenoiser()
+    base = sample_block_dfm(
+        model, 16, grammar, one_block(grammar), num_steps=8, w_ref=0.9,
+        batch_size=16, seed=5,
+    )
+    for kwargs in ({"corrector_steps": 0, "corrector_eta": 0.5},
+                   {"corrector_steps": 3, "corrector_eta": 0.0}):
+        same = sample_block_dfm(
+            model, 16, grammar, one_block(grammar), num_steps=8, w_ref=0.9,
+            batch_size=16, seed=5, **kwargs,
+        )
+        assert np.array_equal(base, same)
+
+
+@pytest.mark.parametrize("block_aware", [True, False], ids=["block_move", "site_move"])
+def test_mask_survival_preserved_under_corrector(block_aware: bool) -> None:
+    """The corrector may revise committed bases without disturbing the mask path."""
+    constraints = ConstraintSet(
+        elements=(
+            Element(name="a", motif="CTG", start=4),
+            Element(name="b", motif="GATA", start=14),
+        ),
+        seq_length=SHORT_LEN,
+        name="short",
+    )
+    structure = per_element_blocks(constraints)
+    model = TinyDenoiser(seq_length=SHORT_LEN)
+    num_steps, n = 8, 4096
+
+    observed = np.zeros(num_steps, dtype=np.float64)
+    for k_stop in range(num_steps):
+        _, diag = sample_block_dfm(
+            model, n, constraints, structure, num_steps=num_steps, w_ref=0.9,
+            timing="shared", value="joint", policy=constant_policy(0.85),
+            corrector_eta=0.3, corrector_steps=2, corrector_block_aware=block_aware,
+            batch_size=n, seed=200 + k_stop, return_diagnostics=True,
+        )
+        observed[k_stop] = diag.mean_masked_fraction[k_stop]
+
+    expected = 1.0 - time_grid(num_steps).numpy()[:num_steps]
+    assert np.allclose(observed, expected, atol=0.02), f"{observed} vs {expected}"
+
+
+def test_corrector_counts_its_denoiser_calls(grammar: ConstraintSet) -> None:
+    model = TinyDenoiser()
+    _, diag = sample_block_dfm(
+        model, 8, grammar, one_block(grammar), num_steps=8, w_ref=0.9,
+        corrector_eta=0.25, corrector_steps=2, batch_size=8, seed=1,
+        return_diagnostics=True,
+    )
+    assert diag.denoiser_calls_per_seq == 8 * (1 + 2)
+    assert diag.to_dict()["corrector_eta"] == pytest.approx(0.25)
+
+
+def test_repair_mode_clears_every_broken_block(grammar: ConstraintSet) -> None:
+    """A repair re-mask must leave no block holding a visible mismatch.
+
+    This is a *mechanism* test, not a benefit test. Whether reversibility improves the
+    final samples depends on how informative the denoiser's proposals are and is an
+    empirical question for the experiment, not something to assert here.
+    """
+    structure = per_element_blocks(grammar)
+    local = [torch.tensor(b, dtype=torch.long) for b in structure.local_blocks(grammar)]
+    cons_pos = torch.tensor(grammar.positions, dtype=torch.long)
+    cons_target = torch.tensor(np.asarray(grammar.target_ids), dtype=torch.long)
+
+    # Start from fully-correct sequences, then corrupt one base in each element.
+    rng = np.random.default_rng(0)
+    x = torch.from_numpy(rng.integers(0, 4, size=(64, grammar.seq_length)).astype(np.int64))
+    x[:, cons_pos] = cons_target.unsqueeze(0)
+    for element in grammar.elements:
+        bad = (cons_target[grammar.position_index[element.start]] + 1) % NUM_BASES
+        x[:32, element.start] = bad
+
+    out = _remask(
+        x, 0.0, cons_pos, local, cons_target,
+        mode="repair", block_aware=False, generator=None,
+    )
+    state = out[:, cons_pos]
+    visible_ok = (state == MASK_ID) | (state == cons_target.unsqueeze(0))
+    assert visible_ok.all(), "repair mode left a visible mismatch in place"
+    # Intact sequences are untouched at eta = 0; only the broken ones are re-masked.
+    assert (out[32:] == x[32:]).all()
+    assert (out[:32, cons_pos] == MASK_ID).any()
+
+
+def test_uniform_corrector_cannot_clear_a_broken_block(grammar: ConstraintSet) -> None:
+    """The failure mode that motivates repair mode: uniform re-masking leaves damage.
+
+    Clearing a block with k broken positions requires drawing all k in one step, so at
+    small eta the mismatch persists, the feasibility gate holds that block's tilt at
+    zero, and its re-revealed positions are written unguided.
+    """
+    structure = per_element_blocks(grammar)
+    local = [torch.tensor(b, dtype=torch.long) for b in structure.local_blocks(grammar)]
+    cons_pos = torch.tensor(grammar.positions, dtype=torch.long)
+    cons_target = torch.tensor(np.asarray(grammar.target_ids), dtype=torch.long)
+
+    rng = np.random.default_rng(1)
+    x = torch.from_numpy(rng.integers(0, 4, size=(512, grammar.seq_length)).astype(np.int64))
+    x[:, cons_pos] = cons_target.unsqueeze(0)
+    x[:, grammar.elements[0].start] = (cons_target[0] + 1) % NUM_BASES
+
+    gen = torch.Generator().manual_seed(0)
+    out = _remask(
+        x, 0.1, cons_pos, local, cons_target,
+        mode="uniform", block_aware=False, generator=gen,
+    )
+    first = out[:, grammar.elements[0].start]
+    still_broken = (first != MASK_ID).float().mean().item()
+    assert still_broken > 0.8, "uniform re-masking should rarely touch the broken base"
 
 
 def test_constrained_positions_fully_resolved(grammar: ConstraintSet) -> None:

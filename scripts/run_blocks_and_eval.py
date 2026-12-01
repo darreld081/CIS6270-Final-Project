@@ -103,6 +103,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--blocks", type=Path, default=None, help="frozen selected_blocks.json")
     parser.add_argument("--skip-oracle", action="store_true")
     parser.add_argument("--max-outside-jsd-delta", type=float, default=0.005)
+    parser.add_argument(
+        "--corrector-arms",
+        type=str,
+        nargs="*",
+        default=[],
+        help=(
+            "reversible-generation arms as mode:eta:steps, e.g. uniform:0.5:2 "
+            "repair:0.05:2. Each runs on independent/one_block/per_element. These are "
+            "compute-matched controls, not selection candidates: they spend "
+            "steps*(1+corrector_steps) denoiser calls, so they are reported against "
+            "the call axis and excluded from the frozen choice."
+        ),
+    )
     parser.add_argument("--device", type=str, default=None)
     return parser.parse_args()
 
@@ -123,6 +136,20 @@ def _load_excerpt() -> str | None:
         return None
     paragraph = text.split("Source excerpt", 1)[1].split("\n\n", 1)[0].strip()
     return paragraph.lstrip(":").strip() or None
+
+
+def _parse_corrector_arms(specs: list[str]) -> list[tuple[str, float, int]]:
+    """Parse ``mode:eta:steps`` strings into corrector configurations."""
+    out: list[tuple[str, float, int]] = []
+    for spec in specs:
+        parts = spec.split(":")
+        if len(parts) != 3:
+            raise SystemExit(f"corrector arm must be mode:eta:steps, got {spec!r}")
+        mode, eta, steps = parts[0], float(parts[1]), int(parts[2])
+        if mode not in ("uniform", "repair"):
+            raise SystemExit(f"corrector mode must be uniform or repair, got {mode!r}")
+        out.append((mode, eta, steps))
+    return out
 
 
 def _strength(args: argparse.Namespace) -> dict[str, float | None]:
@@ -167,8 +194,17 @@ def _run_arm(
     num_steps: int | None = None,
     precomputed_unguided: dict | None = None,
     eval_constraints: ConstraintSet | None = None,
+    corrector: tuple[str, float, int] | None = None,
 ) -> dict[str, Any]:
     print(f"  [{name}] ...", flush=True)
+    corr_kwargs: dict[str, Any] = {}
+    if corrector is not None:
+        mode, eta, csteps = corrector
+        corr_kwargs = {
+            "corrector_mode": mode,
+            "corrector_eta": eta,
+            "corrector_steps": csteps,
+        }
     res = run_structure_seeds(
         arm,
         model,
@@ -184,15 +220,20 @@ def _run_arm(
         seeds=tuple(args.seeds),
         device=device,
         precomputed_unguided=precomputed_unguided,
+        **corr_kwargs,
         **_strength(args),
     )
     s = res["summary"]
+    diag = res["per_run"][0].get("diagnostics") or {}
+    calls = diag.get("denoiser_calls_per_seq", num_steps or args.steps)
     print(
         f"      hit={100 * s['hit_rate_mean']:.1f}%  "
         f"span4={s['spanning_kmer_jsd_mean']['4']:.4f}  "
-        f"fbd={s.get('fbd_mean', float('nan')):.3f}",
+        f"fbd={s.get('fbd_mean', float('nan')):.3f}  "
+        f"calls={calls}",
         flush=True,
     )
+    res["denoiser_calls_per_seq"] = calls
     return res
 
 
@@ -278,6 +319,28 @@ def _run_selection(args: argparse.Namespace) -> None:
             structure=structure,
         )
 
+    # Reversible-generation arms. Excluded from the frozen choice because they spend
+    # steps*(1+corrector_steps) denoiser calls: they belong on the compute axis, not in
+    # a comparison held at equal steps.
+    corrector_arms = _parse_corrector_arms(args.corrector_arms)
+    if corrector_arms:
+        print(f"corrector arms: {len(corrector_arms)} x 3 structures", flush=True)
+    for mode, eta, csteps in corrector_arms:
+        for base in ("independent", "one_block", "per_element"):
+            name = f"corr_{mode}_e{eta:g}_s{csteps}_{base}"
+            results[name] = _run_arm(
+                name,
+                model=model,
+                constraints=constraints,
+                reference=reference,
+                args=args,
+                device=device,
+                fbd_model=fbd_model,
+                train=train,
+                structure=catalog[base],
+                corrector=(mode, eta, csteps),
+            )
+
     # De Santi-style control: the LLM authors the OBJECTIVE from the same
     # natural-language goal, sampled with the fixed one_block kernel but still scored
     # against the intended grammar. These are controls, not selection candidates.
@@ -337,6 +400,7 @@ def _run_selection(args: argparse.Namespace) -> None:
             "num_samples": args.num_samples,
             "seeds": list(args.seeds),
             "budget": args.budget,
+            "corrector_arms": args.corrector_arms,
             **_strength(args),
         },
         "manifest": manifest,
@@ -435,8 +499,39 @@ def _run_final(args: argparse.Namespace) -> None:
                     arm=arm,
                     num_steps=steps,
                 )
-                per_budget[name] = {"summary": res["summary"], "structure": res.get("structure")}
+                per_budget[name] = {
+                    "summary": res["summary"],
+                    "structure": res.get("structure"),
+                    "denoiser_calls_per_seq": res.get("denoiser_calls_per_seq"),
+                }
                 rows.append((f"{key} | K={steps} | {name}", res["summary"]))
+
+            for mode, eta, csteps in _parse_corrector_arms(args.corrector_arms):
+                for base, struct_b in (
+                    ("one_block", one_block(constraints)),
+                    ("per_element", per_element_blocks(constraints)),
+                    (f"selected[{structure.name}]", structure),
+                ):
+                    cname = f"corr_{mode}_e{eta:g}_s{csteps}_{base}"
+                    res = _run_arm(
+                        f"K={steps} {cname}",
+                        model=model,
+                        constraints=constraints,
+                        reference=reference,
+                        args=args,
+                        device=device,
+                        fbd_model=fbd_model,
+                        train=train,
+                        structure=struct_b,
+                        num_steps=steps,
+                        corrector=(mode, eta, csteps),
+                    )
+                    per_budget[cname] = {
+                        "summary": res["summary"],
+                        "structure": res.get("structure"),
+                        "denoiser_calls_per_seq": res.get("denoiser_calls_per_seq"),
+                    }
+                    rows.append((f"{key} | K={steps} | {cname}", res["summary"]))
             all_results[key]["budgets"][str(steps)] = per_budget
 
     payload = {
@@ -450,6 +545,7 @@ def _run_final(args: argparse.Namespace) -> None:
             "num_samples": args.num_samples,
             "seeds": list(args.seeds),
             "selected_structure": structure.to_dict(),
+            "corrector_arms": args.corrector_arms,
             **_strength(args),
         },
         "results": all_results,

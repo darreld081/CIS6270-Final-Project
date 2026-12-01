@@ -70,6 +70,9 @@ class BlockSamplerDiagnostics:
     num_blocks: int
     elapsed_seconds: float
     ms_per_seq: float
+    denoiser_calls_per_seq: int = 0
+    corrector_eta: float = 0.0
+    corrector_steps: int = 0
     block_sizes: tuple[int, ...] = ()
     gammas: tuple[float, ...] = ()
     mean_masked_fraction: list[float] = field(default_factory=list)
@@ -85,6 +88,9 @@ class BlockSamplerDiagnostics:
             "num_blocks": self.num_blocks,
             "elapsed_seconds": self.elapsed_seconds,
             "ms_per_seq": self.ms_per_seq,
+            "denoiser_calls_per_seq": self.denoiser_calls_per_seq,
+            "corrector_eta": self.corrector_eta,
+            "corrector_steps": self.corrector_steps,
             "block_sizes": list(self.block_sizes),
             "gammas": list(self.gammas),
             "mean_masked_fraction": self.mean_masked_fraction,
@@ -255,6 +261,83 @@ def _block_step_update(
     }
 
 
+def corrector_rates(masked_fraction: float, eta: float) -> tuple[float, float, float]:
+    """Re-mask / re-reveal rates for one corrector step, and the matching time.
+
+    A corrector step re-masks a fraction ``eta`` of currently-revealed positions and
+    then re-reveals, so a committed base gets a second chance. For the step to leave
+    the mask path alone, the re-reveal probability must undo the re-masking exactly::
+
+        m'  = m + (1 - m) * eta        # masked fraction after re-masking
+        b   = 1 - m / m'               # re-reveal probability
+        =>  m' * (1 - b) = m           # marginal restored
+
+    so ``Pr(X_i = M) = 1 - t_k`` is preserved per position, exactly as in the
+    predictor. The denoiser is queried at ``t_eff = 1 - m'`` rather than at the nominal
+    ``t_k``, so the time it is given matches the mask density it actually sees — which
+    keeps repair steps in distribution even at the end of the trajectory, where the
+    nominal time is 1 but the re-masked state looks like time ``1 - eta``.
+
+    Returns ``(remask_prob, reveal_prob, t_eff)``.
+    """
+    if not (0.0 <= eta <= 1.0):
+        raise ValueError(f"corrector eta must be in [0, 1], got {eta}")
+    m = float(min(max(masked_fraction, 0.0), 1.0))
+    m_prime = m + (1.0 - m) * eta
+    if m_prime <= 0.0:
+        return 0.0, 0.0, 1.0 - m
+    return eta, 1.0 - m / m_prime, 1.0 - m_prime
+
+
+def _remask(
+    x: Tensor,
+    eta: float,
+    cons_pos: Tensor,
+    block_local: list[Tensor],
+    cons_target: Tensor,
+    *,
+    mode: str,
+    block_aware: bool,
+    generator: torch.Generator | None,
+) -> Tensor:
+    """Re-mask revealed positions so they can be re-proposed.
+
+    ``mode="uniform"`` re-masks each position with probability ``eta``, independent of
+    the state. With ``block_aware`` a whole *block* is chosen with probability ``eta``
+    and all its revealed positions go back together, which still leaves every position's
+    re-mask probability equal to ``eta`` -- so the marginal argument in
+    :func:`corrector_rates` holds exactly -- while making the proposal a block move.
+
+    ``mode="repair"`` additionally re-masks, with probability 1, every block that
+    currently shows a visible mismatch. This is **not** marginal-preserving: the
+    re-mask probability now depends on the state. It is included because uniform
+    re-masking cannot in practice clear a broken block -- doing so requires every
+    offending position to be drawn in the same step, probability ``eta**k`` -- while the
+    feasibility gate meanwhile sets that block's tilt to zero, so its re-revealed
+    positions are written unguided. Uniform correctors therefore spend denoiser calls
+    re-proposing intact blocks and injecting fresh damage into broken ones.
+    """
+    batch_size, seq_length = x.shape
+    device = x.device
+    u_all = torch.rand((batch_size, seq_length), device=device, generator=generator)
+    remask = u_all < eta
+
+    if (block_aware or mode == "repair") and block_local:
+        u_blk = torch.rand(
+            (batch_size, len(block_local)), device=device, generator=generator
+        )
+        cons_state = x[:, cons_pos]
+        visible_ok = (cons_state == MASK_ID) | (cons_state == cons_target.unsqueeze(0))
+        for b, idx in enumerate(block_local):
+            abs_pos = cons_pos[idx]
+            take = u_blk[:, b] < eta if block_aware else remask[:, abs_pos].any(dim=1)
+            if mode == "repair":
+                take = take | ~visible_ok[:, idx].all(dim=1)
+            remask[:, abs_pos] = take.unsqueeze(1)
+
+    return torch.where(remask & (x != MASK_ID), torch.full_like(x, MASK_ID), x)
+
+
 @torch.no_grad()
 def sample_block_dfm(
     model: nn.Module,
@@ -268,6 +351,10 @@ def sample_block_dfm(
     timing: TimingMode = "independent",
     value: ValueMode = "joint",
     policy: PolicyFn | None = None,
+    corrector_eta: float = 0.0,
+    corrector_steps: int = 0,
+    corrector_mode: str = "uniform",
+    corrector_block_aware: bool = True,
     batch_size: int | None = None,
     device: torch.device | str | None = None,
     seed: int | None = None,
@@ -277,6 +364,18 @@ def sample_block_dfm(
 
     Exactly one of ``gamma`` (applied to every block) or ``w_ref`` (per-block gamma
     calibrated to block size) must be given.
+
+    ``corrector_mode`` selects ``"uniform"`` (state-independent, exactly
+    marginal-preserving) or ``"repair"`` (also re-masks blocks that currently show a
+    visible mismatch; targeted, but no longer marginal-preserving).
+
+    ``corrector_steps`` > 0 makes generation *reversible*: after each predictor step,
+    that many remasking corrector steps run, each re-masking a fraction
+    ``corrector_eta`` of revealed positions and re-revealing them (see
+    :func:`corrector_rates`). This costs denoiser calls -- total NFE is
+    ``num_steps * (1 + corrector_steps)`` -- so corrector arms must be compared against
+    predictor-only arms on the *call* axis, not the step axis. ``corrector_steps = 0``
+    (the default) is the irreversible sampler, bit-for-bit unchanged.
     """
     if num_samples < 1:
         raise ValueError(f"num_samples must be positive, got {num_samples}")
@@ -314,6 +413,7 @@ def sample_block_dfm(
     sum_mismatch = np.zeros(num_steps, dtype=np.float64)
     sum_w = np.zeros((num_steps, structure.num_blocks), dtype=np.float64)
     first_mismatch_chunks: list[np.ndarray] = []
+    num_calls = 0
 
     was_training = model.training
     model.eval()
@@ -332,6 +432,7 @@ def sample_block_dfm(
                 t_k = float(grid[k].item())
                 d_k = float(reveal_probability(grid[k], grid[k + 1]).item())
                 probs = torch.softmax(model(x, grid[k]), dim=-1)
+                num_calls += 1
 
                 x, info = _block_step_update(
                     x=x,
@@ -350,12 +451,73 @@ def sample_block_dfm(
                     generator=generator,
                 )
 
-                newly_mm = info["next_mismatch"] & (first_mm < 0)
-                first_mm = torch.where(newly_mm, torch.full_like(first_mm, k), first_mm)
+                # Recorded before any corrector runs, so mean_masked_fraction[k] is the
+                # density entering step k (nominally 1 - t_k) and remains the quantity
+                # the mask-survival invariant is checked against.
+                pred_info = info
+
+                for _ in range(corrector_steps):
+                    if corrector_eta <= 0.0:
+                        break
+                    nominal_masked = 1.0 - float(grid[k + 1].item())
+                    a, b, t_eff = corrector_rates(nominal_masked, corrector_eta)
+                    if a <= 0.0:
+                        break
+                    x = _remask(
+                        x,
+                        a,
+                        cons_pos,
+                        block_local,
+                        cons_target,
+                        mode=corrector_mode,
+                        block_aware=corrector_block_aware,
+                        generator=generator,
+                    )
+                    if corrector_mode == "repair":
+                        # State-dependent re-masking, so the analytic rates no longer
+                        # apply: re-derive them from the density actually produced.
+                        actual = float((x == MASK_ID).to(torch.float64).mean().item())
+                        t_eff = 1.0 - actual
+                        b = 1.0 - nominal_masked / actual if actual > 0.0 else 0.0
+                        b = float(min(max(b, 0.0), 1.0))
+                    t_tensor = torch.tensor(t_eff, device=dev, dtype=grid.dtype)
+                    probs = torch.softmax(model(x, t_tensor), dim=-1)
+                    x, info = _block_step_update(
+                        x=x,
+                        probs=probs,
+                        t_k=t_eff,
+                        d_k=b,
+                        is_final_step=(b >= 1.0),
+                        cons_pos=cons_pos,
+                        cons_target=cons_target,
+                        block_local=block_local,
+                        gammas=gammas,
+                        abort=structure.abort,
+                        timing=timing,
+                        value=value,
+                        policy=policy,
+                        generator=generator,
+                    )
+                    num_calls += 1
+
+                # A mismatch that a corrector step later repaired is no longer the
+                # sequence's fate, so first-mismatch is recomputed from the live state
+                # rather than latched forever as in the irreversible sampler.
+                if corrector_steps > 0 and corrector_eta > 0.0:
+                    still_broken = info["next_mismatch"]
+                    first_mm = torch.where(
+                        still_broken & (first_mm < 0), torch.full_like(first_mm, k), first_mm
+                    )
+                    first_mm = torch.where(
+                        ~still_broken, torch.full_like(first_mm, -1), first_mm
+                    )
+                else:
+                    newly_mm = info["next_mismatch"] & (first_mm < 0)
+                    first_mm = torch.where(newly_mm, torch.full_like(first_mm, k), first_mm)
 
                 if return_diagnostics:
-                    sum_masked[k] += float(info["masked_frac"].sum().item())
-                    sum_cons_masked[k] += float(info["cons_masked_frac"].sum().item())
+                    sum_masked[k] += float(pred_info["masked_frac"].sum().item())
+                    sum_cons_masked[k] += float(pred_info["cons_masked_frac"].sum().item())
                     sum_mismatch[k] += float(info["next_mismatch"].sum().item())
                     sum_w[k] += info["w_blocks"].sum(dim=0).cpu().numpy()
 
@@ -384,6 +546,9 @@ def sample_block_dfm(
         num_blocks=structure.num_blocks,
         elapsed_seconds=elapsed,
         ms_per_seq=1000.0 * elapsed / num_samples,
+        denoiser_calls_per_seq=num_steps * (1 + (corrector_steps if corrector_eta > 0 else 0)),
+        corrector_eta=float(corrector_eta),
+        corrector_steps=int(corrector_steps),
         block_sizes=structure.sizes,
         gammas=tuple(gamma_list),
         mean_masked_fraction=(sum_masked / num_samples).tolist(),
