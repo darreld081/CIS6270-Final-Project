@@ -376,9 +376,9 @@ def _run_step(args: argparse.Namespace) -> None:
     if llm_records:
         llm_winner, llm_met = select_best_program(llm_records)
         state["selected_llm"] = {
+            **llm_records[llm_winner]["program"],
             "name": llm_winner,
             "met_guards": llm_met,
-            **llm_records[llm_winner]["program"],
         }
         (out_dir / "selected_program.json").write_text(
             json.dumps(state["selected_llm"], indent=2), encoding="utf-8"
@@ -388,9 +388,9 @@ def _run_step(args: argparse.Namespace) -> None:
         all_records, exclude={"unguided", "overwrite"}
     )
     state["selected_overall"] = {
+        **all_records[overall_winner]["program"],
         "name": overall_winner,
         "met_guards": overall_met,
-        **all_records[overall_winner]["program"],
     }
     state["pareto_eligible"] = compute_pareto_frontier(all_records, only_eligible=True)
     state["pareto_all"] = compute_pareto_frontier(all_records, only_eligible=False)
@@ -502,7 +502,7 @@ def _run_search_control(args: argparse.Namespace) -> None:
         rounds_log.append({"round": idx, "budget": budget_r, "results": r_results})
 
     winner, met = select_best_program(search_only)
-    selected = {"name": winner, "met_guards": met, **search_only[winner]["program"]}
+    selected = {**search_only[winner]["program"], "name": winner, "met_guards": met}
     payload = {
         "config": {**cfg, "search_seed": int(args.search_seed)},
         "guards": guards.to_dict(),
