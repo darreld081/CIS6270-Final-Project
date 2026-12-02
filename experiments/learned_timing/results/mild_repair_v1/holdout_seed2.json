@@ -1,0 +1,3048 @@
+{
+  "config": {
+    "inputs": {
+      "experiments/learned_timing/adaptive_repair_study.py": "bec29c7529edb5ec5e5b50bf2cd4359916fb2fc697e6d2b6b892e42522789c4a",
+      "experiments/learned_timing/adaptive_repair.py": "933b1be7ff87bd39b0c3b3a00e4c6588b3262b2bee193d0840348e27d84b9257",
+      "experiments/learned_timing/adaptive_repair_fit.py": "6c7c9ef5409d3968090ea6cd2fba76762a0b25ccdb919019ea6abd4ab3d54d6a",
+      "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+      "experiments/learned_timing/path_count_qwen.py": "a6ea39cd25ae893645f58387e5afb96aa2f07401ec5f1d34c6ff7eaeb743dd2b",
+      "experiments/learned_timing/path_count_study.py": "a8ce1b21cbf6ad32caf54b558b2eea2af139b1141849c6c7fc3fb7babaf35af7",
+      "experiments/learned_timing/train_policy.py": "efbfda6114fcc527d241235abe5c81bb1422e5ed2bbbb5a350bae0f2990d98a8",
+      "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+      "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+      "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+      "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+      "experiments/learned_timing/midpoint_repair_study.py": "ed6ed5ef992042a9d3fb6088987e2447724bf1e078f63de87f082faa3eda2671",
+      "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+      "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+      "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+      "experiments/learned_timing/results/advanced/qwen/adapters.safetensors": "894178a48bf375856cd4fc46b9645118980229dbaf03dcf27e40f65201c04078",
+      "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+      "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+      "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+      "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+      "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+      "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+      "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+      "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed0.json": "3a5282fd85dc7c789b9845c0bacadf4fd8f259e56fca5a18ea82344c447393ae",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed1.json": "ad9f555ed5bc37922a58ff4e6b389e13fbbb39edf3fdacfe6dd2f5ddf4c48b4d",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r1_seed0.json": "46ddd9e67e8bb19ac62a6b5778b0483e7794ebe36f9107a1869183abd7ee2c42",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r1_seed1.json": "a2360893590bbd23745e6c48c548566fab396ede0662acd211581052be280f83",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r2_seed0.json": "092d8f5d96a6f03652675f657c8645fb1424fd4fb068ac36ceb1ff4596c24c36",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r2_seed1.json": "37b993169a9f06a963309fef9ebd79d34cf38a98d34c30e8a01a13a8b0028450",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/adapters.safetensors": "1fd4f677179379dd469e9e586acd25fd5383642deea6605518ac0aa7959ebccf",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/qwen.json": "01ed9ca9fcf5999526d8431420bcb7a1f008049fa100215e91c9fc59861f38f5",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/numerical.json": "0110239a8e073c9d0152e370f1b6b1a56bb4d4b0025423536073462848cc4f30",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/training_report.json": "760bdd302bdd94ef7fc6e6b31512caa902e18e4057ac2c457d8c56acbb701874",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/adapters.safetensors": "7a3d42625af7a7b7880f0e8653767479f8cd2aa6deb38d97be4de0e72d28ec25",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/qwen.json": "c5eaf384e3e5d4a008634da42b54b27c9d995ac2de040c6faf609824fed06493",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/numerical.json": "142e3d3a692d5b6eb083d257f013796d0ed6f67e68eef8443262b9c1daa59970",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/training_report.json": "f349ea9d49e97daf8404e5794d2921c7eba4d4f1b2fe90c40a951da829444bc0",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/reopen_scores.json": "e5775f1c2cd6e46bf0dabffb3ba02397bf5a8e5aa89fc01fc6b9a5bf899b27c7",
+      "experiments/learned_timing/mild_repair_study.py": "0b41af82f855593db2dcb81f32de9f94b81aa59b9a2d7e5e7221f6dd87a52bc6"
+    },
+    "checkpoint": "1e703ced7a5ea8f3f30c05ae362580742dd341f24ae828ef9113a23ef0ba2f27",
+    "reference": "test",
+    "seeds": {
+      "canonical": [
+        6501,
+        6502,
+        6503,
+        6504,
+        6505,
+        6506,
+        6507,
+        6508
+      ],
+      "short_spacer": [
+        6511,
+        6512,
+        6513,
+        6514,
+        6515,
+        6516
+      ]
+    },
+    "methods": [
+      "original",
+      "qwen",
+      "mild",
+      "midpoint",
+      "qwen_4",
+      "numeric_4"
+    ],
+    "samples": 256,
+    "lock": "8461337b1f18c19045063bb7fd9485462b8ff682ccd72aa8c8b71cf0113ea218"
+  },
+  "rows": [
+    {
+      "context": "canonical",
+      "seed": 6501,
+      "metrics": {
+        "original": {
+          "hit": 0.5234375,
+          "fbd": 0.3996238299928372,
+          "span": 0.045784606652565306,
+          "diversity": 0.7421731
+        },
+        "qwen": {
+          "hit": 0.57421875,
+          "fbd": 0.44675765680561597,
+          "span": 0.050880938076164284,
+          "diversity": 0.7407515
+        },
+        "mild": {
+          "hit": 0.55078125,
+          "fbd": 0.41249335498745054,
+          "span": 0.048123313274527915,
+          "diversity": 0.7414969
+        },
+        "midpoint": {
+          "hit": 0.62109375,
+          "fbd": 0.3845900355586558,
+          "span": 0.05544955257382012,
+          "diversity": 0.7392741
+        },
+        "qwen_4": {
+          "hit": 0.5546875,
+          "fbd": 0.4202173579427857,
+          "span": 0.0484284449594283,
+          "diversity": 0.7414255
+        },
+        "numeric_4": {
+          "hit": 0.5625,
+          "fbd": 0.40633857872811774,
+          "span": 0.04920219273843864,
+          "diversity": 0.7411699
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            210,
+            0,
+            46,
+            0
+          ],
+          "steps": [
+            210,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            46,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3886
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6502,
+      "metrics": {
+        "original": {
+          "hit": 0.44921875,
+          "fbd": 0.2627732559672751,
+          "span": 0.03688939699009289,
+          "diversity": 0.7438326
+        },
+        "qwen": {
+          "hit": 0.5078125,
+          "fbd": 0.2585562214844437,
+          "span": 0.042291321393222434,
+          "diversity": 0.7424291
+        },
+        "mild": {
+          "hit": 0.4921875,
+          "fbd": 0.24290448903376927,
+          "span": 0.040810984671658716,
+          "diversity": 0.7427918
+        },
+        "midpoint": {
+          "hit": 0.5390625,
+          "fbd": 0.4148490855105855,
+          "span": 0.047416826839974106,
+          "diversity": 0.7414979
+        },
+        "qwen_4": {
+          "hit": 0.5,
+          "fbd": 0.25340959798777973,
+          "span": 0.041231503345981954,
+          "diversity": 0.7425867
+        },
+        "numeric_4": {
+          "hit": 0.5078125,
+          "fbd": 0.24850180902410557,
+          "span": 0.04245667895414246,
+          "diversity": 0.7424233
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            213,
+            0,
+            43,
+            0
+          ],
+          "steps": [
+            213,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            43,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3883
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6503,
+      "metrics": {
+        "original": {
+          "hit": 0.609375,
+          "fbd": 0.47202263308197345,
+          "span": 0.054211961622056944,
+          "diversity": 0.7393162
+        },
+        "qwen": {
+          "hit": 0.6328125,
+          "fbd": 0.4647820302143124,
+          "span": 0.05775519603136131,
+          "diversity": 0.7384665
+        },
+        "mild": {
+          "hit": 0.640625,
+          "fbd": 0.51883791696633,
+          "span": 0.05788954297864864,
+          "diversity": 0.7381311
+        },
+        "midpoint": {
+          "hit": 0.68359375,
+          "fbd": 0.34340077761975607,
+          "span": 0.06147995888961515,
+          "diversity": 0.736567
+        },
+        "qwen_4": {
+          "hit": 0.6484375,
+          "fbd": 0.5220652073631875,
+          "span": 0.0593914711973765,
+          "diversity": 0.7378327
+        },
+        "numeric_4": {
+          "hit": 0.65625,
+          "fbd": 0.5292689151014649,
+          "span": 0.059293567932248145,
+          "diversity": 0.7377086
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            206,
+            0,
+            50,
+            0
+          ],
+          "steps": [
+            206,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3890
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6504,
+      "metrics": {
+        "original": {
+          "hit": 0.53515625,
+          "fbd": 0.20551470050643417,
+          "span": 0.044498568702164606,
+          "diversity": 0.7417408
+        },
+        "qwen": {
+          "hit": 0.5859375,
+          "fbd": 0.21359681990567836,
+          "span": 0.05015253124128548,
+          "diversity": 0.7402474
+        },
+        "mild": {
+          "hit": 0.57421875,
+          "fbd": 0.2111326856502096,
+          "span": 0.0491305727821331,
+          "diversity": 0.7407358
+        },
+        "midpoint": {
+          "hit": 0.62890625,
+          "fbd": 0.24526989116116837,
+          "span": 0.0577883943335867,
+          "diversity": 0.7387166
+        },
+        "qwen_4": {
+          "hit": 0.5859375,
+          "fbd": 0.2738083621560179,
+          "span": 0.05076909662443484,
+          "diversity": 0.7403072
+        },
+        "numeric_4": {
+          "hit": 0.58203125,
+          "fbd": 0.22094312533020855,
+          "span": 0.04919448459871129,
+          "diversity": 0.740497
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            211,
+            0,
+            45,
+            0
+          ],
+          "steps": [
+            211,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3885
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6505,
+      "metrics": {
+        "original": {
+          "hit": 0.53125,
+          "fbd": 0.4536378624613633,
+          "span": 0.04503318264292048,
+          "diversity": 0.7424098
+        },
+        "qwen": {
+          "hit": 0.56640625,
+          "fbd": 0.5590442238820472,
+          "span": 0.0490467407012027,
+          "diversity": 0.7415329
+        },
+        "mild": {
+          "hit": 0.5703125,
+          "fbd": 0.47231291071945947,
+          "span": 0.04958217375961488,
+          "diversity": 0.7413592
+        },
+        "midpoint": {
+          "hit": 0.6171875,
+          "fbd": 0.5167418210938877,
+          "span": 0.05534907251561205,
+          "diversity": 0.7397437
+        },
+        "qwen_4": {
+          "hit": 0.5859375,
+          "fbd": 0.49489675769702046,
+          "span": 0.051439528563861005,
+          "diversity": 0.7407958
+        },
+        "numeric_4": {
+          "hit": 0.5859375,
+          "fbd": 0.5059226092944122,
+          "span": 0.05192239486812743,
+          "diversity": 0.7408791
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            206,
+            0,
+            50,
+            0
+          ],
+          "steps": [
+            206,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3890
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6506,
+      "metrics": {
+        "original": {
+          "hit": 0.5078125,
+          "fbd": 0.350266592782873,
+          "span": 0.04335572176784285,
+          "diversity": 0.7427535
+        },
+        "qwen": {
+          "hit": 0.55078125,
+          "fbd": 0.35322116134140913,
+          "span": 0.04644165046364973,
+          "diversity": 0.7416862
+        },
+        "mild": {
+          "hit": 0.546875,
+          "fbd": 0.4335330299812199,
+          "span": 0.047129071699334946,
+          "diversity": 0.7415786
+        },
+        "midpoint": {
+          "hit": 0.6015625,
+          "fbd": 0.40979400258336796,
+          "span": 0.05389037089958222,
+          "diversity": 0.7394553
+        },
+        "qwen_4": {
+          "hit": 0.5625,
+          "fbd": 0.46293583182949405,
+          "span": 0.04937568718054483,
+          "diversity": 0.7411524
+        },
+        "numeric_4": {
+          "hit": 0.5625,
+          "fbd": 0.4555861171564217,
+          "span": 0.049313419609108775,
+          "diversity": 0.7411252
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            199,
+            0,
+            57,
+            0
+          ],
+          "steps": [
+            199,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            57,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3897
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6507,
+      "metrics": {
+        "original": {
+          "hit": 0.5078125,
+          "fbd": 0.42642238045237235,
+          "span": 0.043216301150387576,
+          "diversity": 0.7430486
+        },
+        "qwen": {
+          "hit": 0.55859375,
+          "fbd": 0.411477284376101,
+          "span": 0.04786562041479549,
+          "diversity": 0.7415617
+        },
+        "mild": {
+          "hit": 0.54296875,
+          "fbd": 0.4094736949787823,
+          "span": 0.0465043435152493,
+          "diversity": 0.7421838
+        },
+        "midpoint": {
+          "hit": 0.59375,
+          "fbd": 0.34155792367322135,
+          "span": 0.05415142430546403,
+          "diversity": 0.7398636
+        },
+        "qwen_4": {
+          "hit": 0.5546875,
+          "fbd": 0.43411558343992596,
+          "span": 0.04838532197250486,
+          "diversity": 0.7418218
+        },
+        "numeric_4": {
+          "hit": 0.5546875,
+          "fbd": 0.3894566823795884,
+          "span": 0.048425916482226675,
+          "diversity": 0.7418461
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            201,
+            0,
+            55,
+            0
+          ],
+          "steps": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            55,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3895
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6508,
+      "metrics": {
+        "original": {
+          "hit": 0.46875,
+          "fbd": 0.20386487995180147,
+          "span": 0.03943666558389415,
+          "diversity": 0.7440909
+        },
+        "qwen": {
+          "hit": 0.53515625,
+          "fbd": 0.15055811986635703,
+          "span": 0.046153990199831456,
+          "diversity": 0.742384
+        },
+        "mild": {
+          "hit": 0.51171875,
+          "fbd": 0.20595432042508222,
+          "span": 0.0432862243734663,
+          "diversity": 0.7429603
+        },
+        "midpoint": {
+          "hit": 0.578125,
+          "fbd": 0.144861572073971,
+          "span": 0.050094507612189275,
+          "diversity": 0.7407122
+        },
+        "qwen_4": {
+          "hit": 0.52734375,
+          "fbd": 0.21450654705010308,
+          "span": 0.044827517567014336,
+          "diversity": 0.7425492
+        },
+        "numeric_4": {
+          "hit": 0.5234375,
+          "fbd": 0.19045501254953479,
+          "span": 0.043993205009893815,
+          "diversity": 0.7426872
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            206,
+            0,
+            50,
+            0
+          ],
+          "steps": [
+            206,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3890
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6511,
+      "metrics": {
+        "original": {
+          "hit": 0.5078125,
+          "fbd": 0.41396467032723194,
+          "span": 0.05615428763506625,
+          "diversity": 0.7438264
+        },
+        "qwen": {
+          "hit": 0.5390625,
+          "fbd": 0.42949741837546895,
+          "span": 0.06136202460583303,
+          "diversity": 0.7428666
+        },
+        "mild": {
+          "hit": 0.5390625,
+          "fbd": 0.39709885015365387,
+          "span": 0.06054910277548027,
+          "diversity": 0.7429002
+        },
+        "midpoint": {
+          "hit": 0.59375,
+          "fbd": 0.4075411995754976,
+          "span": 0.07144895946680772,
+          "diversity": 0.740896
+        },
+        "qwen_4": {
+          "hit": 0.546875,
+          "fbd": 0.3785929791807163,
+          "span": 0.06114991592296627,
+          "diversity": 0.742575
+        },
+        "numeric_4": {
+          "hit": 0.55078125,
+          "fbd": 0.40684823601916165,
+          "span": 0.06267875969977292,
+          "diversity": 0.7425221
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            205,
+            0,
+            51,
+            0
+          ],
+          "steps": [
+            205,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3891
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6512,
+      "metrics": {
+        "original": {
+          "hit": 0.45703125,
+          "fbd": 0.8381294474790657,
+          "span": 0.05190387782376804,
+          "diversity": 0.7450581
+        },
+        "qwen": {
+          "hit": 0.48828125,
+          "fbd": 0.7238817510162718,
+          "span": 0.05439198415875472,
+          "diversity": 0.744131
+        },
+        "mild": {
+          "hit": 0.5234375,
+          "fbd": 0.8152991521713666,
+          "span": 0.061214880896644126,
+          "diversity": 0.7432448
+        },
+        "midpoint": {
+          "hit": 0.5390625,
+          "fbd": 0.6664476029339141,
+          "span": 0.06121060352878808,
+          "diversity": 0.7426329
+        },
+        "qwen_4": {
+          "hit": 0.53515625,
+          "fbd": 0.8330191069190782,
+          "span": 0.062131569697811334,
+          "diversity": 0.7430222
+        },
+        "numeric_4": {
+          "hit": 0.53515625,
+          "fbd": 0.8004923043957106,
+          "span": 0.06396271995561456,
+          "diversity": 0.7428431
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            201,
+            0,
+            55,
+            0
+          ],
+          "steps": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            55,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3895
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6513,
+      "metrics": {
+        "original": {
+          "hit": 0.48046875,
+          "fbd": 0.5431307546314983,
+          "span": 0.04824418766706852,
+          "diversity": 0.7440953
+        },
+        "qwen": {
+          "hit": 0.53125,
+          "fbd": 0.5485341930696208,
+          "span": 0.055547204132683534,
+          "diversity": 0.7426944
+        },
+        "mild": {
+          "hit": 0.53515625,
+          "fbd": 0.4785495733633205,
+          "span": 0.056515141172280486,
+          "diversity": 0.7425926
+        },
+        "midpoint": {
+          "hit": 0.5625,
+          "fbd": 0.5749171403522553,
+          "span": 0.061426337609660694,
+          "diversity": 0.7412025
+        },
+        "qwen_4": {
+          "hit": 0.5390625,
+          "fbd": 0.4670470327302958,
+          "span": 0.057380165325605095,
+          "diversity": 0.7424863
+        },
+        "numeric_4": {
+          "hit": 0.5390625,
+          "fbd": 0.49242564776239917,
+          "span": 0.057021149833899096,
+          "diversity": 0.7424897
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            206,
+            0,
+            50,
+            0
+          ],
+          "steps": [
+            206,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3890
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6514,
+      "metrics": {
+        "original": {
+          "hit": 0.50390625,
+          "fbd": 0.2077011263044355,
+          "span": 0.05614459442949269,
+          "diversity": 0.7426494
+        },
+        "qwen": {
+          "hit": 0.55078125,
+          "fbd": 0.1706020041598606,
+          "span": 0.06320913343620481,
+          "diversity": 0.7415265
+        },
+        "mild": {
+          "hit": 0.5546875,
+          "fbd": 0.17714927337455322,
+          "span": 0.06316822559276528,
+          "diversity": 0.741359
+        },
+        "midpoint": {
+          "hit": 0.58984375,
+          "fbd": 0.21804910650266862,
+          "span": 0.0704990101898983,
+          "diversity": 0.7404357
+        },
+        "qwen_4": {
+          "hit": 0.5625,
+          "fbd": 0.16930594613163663,
+          "span": 0.06417275453648214,
+          "diversity": 0.7411213
+        },
+        "numeric_4": {
+          "hit": 0.56640625,
+          "fbd": 0.18014671591239306,
+          "span": 0.0639830054323726,
+          "diversity": 0.7411707
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            207,
+            0,
+            49,
+            0
+          ],
+          "steps": [
+            207,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3889
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6515,
+      "metrics": {
+        "original": {
+          "hit": 0.5,
+          "fbd": 0.2713626262576412,
+          "span": 0.05447864639002319,
+          "diversity": 0.7431217
+        },
+        "qwen": {
+          "hit": 0.5234375,
+          "fbd": 0.2667772677951774,
+          "span": 0.0592679341197936,
+          "diversity": 0.7425074
+        },
+        "mild": {
+          "hit": 0.5390625,
+          "fbd": 0.2378973833046807,
+          "span": 0.05997737495757395,
+          "diversity": 0.7420177
+        },
+        "midpoint": {
+          "hit": 0.58203125,
+          "fbd": 0.19283146182062438,
+          "span": 0.06722390870319053,
+          "diversity": 0.7406736
+        },
+        "qwen_4": {
+          "hit": 0.55078125,
+          "fbd": 0.22898268941655786,
+          "span": 0.061874412517180705,
+          "diversity": 0.741717
+        },
+        "numeric_4": {
+          "hit": 0.55078125,
+          "fbd": 0.21794643056907148,
+          "span": 0.06133181359538971,
+          "diversity": 0.7416609
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            198,
+            0,
+            58,
+            0
+          ],
+          "steps": [
+            198,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            58,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3898
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6516,
+      "metrics": {
+        "original": {
+          "hit": 0.4921875,
+          "fbd": 0.3522834196846176,
+          "span": 0.05228345730840299,
+          "diversity": 0.7433763
+        },
+        "qwen": {
+          "hit": 0.546875,
+          "fbd": 0.2383897359179521,
+          "span": 0.05889023539876451,
+          "diversity": 0.7418494
+        },
+        "mild": {
+          "hit": 0.53515625,
+          "fbd": 0.317088722394832,
+          "span": 0.05875202509920887,
+          "diversity": 0.742258
+        },
+        "midpoint": {
+          "hit": 0.6015625,
+          "fbd": 0.3794254251613758,
+          "span": 0.06963310196931927,
+          "diversity": 0.7397214
+        },
+        "qwen_4": {
+          "hit": 0.55078125,
+          "fbd": 0.31080429389080066,
+          "span": 0.06053224229646599,
+          "diversity": 0.7417987
+        },
+        "numeric_4": {
+          "hit": 0.546875,
+          "fbd": 0.3042607910561479,
+          "span": 0.060221964845755954,
+          "diversity": 0.7418718
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "mild": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            214,
+            0,
+            42,
+            0
+          ],
+          "steps": [
+            214,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            42,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3882
+        },
+        "qwen_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_4": {
+          "actions": [
+            252,
+            0,
+            0,
+            4
+          ],
+          "steps": [
+            252,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    }
+  ]
+}

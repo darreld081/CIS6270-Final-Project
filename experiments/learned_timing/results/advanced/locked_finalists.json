@@ -1,0 +1,30 @@
+{
+  "validation_files_sha256": {
+    "validation_summary.json": "8286dfc1291da23c1a508623d49ff1a064a25ce6bc45433448f676f30163e1f0",
+    "numeric_policy.json": "9adb86d71c21890f51ecaf1b9c61273329a9d8eabb4c2914c15dc6e8a3318dc3",
+    "qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+    "conditional_policy.json": "6b410968296714bd985cc30c14115d5e313f614d41ef418a58023f4f45701f7c"
+  },
+  "final_seeds": [
+    1401,
+    1402
+  ],
+  "samples_per_seed_and_checkpoint": 384,
+  "checkpoint_seeds": [
+    0,
+    1,
+    2
+  ],
+  "reference": "test",
+  "steps": 16,
+  "methods": [
+    "control",
+    "coupled",
+    "slight",
+    "learned_value_mild",
+    "learned_both_mild",
+    "qwen_timing",
+    "qwen_value",
+    "qwen_both"
+  ]
+}

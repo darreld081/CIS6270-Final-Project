@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "numeric_policy.json": "9adb86d71c21890f51ecaf1b9c61273329a9d8eabb4c2914c15dc6e8a3318dc3",
+    "qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+    "priority_policy.json": "51a15472cd1c4ada9e6a5e6496020634ac36deb360b9c5480ef1280ad27f0158",
+    "priority_validation_summary.json": "215a793358313024e78a01cbb2bd3a07a576a309b260ca332db5992f597e148b"
+  },
+  "methods": [
+    "control",
+    "learned_value_mild",
+    "qwen_value",
+    "priority_strong",
+    "priority_learned"
+  ],
+  "checkpoint_seeds": [
+    0,
+    1,
+    2
+  ],
+  "seeds": [
+    1601,
+    1602
+  ],
+  "samples_per_seed": 384,
+  "steps": 16,
+  "reference": "test"
+}

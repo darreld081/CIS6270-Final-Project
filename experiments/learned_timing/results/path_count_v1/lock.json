@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "experiments/learned_timing/path_count_study.py": "a8ce1b21cbf6ad32caf54b558b2eea2af139b1141849c6c7fc3fb7babaf35af7",
+    "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+    "experiments/learned_timing/path_count_qwen.py": "a6ea39cd25ae893645f58387e5afb96aa2f07401ec5f1d34c6ff7eaeb743dd2b",
+    "experiments/learned_timing/train_policy.py": "efbfda6114fcc527d241235abe5c81bb1422e5ed2bbbb5a350bae0f2990d98a8",
+    "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+    "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+    "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+    "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+    "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+    "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+    "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+    "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+    "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+    "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+    "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+    "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+    "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+    "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+    "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+    "experiments/learned_timing/results/repair_quality_v1/replay_seed0.json": "3a5282fd85dc7c789b9845c0bacadf4fd8f259e56fca5a18ea82344c447393ae",
+    "experiments/learned_timing/results/repair_quality_v1/replay_seed1.json": "ad9f555ed5bc37922a58ff4e6b389e13fbbb39edf3fdacfe6dd2f5ddf4c48b4d",
+    "experiments/learned_timing/results/path_count_v1/replay_r1_seed0.json": "48615eb7abc3891273fd5e02123ff87b4080ada994a76e7b9c768c2f4b60f6c2",
+    "experiments/learned_timing/results/path_count_v1/replay_r1_seed1.json": "96ff28cef2d4940c8b4013a3bd75678a94131e1f463abf08469d22c8b484bf7f",
+    "experiments/learned_timing/results/path_count_v1/replay_r2_seed0.json": "1bbf4117c094e11e6ea07f12df915f28cf2e146c025ca96de9023973686edd39",
+    "experiments/learned_timing/results/path_count_v1/replay_r2_seed1.json": "25606a21bf1acf9d874e64b0febdcc3a61d6eabe7750523fad6ad09afe4f40dd",
+    "experiments/learned_timing/results/path_count_v1/round1/policy.json": "f070a13f1bdf5e7e8b00056ab5609c904a0338c52044327b5d3a6348cc6a29c7",
+    "experiments/learned_timing/results/path_count_v1/round1/pooled_policy.json": "a3fadfc6d46d931451a4cc16db87583fd1ef689ca1b46002e4953ebc1a72b873",
+    "experiments/learned_timing/results/path_count_v1/round1/training_report.json": "54bcaa8d023ebd18f45707852181a951a3c100eee797c1899614d0b4e96c48ca",
+    "experiments/learned_timing/results/path_count_v1/round1/adapters.safetensors": "d1ffda9c35ba647ece5ea559a87eae824e1fa9623d298be40b21d3e77d53a16a",
+    "experiments/learned_timing/results/path_count_v1/round2/policy.json": "aa39cc9ea77f496d320dfcdee04f4a510a4374749e494dadb141e333bb41f1ac",
+    "experiments/learned_timing/results/path_count_v1/round2/pooled_policy.json": "80b15e21d7b50c110ba354b27d3140b8a3510776fa0d8394ced071a7f79f0e93",
+    "experiments/learned_timing/results/path_count_v1/round2/training_report.json": "dcb2d1461a807d6049f6cc060c3689b12ab0c0ca7abe2e97aaf86442ccf9d0bd",
+    "experiments/learned_timing/results/path_count_v1/round2/adapters.safetensors": "281875ab40ec985ed3472b7e527d9a187953c5ada997c5f5777126097579fb01"
+  },
+  "validation": {
+    "validate_seed0.json": "e4d089da9ceea644b553839c5c56663efbf8636bc73bf9a5bac7e337b138bcbe",
+    "validate_seed1.json": "e5bab945b539ac4a4eadc07a9f011a9270e2dced6524c0d80a6f643ebfa8db29"
+  },
+  "fit_checkpoints": {
+    "0": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6",
+    "1": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+  },
+  "holdout_checkpoint": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+  "holdout_seeds": {
+    "canonical": [
+      4301,
+      4302,
+      4303,
+      4304,
+      4305,
+      4306
+    ],
+    "short_spacer": [
+      4311,
+      4312,
+      4313,
+      4314
+    ]
+  },
+  "methods": [
+    "original",
+    "slight",
+    "qwen",
+    "qwen_count",
+    "qwen_feedback",
+    "pooled_feedback"
+  ],
+  "samples": 256,
+  "selected": "qwen_feedback",
+  "validation_pass": true,
+  "quality_limits": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "diversity_drop": 0.003
+  },
+  "selection": "Highest mean validation hits passing quality on both checkpoints, else exploratory."
+}

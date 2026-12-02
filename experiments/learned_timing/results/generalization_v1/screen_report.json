@@ -1,0 +1,956 @@
+{
+  "schema": "regularized_sampling_report_v1",
+  "quality_allowance": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "outside": 0.0003,
+    "diversity": -0.003
+  },
+  "transfer_floor_vs_qwen": -0.01,
+  "interval_method": "Paired whole-seed percentile bootstrap within fixed checkpoint and context groups",
+  "aggregate_weighting": "Equal weight across groups and across sampling seeds within each group",
+  "references": {
+    "val": {
+      "groups": [
+        {
+          "checkpoint": "seed0",
+          "context": "canonical",
+          "seeds": [
+            2201,
+            2202,
+            2203
+          ],
+          "groups": 1,
+          "seed_blocks": 3,
+          "samples_per_method": 768,
+          "interval_status": "available",
+          "methods": {
+            "control": {
+              "hit": 0.5625,
+              "fbd": 0.2997281664801991,
+              "span": 0.04849672909485725,
+              "outside": 0.002299425318328293,
+              "diversity": 0.7414211333333333,
+              "paired_hit": {
+                "slight": {
+                  "delta": -0.02734375,
+                  "ci95": [
+                    -0.03125,
+                    -0.01953125
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.04817708333333337,
+                  "ci95": [
+                    -0.0625,
+                    -0.0390625
+                  ]
+                },
+                "qwen": {
+                  "delta": -0.02994791666666663,
+                  "ci95": [
+                    -0.03125,
+                    -0.02734375
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": 0.0,
+                "span": 0.0,
+                "outside": 0.0,
+                "diversity": 0.0
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "slight": {
+              "hit": 0.58984375,
+              "fbd": 0.28039034869857105,
+              "span": 0.051392107531380994,
+              "outside": 0.002287760618529914,
+              "diversity": 0.7404883,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.02734375,
+                  "ci95": [
+                    0.01953125,
+                    0.03125
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.02083333333333337,
+                  "ci95": [
+                    -0.03125,
+                    -0.0078125
+                  ]
+                },
+                "qwen": {
+                  "delta": -0.0026041666666666297,
+                  "ci95": [
+                    -0.0078125,
+                    0.0
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.019337817781628075,
+                "span": 0.0028953784365237448,
+                "outside": -1.1664699798378739e-05,
+                "diversity": -0.0009328333333332717
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "early_fixed": {
+              "hit": 0.6106770833333334,
+              "fbd": 0.26361875949209573,
+              "span": 0.05417995530149241,
+              "outside": 0.0023056557419068005,
+              "diversity": 0.7398188000000001,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.04817708333333337,
+                  "ci95": [
+                    0.0390625,
+                    0.0625
+                  ]
+                },
+                "slight": {
+                  "delta": 0.02083333333333337,
+                  "ci95": [
+                    0.0078125,
+                    0.03125
+                  ]
+                },
+                "qwen": {
+                  "delta": 0.01822916666666674,
+                  "ci95": [
+                    0.0078125,
+                    0.03125
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.03610940698810339,
+                "span": 0.00568322620663516,
+                "outside": 6.2304235785076365e-06,
+                "diversity": -0.0016023333333331502
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "qwen": {
+              "hit": 0.5924479166666666,
+              "fbd": 0.2717566495974613,
+              "span": 0.05190064297260607,
+              "outside": 0.002290020913918734,
+              "diversity": 0.7405302333333333,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.02994791666666663,
+                  "ci95": [
+                    0.02734375,
+                    0.03125
+                  ]
+                },
+                "slight": {
+                  "delta": 0.0026041666666666297,
+                  "ci95": [
+                    0.0,
+                    0.0078125
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.01822916666666674,
+                  "ci95": [
+                    -0.03125,
+                    -0.0078125
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.0279715168827378,
+                "span": 0.0034039138777488195,
+                "outside": -9.404404409558975e-06,
+                "diversity": -0.0008908999999999168
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "regularized": {
+              "hit": 0.6197916666666666,
+              "fbd": 0.3011072230708199,
+              "span": 0.054430076361707304,
+              "outside": 0.002212214370048158,
+              "diversity": 0.739704,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.05729166666666663,
+                  "ci95": [
+                    0.02734375,
+                    0.078125
+                  ]
+                },
+                "slight": {
+                  "delta": 0.02994791666666663,
+                  "ci95": [
+                    -0.00390625,
+                    0.046875
+                  ]
+                },
+                "early_fixed": {
+                  "delta": 0.00911458333333326,
+                  "ci95": [
+                    -0.01171875,
+                    0.0234375
+                  ]
+                },
+                "qwen": {
+                  "delta": 0.02734375,
+                  "ci95": [
+                    -0.00390625,
+                    0.046875
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": 0.0013790565906207641,
+                "span": 0.0059333472668500545,
+                "outside": -8.721094828013486e-05,
+                "diversity": -0.0017171333333332317
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            }
+          }
+        },
+        {
+          "checkpoint": "seed1",
+          "context": "canonical",
+          "seeds": [
+            2211,
+            2212,
+            2213
+          ],
+          "groups": 1,
+          "seed_blocks": 3,
+          "samples_per_method": 768,
+          "interval_status": "available",
+          "methods": {
+            "control": {
+              "hit": 0.5260416666666666,
+              "fbd": 0.34041081810802726,
+              "span": 0.044359629634166904,
+              "outside": 0.0023122427057417332,
+              "diversity": 0.7427027,
+              "paired_hit": {
+                "slight": {
+                  "delta": -0.02473958333333337,
+                  "ci95": [
+                    -0.03125,
+                    -0.01953125
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.03776041666666674,
+                  "ci95": [
+                    -0.046875,
+                    -0.0234375
+                  ]
+                },
+                "qwen": {
+                  "delta": -0.03515625,
+                  "ci95": [
+                    -0.0390625,
+                    -0.03125
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": 0.0,
+                "span": 0.0,
+                "outside": 0.0,
+                "diversity": 0.0
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "slight": {
+              "hit": 0.55078125,
+              "fbd": 0.3127708257637553,
+              "span": 0.04707043286545714,
+              "outside": 0.002324039392604707,
+              "diversity": 0.7419819333333333,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.02473958333333337,
+                  "ci95": [
+                    0.01953125,
+                    0.03125
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.01302083333333337,
+                  "ci95": [
+                    -0.0234375,
+                    -0.00390625
+                  ]
+                },
+                "qwen": {
+                  "delta": -0.01041666666666663,
+                  "ci95": [
+                    -0.015625,
+                    -0.0078125
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.027639992344271946,
+                "span": 0.0027108032312902347,
+                "outside": 1.1796686862973731e-05,
+                "diversity": -0.0007207666666667611
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "early_fixed": {
+              "hit": 0.5638020833333334,
+              "fbd": 0.2984919950059807,
+              "span": 0.04862772444351952,
+              "outside": 0.0023425844686312714,
+              "diversity": 0.7415570333333333,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.03776041666666674,
+                  "ci95": [
+                    0.0234375,
+                    0.046875
+                  ]
+                },
+                "slight": {
+                  "delta": 0.01302083333333337,
+                  "ci95": [
+                    0.00390625,
+                    0.0234375
+                  ]
+                },
+                "qwen": {
+                  "delta": 0.0026041666666667407,
+                  "ci95": [
+                    -0.01171875,
+                    0.015625
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.04191882310204653,
+                "span": 0.004268094809352613,
+                "outside": 3.0341762889538135e-05,
+                "diversity": -0.0011456666666667115
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "qwen": {
+              "hit": 0.5611979166666666,
+              "fbd": 0.31745566932668484,
+              "span": 0.048778360234722436,
+              "outside": 0.002326204392425904,
+              "diversity": 0.7416527666666667,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.03515625,
+                  "ci95": [
+                    0.03125,
+                    0.0390625
+                  ]
+                },
+                "slight": {
+                  "delta": 0.01041666666666663,
+                  "ci95": [
+                    0.0078125,
+                    0.015625
+                  ]
+                },
+                "early_fixed": {
+                  "delta": -0.0026041666666667407,
+                  "ci95": [
+                    -0.015625,
+                    0.01171875
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.022955148781342416,
+                "span": 0.004418730600555532,
+                "outside": 1.3961686684170731e-05,
+                "diversity": -0.0010499333333333638
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": true,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": true
+            },
+            "regularized": {
+              "hit": 0.5924479166666666,
+              "fbd": 0.3166791429738905,
+              "span": 0.05380932210977938,
+              "outside": 0.0022930165049531363,
+              "diversity": 0.7408236,
+              "paired_hit": {
+                "control": {
+                  "delta": 0.06640625,
+                  "ci95": [
+                    0.02734375,
+                    0.09765625
+                  ]
+                },
+                "slight": {
+                  "delta": 0.04166666666666663,
+                  "ci95": [
+                    0.0078125,
+                    0.06640625
+                  ]
+                },
+                "early_fixed": {
+                  "delta": 0.02864583333333326,
+                  "ci95": [
+                    0.00390625,
+                    0.0546875
+                  ]
+                },
+                "qwen": {
+                  "delta": 0.03125,
+                  "ci95": [
+                    -0.0078125,
+                    0.05859375
+                  ]
+                }
+              },
+              "quality_deltas_from_control": {
+                "fbd": -0.023731675134136765,
+                "span": 0.009449692475612476,
+                "outside": -1.9226200788596912e-05,
+                "diversity": -0.0018791000000000224
+              },
+              "quality_pass_by_metric": {
+                "fbd": true,
+                "span": false,
+                "outside": true,
+                "diversity": true
+              },
+              "quality_pass": false
+            }
+          }
+        }
+      ],
+      "overall": {
+        "groups": 2,
+        "seed_blocks": 6,
+        "samples_per_method": 1536,
+        "interval_status": "available",
+        "methods": {
+          "control": {
+            "hit": 0.5442708333333333,
+            "fbd": 0.3200694922941132,
+            "span": 0.04642817936451207,
+            "outside": 0.0023058340120350133,
+            "diversity": 0.7420619166666667,
+            "paired_hit": {
+              "slight": {
+                "delta": -0.02604166666666674,
+                "ci95": [
+                  -0.02994791666666674,
+                  -0.02213541666666663
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.04296875000000011,
+                "ci95": [
+                  -0.05078125,
+                  -0.03515624999999989
+                ]
+              },
+              "qwen": {
+                "delta": -0.03255208333333337,
+                "ci95": [
+                  -0.03450520833333337,
+                  -0.03059895833333326
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": 0.0,
+              "span": 0.0,
+              "outside": 0.0,
+              "diversity": 0.0
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "slight": {
+            "hit": 0.5703125,
+            "fbd": 0.2965805872311632,
+            "span": 0.049231270198419066,
+            "outside": 0.0023059000055673106,
+            "diversity": 0.7412351166666666,
+            "paired_hit": {
+              "control": {
+                "delta": 0.02604166666666674,
+                "ci95": [
+                  0.02213541666666663,
+                  0.02994791666666674
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.01692708333333337,
+                "ci95": [
+                  -0.02408854166666674,
+                  -0.009765624999999889
+                ]
+              },
+              "qwen": {
+                "delta": -0.00651041666666663,
+                "ci95": [
+                  -0.009114583333333481,
+                  -0.00390625
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.023488905062949983,
+              "span": 0.002803090833906993,
+              "outside": 6.599353229727947e-08,
+              "diversity": -0.0008268000000000164
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "early_fixed": {
+            "hit": 0.5872395833333334,
+            "fbd": 0.28105537724903823,
+            "span": 0.05140383987250596,
+            "outside": 0.002324120105269036,
+            "diversity": 0.7406879166666667,
+            "paired_hit": {
+              "control": {
+                "delta": 0.04296875000000011,
+                "ci95": [
+                  0.03515624999999989,
+                  0.05078125
+                ]
+              },
+              "slight": {
+                "delta": 0.01692708333333337,
+                "ci95": [
+                  0.009765624999999889,
+                  0.02408854166666674
+                ]
+              },
+              "qwen": {
+                "delta": 0.01041666666666674,
+                "ci95": [
+                  0.001953125,
+                  0.01888020833333326
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.03901411504507496,
+              "span": 0.00497566050799389,
+              "outside": 1.828609323402267e-05,
+              "diversity": -0.0013739999999999863
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "qwen": {
+            "hit": 0.5768229166666666,
+            "fbd": 0.2946061594620731,
+            "span": 0.05033950160366425,
+            "outside": 0.002308112653172319,
+            "diversity": 0.7410915,
+            "paired_hit": {
+              "control": {
+                "delta": 0.03255208333333337,
+                "ci95": [
+                  0.03059895833333326,
+                  0.03450520833333337
+                ]
+              },
+              "slight": {
+                "delta": 0.00651041666666663,
+                "ci95": [
+                  0.00390625,
+                  0.009114583333333481
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.01041666666666674,
+                "ci95": [
+                  -0.01888020833333326,
+                  -0.001953125
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.02546333283204011,
+              "span": 0.003911322239152179,
+              "outside": 2.2786411373056613e-06,
+              "diversity": -0.0009704166666666403
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "regularized": {
+            "hit": 0.6061197916666666,
+            "fbd": 0.3088931830223552,
+            "span": 0.05411969923574334,
+            "outside": 0.002252615437500647,
+            "diversity": 0.7402638,
+            "paired_hit": {
+              "control": {
+                "delta": 0.06184895833333337,
+                "ci95": [
+                  0.04166666666666663,
+                  0.08203125
+                ]
+              },
+              "slight": {
+                "delta": 0.03580729166666663,
+                "ci95": [
+                  0.01757812499999989,
+                  0.05403645833333326
+                ]
+              },
+              "early_fixed": {
+                "delta": 0.01888020833333326,
+                "ci95": [
+                  0.00455729166666663,
+                  0.033203125
+                ]
+              },
+              "qwen": {
+                "delta": 0.029296875,
+                "ci95": [
+                  0.009765624999999889,
+                  0.04882812499999989
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.011176309271758,
+              "span": 0.0076915198712312685,
+              "outside": -5.3218574534366105e-05,
+              "diversity": -0.001798116666666627
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": false,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": false
+          }
+        }
+      },
+      "canonical": {
+        "groups": 2,
+        "seed_blocks": 6,
+        "samples_per_method": 1536,
+        "interval_status": "available",
+        "methods": {
+          "control": {
+            "hit": 0.5442708333333333,
+            "fbd": 0.3200694922941132,
+            "span": 0.04642817936451207,
+            "outside": 0.0023058340120350133,
+            "diversity": 0.7420619166666667,
+            "paired_hit": {
+              "slight": {
+                "delta": -0.02604166666666674,
+                "ci95": [
+                  -0.02994791666666674,
+                  -0.02213541666666663
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.04296875000000011,
+                "ci95": [
+                  -0.05078125,
+                  -0.03515624999999989
+                ]
+              },
+              "qwen": {
+                "delta": -0.03255208333333337,
+                "ci95": [
+                  -0.03450520833333337,
+                  -0.03059895833333326
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": 0.0,
+              "span": 0.0,
+              "outside": 0.0,
+              "diversity": 0.0
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "slight": {
+            "hit": 0.5703125,
+            "fbd": 0.2965805872311632,
+            "span": 0.049231270198419066,
+            "outside": 0.0023059000055673106,
+            "diversity": 0.7412351166666666,
+            "paired_hit": {
+              "control": {
+                "delta": 0.02604166666666674,
+                "ci95": [
+                  0.02213541666666663,
+                  0.02994791666666674
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.01692708333333337,
+                "ci95": [
+                  -0.02408854166666674,
+                  -0.009765624999999889
+                ]
+              },
+              "qwen": {
+                "delta": -0.00651041666666663,
+                "ci95": [
+                  -0.009114583333333481,
+                  -0.00390625
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.023488905062949983,
+              "span": 0.002803090833906993,
+              "outside": 6.599353229727947e-08,
+              "diversity": -0.0008268000000000164
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "early_fixed": {
+            "hit": 0.5872395833333334,
+            "fbd": 0.28105537724903823,
+            "span": 0.05140383987250596,
+            "outside": 0.002324120105269036,
+            "diversity": 0.7406879166666667,
+            "paired_hit": {
+              "control": {
+                "delta": 0.04296875000000011,
+                "ci95": [
+                  0.03515624999999989,
+                  0.05078125
+                ]
+              },
+              "slight": {
+                "delta": 0.01692708333333337,
+                "ci95": [
+                  0.009765624999999889,
+                  0.02408854166666674
+                ]
+              },
+              "qwen": {
+                "delta": 0.01041666666666674,
+                "ci95": [
+                  0.001953125,
+                  0.01888020833333326
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.03901411504507496,
+              "span": 0.00497566050799389,
+              "outside": 1.828609323402267e-05,
+              "diversity": -0.0013739999999999863
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "qwen": {
+            "hit": 0.5768229166666666,
+            "fbd": 0.2946061594620731,
+            "span": 0.05033950160366425,
+            "outside": 0.002308112653172319,
+            "diversity": 0.7410915,
+            "paired_hit": {
+              "control": {
+                "delta": 0.03255208333333337,
+                "ci95": [
+                  0.03059895833333326,
+                  0.03450520833333337
+                ]
+              },
+              "slight": {
+                "delta": 0.00651041666666663,
+                "ci95": [
+                  0.00390625,
+                  0.009114583333333481
+                ]
+              },
+              "early_fixed": {
+                "delta": -0.01041666666666674,
+                "ci95": [
+                  -0.01888020833333326,
+                  -0.001953125
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.02546333283204011,
+              "span": 0.003911322239152179,
+              "outside": 2.2786411373056613e-06,
+              "diversity": -0.0009704166666666403
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": true,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": true
+          },
+          "regularized": {
+            "hit": 0.6061197916666666,
+            "fbd": 0.3088931830223552,
+            "span": 0.05411969923574334,
+            "outside": 0.002252615437500647,
+            "diversity": 0.7402638,
+            "paired_hit": {
+              "control": {
+                "delta": 0.06184895833333337,
+                "ci95": [
+                  0.04166666666666663,
+                  0.08203125
+                ]
+              },
+              "slight": {
+                "delta": 0.03580729166666663,
+                "ci95": [
+                  0.01757812499999989,
+                  0.05403645833333326
+                ]
+              },
+              "early_fixed": {
+                "delta": 0.01888020833333326,
+                "ci95": [
+                  0.00455729166666663,
+                  0.033203125
+                ]
+              },
+              "qwen": {
+                "delta": 0.029296875,
+                "ci95": [
+                  0.009765624999999889,
+                  0.04882812499999989
+                ]
+              }
+            },
+            "quality_deltas_from_control": {
+              "fbd": -0.011176309271758,
+              "span": 0.0076915198712312685,
+              "outside": -5.3218574534366105e-05,
+              "diversity": -0.001798116666666627
+            },
+            "quality_pass_by_metric": {
+              "fbd": true,
+              "span": false,
+              "outside": true,
+              "diversity": true
+            },
+            "quality_pass": false
+          }
+        }
+      }
+    }
+  },
+  "qualification": {
+    "passed": null,
+    "reason": "No canonical test runs"
+  }
+}

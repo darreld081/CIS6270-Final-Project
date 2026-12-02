@@ -1,0 +1,114 @@
+{
+  "config": {
+    "checkpoint": "base_seed1.ckpt",
+    "checkpoint_sha256": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6",
+    "steps": 16,
+    "gamma": 20000.0,
+    "value": "joint",
+    "device": "mps",
+    "batch_size": 128,
+    "reference_split": "test",
+    "samples_per_seed": 512,
+    "seeds": [
+      511,
+      512,
+      513
+    ],
+    "policy_sha256": "07828822ae57c20772116599bf78d9a35742da4d5e38b820928e45a1d24798f0"
+  },
+  "reference_manifest": {
+    "source_url": "https://raw.githubusercontent.com/pinellolab/DNA-Diffusion/main/data/K562_hESCT0_HepG2_GM12878_12k_sequences_per_group.txt",
+    "raw_sha256": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+    "cell_tag": "K562_ENCLB843GMH",
+    "seq_length": 200,
+    "test_chromosomes": [
+      "chr1"
+    ],
+    "val_chromosomes": [
+      "chr2"
+    ],
+    "counts": {
+      "raw_rows": 47872,
+      "cell_tag_rows": 11968,
+      "valid_rows": 11968,
+      "dropped_invalid": 0,
+      "dedup_rows": 11968,
+      "dropped_duplicates_or_revcomp": 0,
+      "cross_split_groups_reassigned": 0
+    },
+    "split_sizes": {
+      "train": 9769,
+      "val": 878,
+      "test": 1321
+    }
+  },
+  "by_seed": [
+    {
+      "seed": 511,
+      "shared_branches": 432,
+      "independent_timing": {
+        "hit_rate": 0.49609375,
+        "fbd": 0.3130370409276928,
+        "full_4mer_jsd": 0.0025565607701038585,
+        "outside_4mer_jsd": 0.002397752302283986,
+        "spanning_4mer_jsd": 0.039521271515752514,
+        "diversity": 0.74331775
+      },
+      "learned_timing": {
+        "hit_rate": 0.49609375,
+        "fbd": 0.28926791294002285,
+        "full_4mer_jsd": 0.0025492764847405997,
+        "outside_4mer_jsd": 0.0024015630141739786,
+        "spanning_4mer_jsd": 0.03933772607459586,
+        "diversity": 0.7433067
+      }
+    },
+    {
+      "seed": 512,
+      "shared_branches": 443,
+      "independent_timing": {
+        "hit_rate": 0.525390625,
+        "fbd": 0.27188558196225543,
+        "full_4mer_jsd": 0.0019203883612793475,
+        "outside_4mer_jsd": 0.0016947652351299897,
+        "spanning_4mer_jsd": 0.0419539405709559,
+        "diversity": 0.74304195
+      },
+      "learned_timing": {
+        "hit_rate": 0.515625,
+        "fbd": 0.25902432209841564,
+        "full_4mer_jsd": 0.0019327529119182291,
+        "outside_4mer_jsd": 0.0017215212563506765,
+        "spanning_4mer_jsd": 0.04121050711960177,
+        "diversity": 0.74325715
+      }
+    },
+    {
+      "seed": 513,
+      "shared_branches": 446,
+      "independent_timing": {
+        "hit_rate": 0.490234375,
+        "fbd": 0.27125906013785084,
+        "full_4mer_jsd": 0.0024794443563547455,
+        "outside_4mer_jsd": 0.0023500453453437686,
+        "spanning_4mer_jsd": 0.03704985947773368,
+        "diversity": 0.7438188
+      },
+      "learned_timing": {
+        "hit_rate": 0.482421875,
+        "fbd": 0.2744593146562053,
+        "full_4mer_jsd": 0.0024752294296649904,
+        "outside_4mer_jsd": 0.002366134445743436,
+        "spanning_4mer_jsd": 0.036136318759926636,
+        "diversity": 0.74402425
+      }
+    }
+  ],
+  "learned_minus_independent_hit": -0.005859375,
+  "paired_bootstrap_95_ci": [
+    -0.013671875,
+    0.0013020833333333333
+  ],
+  "learned_only_hits": 14,
+  "independent_only_hits": 23
+}

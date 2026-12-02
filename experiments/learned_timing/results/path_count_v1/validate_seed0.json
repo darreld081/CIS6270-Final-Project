@@ -1,0 +1,4836 @@
+{
+  "config": {
+    "checkpoint": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6",
+    "reference": "val",
+    "methods": [
+      "original",
+      "slight",
+      "qwen",
+      "qwen_count",
+      "qwen_feedback",
+      "pooled_feedback"
+    ],
+    "samples": 256,
+    "seeds": {
+      "canonical": [
+        4201,
+        4202,
+        4203
+      ]
+    },
+    "inputs": {
+      "experiments/learned_timing/path_count_study.py": "a8ce1b21cbf6ad32caf54b558b2eea2af139b1141849c6c7fc3fb7babaf35af7",
+      "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+      "experiments/learned_timing/path_count_qwen.py": "a6ea39cd25ae893645f58387e5afb96aa2f07401ec5f1d34c6ff7eaeb743dd2b",
+      "experiments/learned_timing/train_policy.py": "efbfda6114fcc527d241235abe5c81bb1422e5ed2bbbb5a350bae0f2990d98a8",
+      "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+      "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+      "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+      "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+      "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+      "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+      "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+      "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+      "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+      "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+      "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+      "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+      "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+      "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+      "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed0.json": "3a5282fd85dc7c789b9845c0bacadf4fd8f259e56fca5a18ea82344c447393ae",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed1.json": "ad9f555ed5bc37922a58ff4e6b389e13fbbb39edf3fdacfe6dd2f5ddf4c48b4d",
+      "experiments/learned_timing/results/path_count_v1/replay_r1_seed0.json": "48615eb7abc3891273fd5e02123ff87b4080ada994a76e7b9c768c2f4b60f6c2",
+      "experiments/learned_timing/results/path_count_v1/replay_r1_seed1.json": "96ff28cef2d4940c8b4013a3bd75678a94131e1f463abf08469d22c8b484bf7f",
+      "experiments/learned_timing/results/path_count_v1/replay_r2_seed0.json": "1bbf4117c094e11e6ea07f12df915f28cf2e146c025ca96de9023973686edd39",
+      "experiments/learned_timing/results/path_count_v1/replay_r2_seed1.json": "25606a21bf1acf9d874e64b0febdcc3a61d6eabe7750523fad6ad09afe4f40dd",
+      "experiments/learned_timing/results/path_count_v1/round1/policy.json": "f070a13f1bdf5e7e8b00056ab5609c904a0338c52044327b5d3a6348cc6a29c7",
+      "experiments/learned_timing/results/path_count_v1/round1/pooled_policy.json": "a3fadfc6d46d931451a4cc16db87583fd1ef689ca1b46002e4953ebc1a72b873",
+      "experiments/learned_timing/results/path_count_v1/round1/training_report.json": "54bcaa8d023ebd18f45707852181a951a3c100eee797c1899614d0b4e96c48ca",
+      "experiments/learned_timing/results/path_count_v1/round1/adapters.safetensors": "d1ffda9c35ba647ece5ea559a87eae824e1fa9623d298be40b21d3e77d53a16a",
+      "experiments/learned_timing/results/path_count_v1/round2/policy.json": "aa39cc9ea77f496d320dfcdee04f4a510a4374749e494dadb141e333bb41f1ac",
+      "experiments/learned_timing/results/path_count_v1/round2/pooled_policy.json": "80b15e21d7b50c110ba354b27d3140b8a3510776fa0d8394ced071a7f79f0e93",
+      "experiments/learned_timing/results/path_count_v1/round2/training_report.json": "dcb2d1461a807d6049f6cc060c3689b12ab0c0ca7abe2e97aaf86442ccf9d0bd",
+      "experiments/learned_timing/results/path_count_v1/round2/adapters.safetensors": "281875ab40ec985ed3472b7e527d9a187953c5ada997c5f5777126097579fb01"
+    },
+    "lock": null
+  },
+  "rows": [
+    {
+      "context": "canonical",
+      "seed": 4201,
+      "metrics": {
+        "original": {
+          "hit": 0.55078125,
+          "fbd": 0.2104033199439499,
+          "span": 0.04627622882051131,
+          "diversity": 0.7416412
+        },
+        "slight": {
+          "hit": 0.57421875,
+          "fbd": 0.19492424994335167,
+          "span": 0.04921084160287908,
+          "diversity": 0.7407712
+        },
+        "qwen": {
+          "hit": 0.578125,
+          "fbd": 0.2013207490768565,
+          "span": 0.04866120731731942,
+          "diversity": 0.7407801
+        },
+        "qwen_count": {
+          "hit": 0.578125,
+          "fbd": 0.2013207490768565,
+          "span": 0.04866120731731942,
+          "diversity": 0.7407801
+        },
+        "qwen_feedback": {
+          "hit": 0.578125,
+          "fbd": 0.20783904258230734,
+          "span": 0.04919108524958615,
+          "diversity": 0.7408149
+        },
+        "pooled_feedback": {
+          "hit": 0.5625,
+          "fbd": 0.25877017972790384,
+          "span": 0.04700654371114021,
+          "diversity": 0.7414287
+        }
+      },
+      "trajectory": {
+        "original": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 106,
+            "counts": [
+              167,
+              74,
+              13,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 225,
+            "revealed": 115,
+            "counts": [
+              159,
+              82,
+              12,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 197,
+            "revealed": 105,
+            "counts": [
+              166,
+              78,
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 180,
+            "revealed": 102,
+            "counts": [
+              163,
+              86,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 169,
+            "revealed": 113,
+            "counts": [
+              157,
+              86,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 158,
+            "revealed": 97,
+            "counts": [
+              169,
+              77,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 153,
+            "revealed": 106,
+            "counts": [
+              165,
+              78,
+              11,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 148,
+            "revealed": 121,
+            "counts": [
+              163,
+              70,
+              18,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 145,
+            "revealed": 119,
+            "counts": [
+              153,
+              87,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 123,
+            "counts": [
+              151,
+              88,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 138,
+            "revealed": 113,
+            "counts": [
+              160,
+              80,
+              15,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 132,
+            "revealed": 112,
+            "counts": [
+              164,
+              74,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 123,
+            "revealed": 116,
+            "counts": [
+              161,
+              76,
+              17,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 109,
+            "revealed": 108,
+            "counts": [
+              163,
+              79,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 89,
+            "revealed": 125,
+            "counts": [
+              151,
+              87,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 52,
+            "revealed": 111,
+            "counts": [
+              160,
+              81,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slight": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 106,
+            "counts": [
+              167,
+              74,
+              13,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 227,
+            "revealed": 115,
+            "counts": [
+              159,
+              82,
+              12,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 202,
+            "revealed": 105,
+            "counts": [
+              166,
+              78,
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 187,
+            "revealed": 102,
+            "counts": [
+              163,
+              86,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 176,
+            "revealed": 113,
+            "counts": [
+              157,
+              86,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 164,
+            "revealed": 97,
+            "counts": [
+              169,
+              77,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 159,
+            "revealed": 106,
+            "counts": [
+              165,
+              78,
+              11,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 154,
+            "revealed": 121,
+            "counts": [
+              163,
+              70,
+              18,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 119,
+            "counts": [
+              153,
+              87,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 123,
+            "counts": [
+              151,
+              88,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 113,
+            "counts": [
+              160,
+              80,
+              15,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 138,
+            "revealed": 112,
+            "counts": [
+              164,
+              74,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 128,
+            "revealed": 116,
+            "counts": [
+              161,
+              76,
+              17,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 114,
+            "revealed": 108,
+            "counts": [
+              163,
+              79,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 93,
+            "revealed": 125,
+            "counts": [
+              151,
+              87,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 56,
+            "revealed": 111,
+            "counts": [
+              160,
+              81,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 106,
+            "counts": [
+              167,
+              74,
+              13,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 225,
+            "revealed": 115,
+            "counts": [
+              159,
+              82,
+              12,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 197,
+            "revealed": 105,
+            "counts": [
+              166,
+              78,
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 184,
+            "revealed": 102,
+            "counts": [
+              163,
+              86,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 113,
+            "counts": [
+              157,
+              86,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 164,
+            "revealed": 97,
+            "counts": [
+              169,
+              77,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 159,
+            "revealed": 106,
+            "counts": [
+              165,
+              78,
+              11,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 154,
+            "revealed": 121,
+            "counts": [
+              163,
+              70,
+              18,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 119,
+            "counts": [
+              153,
+              87,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 123,
+            "counts": [
+              151,
+              88,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 113,
+            "counts": [
+              160,
+              80,
+              15,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 138,
+            "revealed": 112,
+            "counts": [
+              164,
+              74,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 128,
+            "revealed": 116,
+            "counts": [
+              161,
+              76,
+              17,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 114,
+            "revealed": 108,
+            "counts": [
+              163,
+              79,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 93,
+            "revealed": 125,
+            "counts": [
+              151,
+              87,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 53,
+            "revealed": 111,
+            "counts": [
+              160,
+              81,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_count": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 106,
+            "counts": [
+              167,
+              74,
+              13,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 225,
+            "revealed": 115,
+            "counts": [
+              159,
+              82,
+              12,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 197,
+            "revealed": 105,
+            "counts": [
+              166,
+              78,
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 184,
+            "revealed": 102,
+            "counts": [
+              163,
+              86,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 113,
+            "counts": [
+              157,
+              86,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 164,
+            "revealed": 97,
+            "counts": [
+              169,
+              77,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 159,
+            "revealed": 106,
+            "counts": [
+              165,
+              78,
+              11,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 154,
+            "revealed": 121,
+            "counts": [
+              163,
+              70,
+              18,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 119,
+            "counts": [
+              153,
+              87,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 123,
+            "counts": [
+              151,
+              88,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 113,
+            "counts": [
+              160,
+              80,
+              15,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 138,
+            "revealed": 112,
+            "counts": [
+              164,
+              74,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 128,
+            "revealed": 116,
+            "counts": [
+              161,
+              76,
+              17,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 114,
+            "revealed": 108,
+            "counts": [
+              163,
+              79,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 93,
+            "revealed": 125,
+            "counts": [
+              151,
+              87,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 53,
+            "revealed": 111,
+            "counts": [
+              160,
+              81,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_feedback": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 106,
+            "counts": [
+              167,
+              74,
+              13,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 225,
+            "revealed": 115,
+            "counts": [
+              159,
+              82,
+              12,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 197,
+            "revealed": 105,
+            "counts": [
+              166,
+              78,
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 184,
+            "revealed": 102,
+            "counts": [
+              163,
+              86,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 113,
+            "counts": [
+              157,
+              86,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 164,
+            "revealed": 97,
+            "counts": [
+              169,
+              77,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 5,
+            "changed": 4,
+            "eligible": 159,
+            "revealed": 108,
+            "counts": [
+              162,
+              82,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 69,
+            "changed": 52,
+            "eligible": 153,
+            "revealed": 165,
+            "counts": [
+              115,
+              122,
+              14,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 15,
+            "changed": 12,
+            "eligible": 150,
+            "revealed": 128,
+            "counts": [
+              143,
+              98,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 119,
+            "changed": 66,
+            "eligible": 148,
+            "revealed": 165,
+            "counts": [
+              97,
+              153,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 77,
+            "changed": 56,
+            "eligible": 142,
+            "revealed": 146,
+            "counts": [
+              119,
+              129,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 47,
+            "changed": 36,
+            "eligible": 130,
+            "revealed": 113,
+            "counts": [
+              151,
+              98,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 15,
+            "changed": 6,
+            "eligible": 114,
+            "revealed": 89,
+            "counts": [
+              176,
+              72,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 34,
+            "changed": 23,
+            "eligible": 90,
+            "revealed": 102,
+            "counts": [
+              158,
+              94,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 4,
+            "changed": 2,
+            "eligible": 39,
+            "revealed": 69,
+            "counts": [
+              191,
+              61,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 17,
+            "revealed": 69,
+            "counts": [
+              195,
+              53,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "pooled_feedback": [
+          {
+            "chosen": 256,
+            "changed": 243,
+            "eligible": 256,
+            "revealed": 512,
+            "counts": [
+              0,
+              0,
+              256,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 88,
+            "counts": [
+              181,
+              62,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 149,
+            "revealed": 85,
+            "counts": [
+              180,
+              68,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 78,
+            "changed": 78,
+            "eligible": 148,
+            "revealed": 284,
+            "counts": [
+              131,
+              44,
+              3,
+              78,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 34,
+            "changed": 34,
+            "eligible": 145,
+            "revealed": 160,
+            "counts": [
+              168,
+              50,
+              4,
+              34,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 58,
+            "counts": [
+              204,
+              46,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 71,
+            "changed": 71,
+            "eligible": 139,
+            "revealed": 188,
+            "counts": [
+              145,
+              34,
+              77,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 11,
+            "changed": 11,
+            "eligible": 61,
+            "revealed": 73,
+            "counts": [
+              210,
+              30,
+              5,
+              11,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 47,
+            "revealed": 46,
+            "counts": [
+              212,
+              42,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 44,
+            "revealed": 37,
+            "counts": [
+              222,
+              31,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 39,
+            "revealed": 50,
+            "counts": [
+              211,
+              40,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 33,
+            "revealed": 41,
+            "counts": [
+              220,
+              31,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 26,
+            "revealed": 39,
+            "counts": [
+              222,
+              29,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 21,
+            "revealed": 45,
+            "counts": [
+              217,
+              33,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 14,
+            "revealed": 46,
+            "counts": [
+              212,
+              42,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 7,
+            "revealed": 40,
+            "counts": [
+              216,
+              40,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 4202,
+      "metrics": {
+        "original": {
+          "hit": 0.48046875,
+          "fbd": 0.4645485186749063,
+          "span": 0.04091733540766081,
+          "diversity": 0.7437817
+        },
+        "slight": {
+          "hit": 0.515625,
+          "fbd": 0.4293831679243141,
+          "span": 0.04376909935602358,
+          "diversity": 0.7429355
+        },
+        "qwen": {
+          "hit": 0.53515625,
+          "fbd": 0.4114484176757536,
+          "span": 0.04509928739203177,
+          "diversity": 0.7423398
+        },
+        "qwen_count": {
+          "hit": 0.53515625,
+          "fbd": 0.4114484176757536,
+          "span": 0.04509928739203177,
+          "diversity": 0.7423398
+        },
+        "qwen_feedback": {
+          "hit": 0.53515625,
+          "fbd": 0.35936222137593177,
+          "span": 0.04428393665930982,
+          "diversity": 0.7423802
+        },
+        "pooled_feedback": {
+          "hit": 0.5546875,
+          "fbd": 0.37019459931670795,
+          "span": 0.045555154667668116,
+          "diversity": 0.7412712
+        }
+      },
+      "trajectory": {
+        "original": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 111,
+            "counts": [
+              170,
+              66,
+              15,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 226,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 198,
+            "revealed": 120,
+            "counts": [
+              155,
+              87,
+              10,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 175,
+            "revealed": 121,
+            "counts": [
+              158,
+              78,
+              18,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 160,
+            "revealed": 120,
+            "counts": [
+              162,
+              72,
+              18,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 148,
+            "revealed": 112,
+            "counts": [
+              162,
+              81,
+              9,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 139,
+            "revealed": 125,
+            "counts": [
+              157,
+              75,
+              22,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 130,
+            "revealed": 110,
+            "counts": [
+              162,
+              79,
+              14,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 128,
+            "revealed": 113,
+            "counts": [
+              163,
+              78,
+              11,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 123,
+            "revealed": 106,
+            "counts": [
+              164,
+              80,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 119,
+            "revealed": 96,
+            "counts": [
+              172,
+              73,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 114,
+            "revealed": 113,
+            "counts": [
+              158,
+              84,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 111,
+            "revealed": 100,
+            "counts": [
+              166,
+              80,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 95,
+            "revealed": 116,
+            "counts": [
+              160,
+              78,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 73,
+            "revealed": 106,
+            "counts": [
+              164,
+              81,
+              8,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 42,
+            "revealed": 114,
+            "counts": [
+              162,
+              76,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slight": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 111,
+            "counts": [
+              170,
+              66,
+              15,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 229,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 202,
+            "revealed": 120,
+            "counts": [
+              155,
+              87,
+              10,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 181,
+            "revealed": 121,
+            "counts": [
+              158,
+              78,
+              18,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 167,
+            "revealed": 120,
+            "counts": [
+              162,
+              72,
+              18,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 156,
+            "revealed": 112,
+            "counts": [
+              162,
+              81,
+              9,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 149,
+            "revealed": 125,
+            "counts": [
+              157,
+              75,
+              22,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 139,
+            "revealed": 110,
+            "counts": [
+              162,
+              79,
+              14,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 137,
+            "revealed": 113,
+            "counts": [
+              163,
+              78,
+              11,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 132,
+            "revealed": 106,
+            "counts": [
+              164,
+              80,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 128,
+            "revealed": 96,
+            "counts": [
+              172,
+              73,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 123,
+            "revealed": 113,
+            "counts": [
+              158,
+              84,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 120,
+            "revealed": 100,
+            "counts": [
+              166,
+              80,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 104,
+            "revealed": 116,
+            "counts": [
+              160,
+              78,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 79,
+            "revealed": 106,
+            "counts": [
+              164,
+              81,
+              8,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 47,
+            "revealed": 114,
+            "counts": [
+              162,
+              76,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 111,
+            "counts": [
+              170,
+              66,
+              15,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 226,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 198,
+            "revealed": 120,
+            "counts": [
+              155,
+              87,
+              10,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 183,
+            "revealed": 121,
+            "counts": [
+              158,
+              78,
+              18,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 168,
+            "revealed": 120,
+            "counts": [
+              162,
+              72,
+              18,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 160,
+            "revealed": 112,
+            "counts": [
+              162,
+              81,
+              9,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 125,
+            "counts": [
+              157,
+              75,
+              22,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 143,
+            "revealed": 110,
+            "counts": [
+              162,
+              79,
+              14,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 142,
+            "revealed": 113,
+            "counts": [
+              163,
+              78,
+              11,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 137,
+            "revealed": 106,
+            "counts": [
+              164,
+              80,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 133,
+            "revealed": 96,
+            "counts": [
+              172,
+              73,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 127,
+            "revealed": 113,
+            "counts": [
+              158,
+              84,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 124,
+            "revealed": 100,
+            "counts": [
+              166,
+              80,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 107,
+            "revealed": 116,
+            "counts": [
+              160,
+              78,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 83,
+            "revealed": 106,
+            "counts": [
+              164,
+              81,
+              8,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 47,
+            "revealed": 114,
+            "counts": [
+              162,
+              76,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_count": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 111,
+            "counts": [
+              170,
+              66,
+              15,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 226,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 198,
+            "revealed": 120,
+            "counts": [
+              155,
+              87,
+              10,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 183,
+            "revealed": 121,
+            "counts": [
+              158,
+              78,
+              18,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 168,
+            "revealed": 120,
+            "counts": [
+              162,
+              72,
+              18,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 160,
+            "revealed": 112,
+            "counts": [
+              162,
+              81,
+              9,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 125,
+            "counts": [
+              157,
+              75,
+              22,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 143,
+            "revealed": 110,
+            "counts": [
+              162,
+              79,
+              14,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 142,
+            "revealed": 113,
+            "counts": [
+              163,
+              78,
+              11,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 137,
+            "revealed": 106,
+            "counts": [
+              164,
+              80,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 133,
+            "revealed": 96,
+            "counts": [
+              172,
+              73,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 127,
+            "revealed": 113,
+            "counts": [
+              158,
+              84,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 124,
+            "revealed": 100,
+            "counts": [
+              166,
+              80,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 107,
+            "revealed": 116,
+            "counts": [
+              160,
+              78,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 83,
+            "revealed": 106,
+            "counts": [
+              164,
+              81,
+              8,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 47,
+            "revealed": 114,
+            "counts": [
+              162,
+              76,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_feedback": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 111,
+            "counts": [
+              170,
+              66,
+              15,
+              5,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 226,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 198,
+            "revealed": 120,
+            "counts": [
+              155,
+              87,
+              10,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 183,
+            "revealed": 121,
+            "counts": [
+              158,
+              78,
+              18,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 168,
+            "revealed": 120,
+            "counts": [
+              162,
+              72,
+              18,
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 160,
+            "revealed": 112,
+            "counts": [
+              162,
+              81,
+              9,
+              3,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 2,
+            "changed": 2,
+            "eligible": 151,
+            "revealed": 125,
+            "counts": [
+              156,
+              77,
+              21,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 69,
+            "changed": 45,
+            "eligible": 143,
+            "revealed": 151,
+            "counts": [
+              118,
+              125,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 21,
+            "changed": 13,
+            "eligible": 142,
+            "revealed": 118,
+            "counts": [
+              155,
+              88,
+              10,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 98,
+            "changed": 66,
+            "eligible": 136,
+            "revealed": 151,
+            "counts": [
+              110,
+              142,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 61,
+            "changed": 42,
+            "eligible": 128,
+            "revealed": 123,
+            "counts": [
+              141,
+              107,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 34,
+            "changed": 23,
+            "eligible": 123,
+            "revealed": 98,
+            "counts": [
+              163,
+              88,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 7,
+            "changed": 3,
+            "eligible": 114,
+            "revealed": 74,
+            "counts": [
+              186,
+              66,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 43,
+            "changed": 30,
+            "eligible": 91,
+            "revealed": 120,
+            "counts": [
+              147,
+              99,
+              9,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 2,
+            "changed": 2,
+            "eligible": 30,
+            "revealed": 65,
+            "counts": [
+              200,
+              49,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 12,
+            "revealed": 74,
+            "counts": [
+              197,
+              46,
+              11,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "pooled_feedback": [
+          {
+            "chosen": 256,
+            "changed": 241,
+            "eligible": 256,
+            "revealed": 512,
+            "counts": [
+              0,
+              0,
+              256,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 86,
+            "counts": [
+              181,
+              64,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 87,
+            "counts": [
+              178,
+              71,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 73,
+            "changed": 72,
+            "eligible": 148,
+            "revealed": 286,
+            "counts": [
+              124,
+              51,
+              8,
+              73,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 41,
+            "changed": 41,
+            "eligible": 142,
+            "revealed": 185,
+            "counts": [
+              161,
+              48,
+              4,
+              43,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 142,
+            "revealed": 54,
+            "counts": [
+              207,
+              44,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 61,
+            "changed": 61,
+            "eligible": 137,
+            "revealed": 178,
+            "counts": [
+              148,
+              38,
+              70,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 12,
+            "changed": 12,
+            "eligible": 73,
+            "revealed": 76,
+            "counts": [
+              208,
+              33,
+              2,
+              13,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 56,
+            "revealed": 47,
+            "counts": [
+              214,
+              37,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 49,
+            "revealed": 31,
+            "counts": [
+              226,
+              29,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 47,
+            "revealed": 34,
+            "counts": [
+              225,
+              28,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 46,
+            "revealed": 48,
+            "counts": [
+              211,
+              42,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 37,
+            "revealed": 39,
+            "counts": [
+              219,
+              35,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 26,
+            "revealed": 42,
+            "counts": [
+              218,
+              35,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 15,
+            "revealed": 37,
+            "counts": [
+              227,
+              24,
+              2,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 9,
+            "revealed": 50,
+            "counts": [
+              213,
+              36,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 4203,
+      "metrics": {
+        "original": {
+          "hit": 0.54296875,
+          "fbd": 0.317271920335795,
+          "span": 0.04858217886433787,
+          "diversity": 0.7417598
+        },
+        "slight": {
+          "hit": 0.58203125,
+          "fbd": 0.3150537824893398,
+          "span": 0.05333357760133434,
+          "diversity": 0.7406084
+        },
+        "qwen": {
+          "hit": 0.5859375,
+          "fbd": 0.31725776179439436,
+          "span": 0.05358634573004721,
+          "diversity": 0.7404871
+        },
+        "qwen_count": {
+          "hit": 0.5859375,
+          "fbd": 0.31725776179439436,
+          "span": 0.05358634573004721,
+          "diversity": 0.7404871
+        },
+        "qwen_feedback": {
+          "hit": 0.59375,
+          "fbd": 0.3427626068287708,
+          "span": 0.0543244323082115,
+          "diversity": 0.7402603
+        },
+        "pooled_feedback": {
+          "hit": 0.57421875,
+          "fbd": 0.3575410534328505,
+          "span": 0.05388565698207766,
+          "diversity": 0.7410313
+        }
+      },
+      "trajectory": {
+        "original": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 109,
+            "counts": [
+              167,
+              71,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 221,
+            "revealed": 110,
+            "counts": [
+              164,
+              75,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 195,
+            "revealed": 105,
+            "counts": [
+              165,
+              78,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 185,
+            "revealed": 115,
+            "counts": [
+              168,
+              64,
+              21,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 171,
+            "revealed": 117,
+            "counts": [
+              157,
+              82,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 162,
+            "revealed": 120,
+            "counts": [
+              164,
+              70,
+              16,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 154,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 110,
+            "counts": [
+              158,
+              87,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 144,
+            "revealed": 91,
+            "counts": [
+              177,
+              68,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 140,
+            "revealed": 124,
+            "counts": [
+              155,
+              79,
+              21,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 136,
+            "revealed": 119,
+            "counts": [
+              150,
+              94,
+              11,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 131,
+            "revealed": 122,
+            "counts": [
+              156,
+              80,
+              18,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 120,
+            "revealed": 90,
+            "counts": [
+              178,
+              66,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 107,
+            "revealed": 110,
+            "counts": [
+              163,
+              79,
+              11,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 86,
+            "revealed": 115,
+            "counts": [
+              159,
+              79,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 53,
+            "revealed": 126,
+            "counts": [
+              156,
+              78,
+              19,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slight": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 109,
+            "counts": [
+              167,
+              71,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 226,
+            "revealed": 110,
+            "counts": [
+              164,
+              75,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 202,
+            "revealed": 105,
+            "counts": [
+              165,
+              78,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 192,
+            "revealed": 115,
+            "counts": [
+              168,
+              64,
+              21,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 179,
+            "revealed": 117,
+            "counts": [
+              157,
+              82,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 170,
+            "revealed": 120,
+            "counts": [
+              164,
+              70,
+              16,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 162,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 159,
+            "revealed": 110,
+            "counts": [
+              158,
+              87,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 154,
+            "revealed": 91,
+            "counts": [
+              177,
+              68,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 124,
+            "counts": [
+              155,
+              79,
+              21,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 146,
+            "revealed": 119,
+            "counts": [
+              150,
+              94,
+              11,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 141,
+            "revealed": 122,
+            "counts": [
+              156,
+              80,
+              18,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 130,
+            "revealed": 90,
+            "counts": [
+              178,
+              66,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 117,
+            "revealed": 110,
+            "counts": [
+              163,
+              79,
+              11,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 95,
+            "revealed": 115,
+            "counts": [
+              159,
+              79,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 60,
+            "revealed": 126,
+            "counts": [
+              156,
+              78,
+              19,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 109,
+            "counts": [
+              167,
+              71,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 221,
+            "revealed": 110,
+            "counts": [
+              164,
+              75,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 195,
+            "revealed": 105,
+            "counts": [
+              165,
+              78,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 190,
+            "revealed": 115,
+            "counts": [
+              168,
+              64,
+              21,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 176,
+            "revealed": 117,
+            "counts": [
+              157,
+              82,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 120,
+            "counts": [
+              164,
+              70,
+              16,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 165,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 162,
+            "revealed": 110,
+            "counts": [
+              158,
+              87,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 155,
+            "revealed": 91,
+            "counts": [
+              177,
+              68,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 152,
+            "revealed": 124,
+            "counts": [
+              155,
+              79,
+              21,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 147,
+            "revealed": 119,
+            "counts": [
+              150,
+              94,
+              11,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 142,
+            "revealed": 122,
+            "counts": [
+              156,
+              80,
+              18,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 130,
+            "revealed": 90,
+            "counts": [
+              178,
+              66,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 116,
+            "revealed": 110,
+            "counts": [
+              163,
+              79,
+              11,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 95,
+            "revealed": 115,
+            "counts": [
+              159,
+              79,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 60,
+            "revealed": 126,
+            "counts": [
+              156,
+              78,
+              19,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_count": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 109,
+            "counts": [
+              167,
+              71,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 221,
+            "revealed": 110,
+            "counts": [
+              164,
+              75,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 195,
+            "revealed": 105,
+            "counts": [
+              165,
+              78,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 190,
+            "revealed": 115,
+            "counts": [
+              168,
+              64,
+              21,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 176,
+            "revealed": 117,
+            "counts": [
+              157,
+              82,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 120,
+            "counts": [
+              164,
+              70,
+              16,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 165,
+            "revealed": 109,
+            "counts": [
+              162,
+              80,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 162,
+            "revealed": 110,
+            "counts": [
+              158,
+              87,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 155,
+            "revealed": 91,
+            "counts": [
+              177,
+              68,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 152,
+            "revealed": 124,
+            "counts": [
+              155,
+              79,
+              21,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 147,
+            "revealed": 119,
+            "counts": [
+              150,
+              94,
+              11,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 142,
+            "revealed": 122,
+            "counts": [
+              156,
+              80,
+              18,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 130,
+            "revealed": 90,
+            "counts": [
+              178,
+              66,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 116,
+            "revealed": 110,
+            "counts": [
+              163,
+              79,
+              11,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 95,
+            "revealed": 115,
+            "counts": [
+              159,
+              79,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 60,
+            "revealed": 126,
+            "counts": [
+              156,
+              78,
+              19,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "qwen_feedback": [
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 256,
+            "revealed": 109,
+            "counts": [
+              167,
+              71,
+              16,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 221,
+            "revealed": 110,
+            "counts": [
+              164,
+              75,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 195,
+            "revealed": 105,
+            "counts": [
+              165,
+              78,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 190,
+            "revealed": 115,
+            "counts": [
+              168,
+              64,
+              21,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 176,
+            "revealed": 117,
+            "counts": [
+              157,
+              82,
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 173,
+            "revealed": 120,
+            "counts": [
+              164,
+              70,
+              16,
+              6,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 2,
+            "changed": 2,
+            "eligible": 165,
+            "revealed": 111,
+            "counts": [
+              160,
+              82,
+              13,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 72,
+            "changed": 42,
+            "eligible": 161,
+            "revealed": 147,
+            "counts": [
+              118,
+              129,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 20,
+            "changed": 17,
+            "eligible": 155,
+            "revealed": 100,
+            "counts": [
+              162,
+              88,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 116,
+            "changed": 81,
+            "eligible": 152,
+            "revealed": 178,
+            "counts": [
+              88,
+              159,
+              8,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 87,
+            "changed": 57,
+            "eligible": 144,
+            "revealed": 152,
+            "counts": [
+              110,
+              140,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 40,
+            "changed": 25,
+            "eligible": 133,
+            "revealed": 121,
+            "counts": [
+              147,
+              98,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 14,
+            "changed": 10,
+            "eligible": 111,
+            "revealed": 74,
+            "counts": [
+              186,
+              66,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 34,
+            "changed": 28,
+            "eligible": 89,
+            "revealed": 92,
+            "counts": [
+              171,
+              78,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 41,
+            "revealed": 65,
+            "counts": [
+              198,
+              51,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 26,
+            "revealed": 76,
+            "counts": [
+              191,
+              58,
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "pooled_feedback": [
+          {
+            "chosen": 256,
+            "changed": 240,
+            "eligible": 256,
+            "revealed": 512,
+            "counts": [
+              0,
+              0,
+              256,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 151,
+            "revealed": 87,
+            "counts": [
+              177,
+              71,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 150,
+            "revealed": 81,
+            "counts": [
+              182,
+              68,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 73,
+            "changed": 73,
+            "eligible": 150,
+            "revealed": 271,
+            "counts": [
+              138,
+              38,
+              7,
+              73,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 45,
+            "changed": 45,
+            "eligible": 146,
+            "revealed": 182,
+            "counts": [
+              166,
+              43,
+              2,
+              45,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 146,
+            "revealed": 62,
+            "counts": [
+              204,
+              43,
+              8,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 68,
+            "changed": 68,
+            "eligible": 142,
+            "revealed": 185,
+            "counts": [
+              143,
+              41,
+              72,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 8,
+            "changed": 8,
+            "eligible": 69,
+            "revealed": 67,
+            "counts": [
+              206,
+              41,
+              1,
+              8,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 53,
+            "revealed": 36,
+            "counts": [
+              223,
+              30,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 48,
+            "revealed": 49,
+            "counts": [
+              216,
+              32,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 38,
+            "revealed": 48,
+            "counts": [
+              211,
+              42,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 32,
+            "revealed": 42,
+            "counts": [
+              221,
+              29,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 30,
+            "revealed": 35,
+            "counts": [
+              224,
+              29,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 25,
+            "revealed": 43,
+            "counts": [
+              216,
+              37,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 18,
+            "revealed": 44,
+            "counts": [
+              215,
+              38,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "chosen": 0,
+            "changed": 0,
+            "eligible": 11,
+            "revealed": 48,
+            "counts": [
+              213,
+              38,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "rule": "Use the strongest action with positive mean-minus-one-SE on both fitting checkpoints",
+  "phases": [
+    {
+      "phase": 0,
+      "chosen": "boost_coupled",
+      "checkpoint_mean_deltas": {
+        "early_boost": [
+          0.016203703703703703,
+          0.009259259259259259
+        ],
+        "coupled": [
+          0.013888888888888888,
+          0.006944444444444444
+        ],
+        "boost_coupled": [
+          0.02777777777777778,
+          0.02314814814814815
+        ]
+      },
+      "minimum_one_standard_error_scores": {
+        "early_boost": 0.0023924088082447562,
+        "coupled": 0.0022004857565001857,
+        "boost_coupled": 0.01851851851851852
+      }
+    },
+    {
+      "phase": 1,
+      "chosen": "boost_coupled",
+      "checkpoint_mean_deltas": {
+        "early_boost": [
+          0.00390625,
+          0.00390625
+        ],
+        "coupled": [
+          0.00390625,
+          -0.0013020833333333333
+        ],
+        "boost_coupled": [
+          0.009114583333333334,
+          0.005208333333333333
+        ]
+      },
+      "minimum_one_standard_error_scores": {
+        "early_boost": 0.0012377732380313543,
+        "coupled": -0.005541359530234298,
+        "boost_coupled": 0.0019142941039912713
+      }
+    },
+    {
+      "phase": 2,
+      "chosen": "control",
+      "checkpoint_mean_deltas": {
+        "early_boost": [
+          0.0006510416666666666,
+          0.0006510416666666666
+        ],
+        "coupled": [
+          -0.0006510416666666666,
+          0.0006510416666666666
+        ],
+        "boost_coupled": [
+          0.0,
+          0.0013020833333333333
+        ]
+      },
+      "minimum_one_standard_error_scores": {
+        "early_boost": -1.0842021724855044e-19,
+        "coupled": -0.0013020833333333335,
+        "boost_coupled": -0.0010085894130748483
+      }
+    }
+  ],
+  "blocked_cv_diagnostic": [
+    {
+      "fit_seed_parity": 0,
+      "choices": [
+        "boost_coupled",
+        "boost_coupled",
+        "control"
+      ],
+      "scored": [
+        {
+          "checkpoint": 0,
+          "seed": 2101,
+          "net_hits": 4,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 0,
+          "seed": 2103,
+          "net_hits": 3,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 0,
+          "seed": 2105,
+          "net_hits": 3,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2111,
+          "net_hits": 4,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2113,
+          "net_hits": 0,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2115,
+          "net_hits": 2,
+          "replicates": 456
+        }
+      ]
+    },
+    {
+      "fit_seed_parity": 1,
+      "choices": [
+        "boost_coupled",
+        "control",
+        "control"
+      ],
+      "scored": [
+        {
+          "checkpoint": 0,
+          "seed": 2102,
+          "net_hits": 3,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 0,
+          "seed": 2104,
+          "net_hits": 1,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 0,
+          "seed": 2106,
+          "net_hits": 2,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2112,
+          "net_hits": 1,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2114,
+          "net_hits": 2,
+          "replicates": 456
+        },
+        {
+          "checkpoint": 1,
+          "seed": 2116,
+          "net_hits": 2,
+          "replicates": 456
+        }
+      ]
+    }
+  ],
+  "replay_sha256": {
+    "replay_seed0.json": "250b44d6925d64de65880bb84111f97a08ded87b99552c7a3e579fa004039741",
+    "replay_seed1.json": "a92e01a4c2288f3becab924965d411eb312702750f754bc46b4b04f9fe4182b6"
+  },
+  "checkpoints": {
+    "0": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6",
+    "1": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+  }
+}

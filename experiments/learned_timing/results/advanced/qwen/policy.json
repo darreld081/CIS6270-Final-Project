@@ -1,0 +1,3651 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "cells": [
+    {
+      "axis": "timing",
+      "step": 0,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "stratified",
+      "scores": [
+        0.3127303540529885,
+        0.3328997290248266,
+        0.35436991692218484
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 3,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "shared",
+      "scores": [
+        0.3127303540529885,
+        0.35436991692218484,
+        0.3328997290248266
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 0,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 1,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 3,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 3,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "shared",
+      "scores": [
+        0.3127303540529885,
+        0.35436991692218484,
+        0.3328997290248266
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 4,
+      "action": "shared",
+      "scores": [
+        0.31916776845385925,
+        0.36166446309228156,
+        0.31916776845385925
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "shared",
+      "scores": [
+        0.3127303540529885,
+        0.35436991692218484,
+        0.3328997290248266
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 1,
+      "right": 4,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 2,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 8,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 1,
+      "right": 4,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 10,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "control",
+      "scores": [
+        0.3195920555358461,
+        0.34020397223207693,
+        0.34020397223207693
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 12,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.3328997290248266,
+        0.35436991692218484,
+        0.3127303540529885
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.34020397223207693,
+        0.34020397223207693,
+        0.3195920555358461
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "timing",
+      "step": 14,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.32631809696700254,
+        0.34736380606599493,
+        0.32631809696700254
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 0,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2233661069711499,
+        0.23777198318084292,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2233661069711499,
+        0.23777198318084292,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 3,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "stronger",
+      "scores": [
+        0.2346240660441785,
+        0.24975601823280588,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 2,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2497560182328059,
+        0.23462406604417851,
+        0.2497560182328059,
+        0.2658638974902097
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2497560182328059,
+        0.23462406604417851,
+        0.2497560182328059,
+        0.2658638974902097
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2497560182328059,
+        0.23462406604417851,
+        0.2497560182328059,
+        0.2658638974902097
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2233661069711499,
+        0.23777198318084292,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.21586405246022966,
+        0.2297860877234686,
+        0.27717492990815085,
+        0.27717492990815085
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2195510121412344,
+        0.2337108358741517,
+        0.26482907213574997,
+        0.2819090798488639
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 0,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 1,
+      "action": "control",
+      "scores": [
+        0.25756620677129083,
+        0.2273013796861276,
+        0.25756620677129083,
+        0.25756620677129083
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 3,
+      "action": "control",
+      "scores": [
+        0.25756620677129083,
+        0.2273013796861276,
+        0.25756620677129083,
+        0.25756620677129083
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 4,
+      "left": 3,
+      "right": 4,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.25359338115174646,
+        0.26994874905427885
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.25359338115174646,
+        0.26994874905427885
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2611314961787459,
+        0.2779730307312052
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.25359338115174646,
+        0.26994874905427885
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2611314961787459,
+        0.2779730307312052
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.21586405246022966,
+        0.2297860877234686,
+        0.27717492990815085,
+        0.27717492990815085
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.25359338115174646,
+        0.26994874905427885
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.21586405246022966,
+        0.2297860877234686,
+        0.27717492990815085,
+        0.27717492990815085
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2611314961787459,
+        0.2779730307312052
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.21586405246022966,
+        0.2297860877234686,
+        0.27717492990815085,
+        0.27717492990815085
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2417177833927635,
+        0.22707284323348026,
+        0.2573072410435041,
+        0.2739021323302522
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 4,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2611314961787459,
+        0.2779730307312052
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2195510121412344,
+        0.2337108358741517,
+        0.26482907213574997,
+        0.2819090798488639
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger_coupled",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.25359338115174646,
+        0.26994874905427885
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 2,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 4,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger_coupled",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2611314961787459,
+        0.2779730307312052
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 6,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 6,
+      "left": 3,
+      "right": 4,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.2533575344890904,
+        0.22358723943309206,
+        0.2696976915887272,
+        0.2533575344890904
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 1,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 2,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24171778339276348,
+        0.22707284323348023,
+        0.2739021323302521,
+        0.2573072410435041
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2233661069711499,
+        0.23777198318084292,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 2,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2233661069711499,
+        0.23777198318084292,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24171778339276348,
+        0.22707284323348023,
+        0.2739021323302521,
+        0.2573072410435041
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2304477365450244,
+        0.2304477365450244,
+        0.2779730307312052,
+        0.2611314961787459
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 8,
+      "left": 3,
+      "right": 4,
+      "confidence": 5,
+      "action": "stronger",
+      "scores": [
+        0.23777198318084292,
+        0.2233661069711499,
+        0.2694309549240036,
+        0.2694309549240036
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.25359338115174646,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.23822893489698732
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.2538449215797171,
+        0.2538449215797171,
+        0.23846523526084865
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24603305776587092,
+        0.24603305776587092,
+        0.26190082670238723,
+        0.24603305776587092
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24194630591068964,
+        0.24194630591068964,
+        0.27416108226793107,
+        0.24194630591068964
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24603305776587092,
+        0.24603305776587092,
+        0.26190082670238723,
+        0.24603305776587092
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.25359338115174646,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.23822893489698732
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 1,
+      "right": 4,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.2162908485227377,
+        0.24508964041605147,
+        0.2777229469001534,
+        0.26089656416105744
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.25359338115174646,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.23822893489698732
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.2578099578615078,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.24219004213849218
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 2,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 2,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.22707284323348023,
+        0.24171778339276348,
+        0.2739021323302521,
+        0.2573072410435041
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24603305776587092,
+        0.24603305776587092,
+        0.26190082670238723,
+        0.24603305776587092
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 3,
+      "confidence": 7,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 10,
+      "left": 3,
+      "right": 3,
+      "confidence": 8,
+      "action": "stronger",
+      "scores": [
+        0.22707284323348023,
+        0.24171778339276348,
+        0.2739021323302521,
+        0.2573072410435041
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 0,
+      "right": 3,
+      "confidence": 9,
+      "action": "control",
+      "scores": [
+        0.2538449215797171,
+        0.23846523526084865,
+        0.2538449215797171,
+        0.2538449215797171
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 0,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 1,
+      "right": 4,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24975601823280588,
+        0.2346240660441785,
+        0.2658638974902097,
+        0.24975601823280588
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 12,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 0,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 1,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 1,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 1,
+      "right": 3,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 2,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24579675380072202,
+        0.23090468131754613,
+        0.2616492824408659,
+        0.2616492824408659
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 2,
+      "right": 1,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23439531331312188,
+        0.23439531331312188,
+        0.26560468668687814,
+        0.26560468668687814
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 2,
+      "right": 2,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.23822893489698732,
+        0.23822893489698732,
+        0.26994874905427885,
+        0.25359338115174646
+      ]
+    },
+    {
+      "axis": "value",
+      "step": 14,
+      "left": 3,
+      "right": 0,
+      "confidence": 9,
+      "action": "stronger",
+      "scores": [
+        0.24219004213849218,
+        0.24219004213849218,
+        0.2578099578615078,
+        0.2578099578615078
+      ]
+    }
+  ]
+}

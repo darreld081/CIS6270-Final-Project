@@ -1,0 +1,116 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train_seeds": [
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208
+  ],
+  "validation_seeds": [
+    1211,
+    1212,
+    1213,
+    1214
+  ],
+  "trainable_parameters": 90112,
+  "train_examples": 244,
+  "weight_change_l2": 0.8033634010304205,
+  "before_nll": 1.8310477486752421,
+  "after_nll": 1.2421017649922788,
+  "before": {
+    "timing": {
+      "margin": 1.0,
+      "validation_net_hits": 0.0,
+      "switches": 0
+    },
+    "value": {
+      "margin": 0.0,
+      "validation_net_hits": 29.0,
+      "switches": 87
+    }
+  },
+  "after": {
+    "timing": {
+      "margin": 0.04,
+      "validation_net_hits": 4.0,
+      "switches": 4
+    },
+    "value": {
+      "margin": 0.0,
+      "validation_net_hits": 32.0,
+      "switches": 79
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.2588347493389829,
+      "choices": {
+        "timing": {
+          "margin": 0.12,
+          "validation_net_hits": 5.0,
+          "switches": 19
+        },
+        "value": {
+          "margin": 0.0,
+          "validation_net_hits": 29.0,
+          "switches": 87
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2430323438447266,
+      "choices": {
+        "timing": {
+          "margin": 0.04,
+          "validation_net_hits": 5.0,
+          "switches": 6
+        },
+        "value": {
+          "margin": 0.0,
+          "validation_net_hits": 34.0,
+          "switches": 87
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2439756395465849,
+      "choices": {
+        "timing": {
+          "margin": 0.08,
+          "validation_net_hits": 0.0,
+          "switches": 0
+        },
+        "value": {
+          "margin": 0.0,
+          "validation_net_hits": 31.0,
+          "switches": 87
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 1.2421017649922788,
+      "choices": {
+        "timing": {
+          "margin": 0.04,
+          "validation_net_hits": 4.0,
+          "switches": 4
+        },
+        "value": {
+          "margin": 0.0,
+          "validation_net_hits": 32.0,
+          "switches": 79
+        }
+      }
+    }
+  ],
+  "warm_started": true
+}

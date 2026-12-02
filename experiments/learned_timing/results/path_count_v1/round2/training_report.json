@@ -1,0 +1,472 @@
+{
+  "stage": 2,
+  "actions": [
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "penalty": 4.0,
+  "training_hashes": {
+    "replay_r1_seed0.json": "48615eb7abc3891273fd5e02123ff87b4080ada994a76e7b9c768c2f4b60f6c2",
+    "replay_r1_seed1.json": "96ff28cef2d4940c8b4013a3bd75678a94131e1f463abf08469d22c8b484bf7f",
+    "replay_r2_seed0.json": "1bbf4117c094e11e6ea07f12df915f28cf2e146c025ca96de9023973686edd39",
+    "replay_r2_seed1.json": "25606a21bf1acf9d874e64b0febdcc3a61d6eabe7750523fad6ad09afe4f40dd"
+  },
+  "trainable_parameters": 90112,
+  "starting_adapter": "d1ffda9c35ba647ece5ea559a87eae824e1fa9623d298be40b21d3e77d53a16a",
+  "local_model": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "fit_seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105,
+    4111,
+    4112,
+    4113,
+    4114,
+    4115,
+    4141,
+    4142,
+    4143,
+    4144,
+    4151,
+    4152,
+    4153,
+    4154
+  ],
+  "calibration_seeds": [
+    4161,
+    4162,
+    4171,
+    4172
+  ],
+  "fit_states": 1026,
+  "fit_cells": 203,
+  "calibration_states": 228,
+  "supported_step_counts": [
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      3
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      14,
+      2
+    ]
+  ],
+  "before_nll": 1.515939590135058,
+  "after_nll": 1.516078159665219,
+  "weight_change_l2": 0.41658458565585155,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_nll": 1.5161609886756189
+    },
+    {
+      "epoch": 2,
+      "validation_nll": 1.5165585108971913
+    },
+    {
+      "epoch": 3,
+      "validation_nll": 1.516078159665219
+    },
+    {
+      "epoch": 4,
+      "validation_nll": 1.5160870349922908
+    }
+  ],
+  "qwen": {
+    "margin": 0.0,
+    "min_checkpoint_utility": 0.00013255303282001417,
+    "checkpoint_utility": [
+      0.0010210416812257404,
+      0.00013255303282001417
+    ],
+    "net_hits": 0,
+    "switches": 71
+  },
+  "qwen_thresholds": [
+    {
+      "margin": 0.0,
+      "min_checkpoint_utility": 0.00013255303282001417,
+      "checkpoint_utility": [
+        0.0010210416812257404,
+        0.00013255303282001417
+      ],
+      "net_hits": 0,
+      "switches": 71
+    },
+    {
+      "margin": 0.02,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.04,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.08,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.12,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.2,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 1.0,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    }
+  ],
+  "pooled": {
+    "margin": 0.01,
+    "min_checkpoint_utility": 0.0045016382272737585,
+    "checkpoint_utility": [
+      0.0065385882249916595,
+      0.0045016382272737585
+    ],
+    "net_hits": 15,
+    "switches": 70
+  },
+  "pooled_thresholds": [
+    {
+      "margin": 0.0,
+      "min_checkpoint_utility": 0.0038245514631322455,
+      "checkpoint_utility": [
+        0.006899948564387975,
+        0.0038245514631322455
+      ],
+      "net_hits": 11,
+      "switches": 175
+    },
+    {
+      "margin": 0.005,
+      "min_checkpoint_utility": 0.003375529922721219,
+      "checkpoint_utility": [
+        0.006525564409167472,
+        0.003375529922721219
+      ],
+      "net_hits": 11,
+      "switches": 116
+    },
+    {
+      "margin": 0.01,
+      "min_checkpoint_utility": 0.0045016382272737585,
+      "checkpoint_utility": [
+        0.0065385882249916595,
+        0.0045016382272737585
+      ],
+      "net_hits": 15,
+      "switches": 70
+    },
+    {
+      "margin": 0.02,
+      "min_checkpoint_utility": 0.00018922842558728546,
+      "checkpoint_utility": [
+        0.006715931290839379,
+        0.00018922842558728546
+      ],
+      "net_hits": 10,
+      "switches": 48
+    },
+    {
+      "margin": 0.04,
+      "min_checkpoint_utility": 0.000663212595906674,
+      "checkpoint_utility": [
+        0.0055578209861575825,
+        0.000663212595906674
+      ],
+      "net_hits": 7,
+      "switches": 11
+    },
+    {
+      "margin": 0.08,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 1.0,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    }
+  ]
+}

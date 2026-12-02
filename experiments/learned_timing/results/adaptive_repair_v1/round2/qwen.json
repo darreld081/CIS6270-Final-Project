@@ -1,0 +1,19 @@
+{
+  "stage": 2,
+  "actions": [
+    "wait",
+    "redraw",
+    "guided_redraw",
+    "reopen"
+  ],
+  "training_hashes": {
+    "replay_r1_seed0.json": "46ddd9e67e8bb19ac62a6b5778b0483e7794ebe36f9107a1869183abd7ee2c42",
+    "replay_r1_seed1.json": "a2360893590bbd23745e6c48c548566fab396ede0662acd211581052be280f83",
+    "replay_r2_seed0.json": "092d8f5d96a6f03652675f657c8645fb1424fd4fb068ac36ceb1ff4596c24c36",
+    "replay_r2_seed1.json": "37b993169a9f06a963309fef9ebd79d34cf38a98d34c30e8a01a13a8b0028450"
+  },
+  "local_penalty": 8.0,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "decisions": []
+}

@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+    "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+    "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+    "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+    "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+    "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+    "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+    "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+    "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+    "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+    "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+    "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+    "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+    "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+    "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+    "experiments/learned_timing/results/repair_quality_v1/fitted_policies.json": "efcfdf1f0f4edcf11556f81894099e3b86d5eb3706679f878df0c72080ea64ee",
+    "experiments/learned_timing/results/repair_quality_v1/replay_seed0.json": "3a5282fd85dc7c789b9845c0bacadf4fd8f259e56fca5a18ea82344c447393ae",
+    "experiments/learned_timing/results/repair_quality_v1/replay_seed1.json": "ad9f555ed5bc37922a58ff4e6b389e13fbbb39edf3fdacfe6dd2f5ddf4c48b4d"
+  },
+  "validation": {
+    "validate_seed0.json": "c78da55b6831c07abd121e6d778f4a3abf979ea0ba8253ff5e5c2b9386de4a1c",
+    "validate_seed1.json": "ffe3b49e59361d8a4e80fd414ac6a77548f8a79d0b580cd82bd82c33e02a5b3a"
+  },
+  "holds_excluded_from_fit": [
+    2
+  ],
+  "holdout_checkpoint_sha256": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+  "holdout_seeds": {
+    "canonical": [
+      3301,
+      3302,
+      3303,
+      3304,
+      3305,
+      3306
+    ],
+    "short_spacer": [
+      3311,
+      3312,
+      3313,
+      3314
+    ]
+  },
+  "methods": [
+    "original",
+    "qwen",
+    "draft",
+    "repair_15",
+    "hit_only",
+    "quality_12"
+  ],
+  "samples": 256,
+  "steps": 16,
+  "selected_repair": {
+    "method": "repair_15",
+    "passed_validation_limits": false,
+    "mean_validation_hit": 0.5657552083333333
+  },
+  "selected_quality": {
+    "method": "quality_12",
+    "passed_validation_limits": true,
+    "mean_validation_hit": 0.5201822916666666,
+    "differs_from_hit_only": true
+  },
+  "quality_limits": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "diversity_drop": 0.003
+  },
+  "selection": "Highest mean hits passing quality on both validation checkpoints. If none pass, test highest hits as exploratory.",
+  "promotion": "Positive canonical paired 95% lower bound vs Qwen, quality on both layouts, and transfer hit delta >= -1 pp."
+}

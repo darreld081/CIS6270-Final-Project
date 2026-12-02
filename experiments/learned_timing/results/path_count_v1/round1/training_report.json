@@ -1,0 +1,438 @@
+{
+  "stage": 1,
+  "actions": [
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "penalty": 4.0,
+  "training_hashes": {
+    "replay_r1_seed0.json": "48615eb7abc3891273fd5e02123ff87b4080ada994a76e7b9c768c2f4b60f6c2",
+    "replay_r1_seed1.json": "96ff28cef2d4940c8b4013a3bd75678a94131e1f463abf08469d22c8b484bf7f"
+  },
+  "trainable_parameters": 90112,
+  "starting_adapter": "894178a48bf375856cd4fc46b9645118980229dbaf03dcf27e40f65201c04078",
+  "local_model": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "fit_seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105,
+    4111,
+    4112,
+    4113,
+    4114,
+    4115
+  ],
+  "calibration_seeds": [
+    4121,
+    4122,
+    4131,
+    4132
+  ],
+  "fit_states": 570,
+  "fit_cells": 165,
+  "calibration_states": 228,
+  "supported_step_counts": [
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      3
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      14,
+      2
+    ]
+  ],
+  "before_nll": 1.6312813611232673,
+  "after_nll": 1.5376489463885366,
+  "weight_change_l2": 0.6373800013714497,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_nll": 1.538701885465401
+    },
+    {
+      "epoch": 2,
+      "validation_nll": 1.5376489463885366
+    },
+    {
+      "epoch": 3,
+      "validation_nll": 1.537920685596274
+    },
+    {
+      "epoch": 4,
+      "validation_nll": 1.5378446418621499
+    }
+  ],
+  "qwen": {
+    "margin": 0.02,
+    "min_checkpoint_utility": 0.0,
+    "checkpoint_utility": [
+      0.0,
+      0.0
+    ],
+    "net_hits": 0,
+    "switches": 0
+  },
+  "qwen_thresholds": [
+    {
+      "margin": 0.0,
+      "min_checkpoint_utility": -0.001019588312531479,
+      "checkpoint_utility": [
+        -0.001019588312531479,
+        0.0021535783855182243
+      ],
+      "net_hits": -4,
+      "switches": 126
+    },
+    {
+      "margin": 0.02,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.04,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.08,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.12,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 0.2,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    },
+    {
+      "margin": 1.0,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    }
+  ],
+  "pooled": {
+    "margin": 0.04,
+    "min_checkpoint_utility": 0.0016764648108620495,
+    "checkpoint_utility": [
+      0.0016764648108620495,
+      0.0031954905443714755
+    ],
+    "net_hits": 10,
+    "switches": 19
+  },
+  "pooled_thresholds": [
+    {
+      "margin": 0.0,
+      "min_checkpoint_utility": -0.0003387696324953012,
+      "checkpoint_utility": [
+        -0.0003387696324953012,
+        0.006714439497626476
+      ],
+      "net_hits": 8,
+      "switches": 165
+    },
+    {
+      "margin": 0.005,
+      "min_checkpoint_utility": -0.0014762410666675123,
+      "checkpoint_utility": [
+        -0.0014762410666675123,
+        0.007867584979331384
+      ],
+      "net_hits": 11,
+      "switches": 116
+    },
+    {
+      "margin": 0.01,
+      "min_checkpoint_utility": 0.0005135705723839151,
+      "checkpoint_utility": [
+        0.0005135705723839151,
+        0.008883713612302589
+      ],
+      "net_hits": 11,
+      "switches": 69
+    },
+    {
+      "margin": 0.02,
+      "min_checkpoint_utility": 0.001472590295311826,
+      "checkpoint_utility": [
+        0.001472590295311826,
+        0.005605958595428543
+      ],
+      "net_hits": 12,
+      "switches": 32
+    },
+    {
+      "margin": 0.04,
+      "min_checkpoint_utility": 0.0016764648108620495,
+      "checkpoint_utility": [
+        0.0016764648108620495,
+        0.0031954905443714755
+      ],
+      "net_hits": 10,
+      "switches": 19
+    },
+    {
+      "margin": 0.08,
+      "min_checkpoint_utility": -0.0004144101823995236,
+      "checkpoint_utility": [
+        0.0006918450209001869,
+        -0.0004144101823995236
+      ],
+      "net_hits": -1,
+      "switches": 3
+    },
+    {
+      "margin": 1.0,
+      "min_checkpoint_utility": 0.0,
+      "checkpoint_utility": [
+        0.0,
+        0.0
+      ],
+      "net_hits": 0,
+      "switches": 0
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "values": {
+    "control": {
+      "hit": 0.5364583333333334,
+      "fbd": 0.386318278717057,
+      "span": 0.04549352225964137,
+      "outside": 0.0028932141403494077,
+      "diversity": 0.7421539333333333,
+      "delta": {
+        "hit": 0.0,
+        "fbd": 0.0,
+        "span": 0.0,
+        "outside": 0.0,
+        "diversity": 0.0
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 768,
+      "lost_hits": 0,
+      "gained_hits": 0,
+      "hit_delta_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "learned_value_mild": {
+      "hit": 0.5833333333333334,
+      "fbd": 0.3565736886421149,
+      "span": 0.05099961814818848,
+      "outside": 0.0028793973788610113,
+      "diversity": 0.74087295,
+      "delta": {
+        "hit": 0.046875,
+        "fbd": -0.029744590074942068,
+        "span": 0.0055060958885471065,
+        "outside": -1.3816761488396473e-05,
+        "diversity": -0.0012809833333333742
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 3550,
+        "coupled": 1336,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 768,
+      "lost_hits": 17,
+      "gained_hits": 53,
+      "hit_delta_ci": [
+        0.026041666666666668,
+        0.06770833333333333
+      ]
+    },
+    "priority_moderate": {
+      "hit": 0.5690104166666666,
+      "fbd": 0.3145044300767843,
+      "span": 0.048806383394726434,
+      "outside": 0.0029220977260594146,
+      "diversity": 0.7412138333333332,
+      "delta": {
+        "hit": 0.03255208333333326,
+        "fbd": -0.07181384864027268,
+        "span": 0.0033128611350850615,
+        "outside": 2.8883585710006918e-05,
+        "diversity": -0.0009401000000001103
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 3492,
+        "coupled": 1346,
+        "ranked": 6569,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 768,
+      "lost_hits": 74,
+      "gained_hits": 99,
+      "hit_delta_ci": [
+        -0.0013020833333333333,
+        0.06640625
+      ]
+    },
+    "priority_strong": {
+      "hit": 0.5833333333333334,
+      "fbd": 0.273458865840162,
+      "span": 0.05059985395001954,
+      "outside": 0.0029577998105312746,
+      "diversity": 0.7409442166666667,
+      "delta": {
+        "hit": 0.046875,
+        "fbd": -0.112859412876895,
+        "span": 0.00510633169037817,
+        "outside": 6.458567018186685e-05,
+        "diversity": -0.0012097166666666936
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 3484,
+        "coupled": 1360,
+        "ranked": 6558,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 768,
+      "lost_hits": 65,
+      "gained_hits": 101,
+      "hit_delta_ci": [
+        0.014322916666666666,
+        0.07942708333333333
+      ]
+    },
+    "priority_learned": {
+      "hit": 0.5846354166666666,
+      "fbd": 0.3139500449324781,
+      "span": 0.04964601930922075,
+      "outside": 0.0027904716130846548,
+      "diversity": 0.7407456666666667,
+      "delta": {
+        "hit": 0.04817708333333326,
+        "fbd": -0.0723682337845789,
+        "span": 0.00415249704957938,
+        "outside": -0.00010274252726475298,
+        "diversity": -0.0014082666666666022
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 3528,
+        "coupled": 1306,
+        "ranked": 2599,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 768,
+      "lost_hits": 37,
+      "gained_hits": 74,
+      "hit_delta_ci": [
+        0.020833333333333332,
+        0.07552083333333333
+      ]
+    }
+  },
+  "quality_allowance": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "outside": 0.0003,
+    "diversity": -0.003
+  },
+  "selection": {
+    "value_all": "learned_value_mild",
+    "value_learned": "learned_value_mild",
+    "both_all": "priority_learned",
+    "both_learned": "priority_learned",
+    "overall": "priority_learned",
+    "most_hits": "priority_learned"
+  },
+  "matched_comparison": {
+    "anchor": "learned_value_mild",
+    "differences": {
+      "priority_moderate": {
+        "hit_delta": -0.014322916666666666,
+        "hit_delta_ci": [
+          -0.041666666666666664,
+          0.01171875
+        ],
+        "fbd": -0.042069258565330614,
+        "span": -0.002193234753462043,
+        "outside": 4.270034719840353e-05,
+        "diversity": 0.00034088333333330095
+      },
+      "priority_strong": {
+        "hit_delta": 0.0,
+        "hit_delta_ci": [
+          -0.026041666666666668,
+          0.02607421875000012
+        ],
+        "fbd": -0.08311482280195293,
+        "span": -0.00039976419816893416,
+        "outside": 7.840243167026347e-05,
+        "diversity": 7.126666666668058e-05
+      },
+      "priority_learned": {
+        "hit_delta": 0.0013020833333333333,
+        "hit_delta_ci": [
+          -0.015625,
+          0.016927083333333332
+        ],
+        "fbd": -0.04262364370963686,
+        "span": -0.0013535988389677238,
+        "outside": -8.892576577635665e-05,
+        "diversity": -0.00012728333333330197
+      }
+    }
+  }
+}

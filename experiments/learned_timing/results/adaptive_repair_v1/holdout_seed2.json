@@ -1,0 +1,4258 @@
+{
+  "config": {
+    "inputs": {
+      "experiments/learned_timing/adaptive_repair_study.py": "bec29c7529edb5ec5e5b50bf2cd4359916fb2fc697e6d2b6b892e42522789c4a",
+      "experiments/learned_timing/adaptive_repair.py": "933b1be7ff87bd39b0c3b3a00e4c6588b3262b2bee193d0840348e27d84b9257",
+      "experiments/learned_timing/adaptive_repair_fit.py": "6c7c9ef5409d3968090ea6cd2fba76762a0b25ccdb919019ea6abd4ab3d54d6a",
+      "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+      "experiments/learned_timing/path_count_qwen.py": "a6ea39cd25ae893645f58387e5afb96aa2f07401ec5f1d34c6ff7eaeb743dd2b",
+      "experiments/learned_timing/path_count_study.py": "a8ce1b21cbf6ad32caf54b558b2eea2af139b1141849c6c7fc3fb7babaf35af7",
+      "experiments/learned_timing/train_policy.py": "efbfda6114fcc527d241235abe5c81bb1422e5ed2bbbb5a350bae0f2990d98a8",
+      "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+      "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+      "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+      "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+      "experiments/learned_timing/midpoint_repair_study.py": "ed6ed5ef992042a9d3fb6088987e2447724bf1e078f63de87f082faa3eda2671",
+      "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+      "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+      "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+      "experiments/learned_timing/results/advanced/qwen/adapters.safetensors": "894178a48bf375856cd4fc46b9645118980229dbaf03dcf27e40f65201c04078",
+      "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+      "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+      "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+      "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+      "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+      "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+      "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+      "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed0.json": "3a5282fd85dc7c789b9845c0bacadf4fd8f259e56fca5a18ea82344c447393ae",
+      "experiments/learned_timing/results/repair_quality_v1/replay_seed1.json": "ad9f555ed5bc37922a58ff4e6b389e13fbbb39edf3fdacfe6dd2f5ddf4c48b4d",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r1_seed0.json": "46ddd9e67e8bb19ac62a6b5778b0483e7794ebe36f9107a1869183abd7ee2c42",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r1_seed1.json": "a2360893590bbd23745e6c48c548566fab396ede0662acd211581052be280f83",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r2_seed0.json": "092d8f5d96a6f03652675f657c8645fb1424fd4fb068ac36ceb1ff4596c24c36",
+      "experiments/learned_timing/results/adaptive_repair_v1/replay_r2_seed1.json": "37b993169a9f06a963309fef9ebd79d34cf38a98d34c30e8a01a13a8b0028450",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/adapters.safetensors": "1fd4f677179379dd469e9e586acd25fd5383642deea6605518ac0aa7959ebccf",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/qwen.json": "01ed9ca9fcf5999526d8431420bcb7a1f008049fa100215e91c9fc59861f38f5",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/numerical.json": "0110239a8e073c9d0152e370f1b6b1a56bb4d4b0025423536073462848cc4f30",
+      "experiments/learned_timing/results/adaptive_repair_v1/round1/training_report.json": "760bdd302bdd94ef7fc6e6b31512caa902e18e4057ac2c457d8c56acbb701874",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/adapters.safetensors": "7a3d42625af7a7b7880f0e8653767479f8cd2aa6deb38d97be4de0e72d28ec25",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/qwen.json": "c5eaf384e3e5d4a008634da42b54b27c9d995ac2de040c6faf609824fed06493",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/numerical.json": "142e3d3a692d5b6eb083d257f013796d0ed6f67e68eef8443262b9c1daa59970",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/training_report.json": "f349ea9d49e97daf8404e5794d2921c7eba4d4f1b2fe90c40a951da829444bc0",
+      "experiments/learned_timing/results/adaptive_repair_v1/round2/reopen_scores.json": "e5775f1c2cd6e46bf0dabffb3ba02397bf5a8e5aa89fc01fc6b9a5bf899b27c7"
+    },
+    "checkpoint": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+    "slot": 2,
+    "reference": "test",
+    "seeds": {
+      "canonical": [
+        6301,
+        6302,
+        6303,
+        6304,
+        6305,
+        6306,
+        6307
+      ],
+      "short_spacer": [
+        6311,
+        6312,
+        6313,
+        6314,
+        6315
+      ]
+    },
+    "methods": [
+      "original",
+      "qwen",
+      "midpoint",
+      "first_reopen",
+      "qwen_repair",
+      "numeric_repair",
+      "qwen_three",
+      "numeric_three",
+      "qwen_limited",
+      "numeric_limited"
+    ],
+    "samples": 256,
+    "lock": "5c05226ccf1be23fef39bf2341cd1541d8fb48cb26510cbc51867fa088c6e152"
+  },
+  "rows": [
+    {
+      "context": "canonical",
+      "seed": 6301,
+      "metrics": {
+        "original": {
+          "hit": 0.4765625,
+          "fbd": 0.4657760496081238,
+          "span": 0.03977799025715501,
+          "diversity": 0.7432963
+        },
+        "qwen": {
+          "hit": 0.55078125,
+          "fbd": 0.39615969196638545,
+          "span": 0.04933693230199733,
+          "diversity": 0.7413723
+        },
+        "midpoint": {
+          "hit": 0.61328125,
+          "fbd": 0.3389899321728933,
+          "span": 0.05923559666369274,
+          "diversity": 0.7390284
+        },
+        "first_reopen": {
+          "hit": 0.8359375,
+          "fbd": 0.43811182892558875,
+          "span": 0.08741553310523567,
+          "diversity": 0.7309376
+        },
+        "qwen_repair": {
+          "hit": 0.55078125,
+          "fbd": 0.39615969196638545,
+          "span": 0.04933693230199733,
+          "diversity": 0.7413723
+        },
+        "numeric_repair": {
+          "hit": 0.55078125,
+          "fbd": 0.39615969196638545,
+          "span": 0.04933693230199733,
+          "diversity": 0.7413723
+        },
+        "qwen_three": {
+          "hit": 0.5546875,
+          "fbd": 0.3748516505448478,
+          "span": 0.04982682676985038,
+          "diversity": 0.7413269
+        },
+        "numeric_three": {
+          "hit": 0.5546875,
+          "fbd": 0.39648703069589075,
+          "span": 0.049673451679722536,
+          "diversity": 0.741216
+        },
+        "qwen_limited": {
+          "hit": 0.55859375,
+          "fbd": 0.37571333992698897,
+          "span": 0.04979655289870988,
+          "diversity": 0.7411695
+        },
+        "numeric_limited": {
+          "hit": 0.56640625,
+          "fbd": 0.3884011621353167,
+          "span": 0.05069552443908855,
+          "diversity": 0.740918
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            191,
+            0,
+            65,
+            0
+          ],
+          "steps": [
+            191,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            65,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3905
+        },
+        "first_reopen": {
+          "actions": [
+            148,
+            0,
+            0,
+            108
+          ],
+          "steps": [
+            148,
+            0,
+            0,
+            0,
+            61,
+            17,
+            7,
+            11,
+            6,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6302,
+      "metrics": {
+        "original": {
+          "hit": 0.53125,
+          "fbd": 0.24031817039320558,
+          "span": 0.045315373635624434,
+          "diversity": 0.7419049
+        },
+        "qwen": {
+          "hit": 0.56640625,
+          "fbd": 0.20279159046522466,
+          "span": 0.04874450760925472,
+          "diversity": 0.7408757
+        },
+        "midpoint": {
+          "hit": 0.62109375,
+          "fbd": 0.22063501351451364,
+          "span": 0.057897810580830836,
+          "diversity": 0.7389365
+        },
+        "first_reopen": {
+          "hit": 0.85546875,
+          "fbd": 0.30062429594075724,
+          "span": 0.09002869442873247,
+          "diversity": 0.7302155
+        },
+        "qwen_repair": {
+          "hit": 0.56640625,
+          "fbd": 0.20279159046522466,
+          "span": 0.04874450760925472,
+          "diversity": 0.7408757
+        },
+        "numeric_repair": {
+          "hit": 0.56640625,
+          "fbd": 0.20279159046522466,
+          "span": 0.04874450760925472,
+          "diversity": 0.7408757
+        },
+        "qwen_three": {
+          "hit": 0.57421875,
+          "fbd": 0.21921871234816592,
+          "span": 0.04966041660789809,
+          "diversity": 0.740605
+        },
+        "numeric_three": {
+          "hit": 0.578125,
+          "fbd": 0.2021941308241253,
+          "span": 0.05052882354919939,
+          "diversity": 0.7405003
+        },
+        "qwen_limited": {
+          "hit": 0.58203125,
+          "fbd": 0.21492299560422623,
+          "span": 0.0505096549568109,
+          "diversity": 0.7403005
+        },
+        "numeric_limited": {
+          "hit": 0.5859375,
+          "fbd": 0.1933845380001884,
+          "span": 0.05189039732931855,
+          "diversity": 0.7401914
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            209,
+            0,
+            47,
+            0
+          ],
+          "steps": [
+            209,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            47,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3887
+        },
+        "first_reopen": {
+          "actions": [
+            150,
+            0,
+            0,
+            106
+          ],
+          "steps": [
+            150,
+            0,
+            0,
+            0,
+            72,
+            10,
+            7,
+            3,
+            8,
+            2,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6303,
+      "metrics": {
+        "original": {
+          "hit": 0.578125,
+          "fbd": 0.5128250392011076,
+          "span": 0.05532932952555562,
+          "diversity": 0.7405176
+        },
+        "qwen": {
+          "hit": 0.62890625,
+          "fbd": 0.5407248223455206,
+          "span": 0.06174188264923529,
+          "diversity": 0.7390185
+        },
+        "midpoint": {
+          "hit": 0.67578125,
+          "fbd": 0.3618717088866781,
+          "span": 0.06945372644242817,
+          "diversity": 0.73757
+        },
+        "first_reopen": {
+          "hit": 0.84765625,
+          "fbd": 0.6856342888080995,
+          "span": 0.09480037089445595,
+          "diversity": 0.7305837
+        },
+        "qwen_repair": {
+          "hit": 0.62890625,
+          "fbd": 0.5407248223455206,
+          "span": 0.06174188264923529,
+          "diversity": 0.7390185
+        },
+        "numeric_repair": {
+          "hit": 0.62890625,
+          "fbd": 0.5369179597653009,
+          "span": 0.06175975702967081,
+          "diversity": 0.739033
+        },
+        "qwen_three": {
+          "hit": 0.640625,
+          "fbd": 0.5376818891084696,
+          "span": 0.06291016042656311,
+          "diversity": 0.7387554
+        },
+        "numeric_three": {
+          "hit": 0.63671875,
+          "fbd": 0.5320988192056895,
+          "span": 0.06283074891174623,
+          "diversity": 0.7386817
+        },
+        "qwen_limited": {
+          "hit": 0.640625,
+          "fbd": 0.5259489386422089,
+          "span": 0.06372278807787131,
+          "diversity": 0.7387508
+        },
+        "numeric_limited": {
+          "hit": 0.64453125,
+          "fbd": 0.5336016658349969,
+          "span": 0.06350292584312,
+          "diversity": 0.7384911
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            208,
+            0,
+            48,
+            0
+          ],
+          "steps": [
+            208,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3888
+        },
+        "first_reopen": {
+          "actions": [
+            166,
+            0,
+            0,
+            90
+          ],
+          "steps": [
+            166,
+            0,
+            0,
+            0,
+            62,
+            12,
+            8,
+            6,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            255,
+            1,
+            0,
+            0
+          ],
+          "steps": [
+            255,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6304,
+      "metrics": {
+        "original": {
+          "hit": 0.53515625,
+          "fbd": 0.5284950940114825,
+          "span": 0.04763545275222058,
+          "diversity": 0.741999
+        },
+        "qwen": {
+          "hit": 0.5703125,
+          "fbd": 0.5562808235154968,
+          "span": 0.051606371171680925,
+          "diversity": 0.7408982
+        },
+        "midpoint": {
+          "hit": 0.62890625,
+          "fbd": 0.38596495490225635,
+          "span": 0.06105182989806111,
+          "diversity": 0.7388721
+        },
+        "first_reopen": {
+          "hit": 0.84765625,
+          "fbd": 0.7256172679046458,
+          "span": 0.08618162816168107,
+          "diversity": 0.7306123
+        },
+        "qwen_repair": {
+          "hit": 0.5703125,
+          "fbd": 0.5562808235154968,
+          "span": 0.051606371171680925,
+          "diversity": 0.7408982
+        },
+        "numeric_repair": {
+          "hit": 0.5703125,
+          "fbd": 0.5574417173590227,
+          "span": 0.05184625083259797,
+          "diversity": 0.740901
+        },
+        "qwen_three": {
+          "hit": 0.578125,
+          "fbd": 0.5806344828452588,
+          "span": 0.05194584336348055,
+          "diversity": 0.7406825
+        },
+        "numeric_three": {
+          "hit": 0.57421875,
+          "fbd": 0.5557288579977708,
+          "span": 0.051845375150041575,
+          "diversity": 0.7408247
+        },
+        "qwen_limited": {
+          "hit": 0.5859375,
+          "fbd": 0.5684560413419071,
+          "span": 0.0526002314680888,
+          "diversity": 0.7403826
+        },
+        "numeric_limited": {
+          "hit": 0.58203125,
+          "fbd": 0.5717550177153079,
+          "span": 0.053070273565332865,
+          "diversity": 0.7405999
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            208,
+            0,
+            48,
+            0
+          ],
+          "steps": [
+            208,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3888
+        },
+        "first_reopen": {
+          "actions": [
+            152,
+            0,
+            0,
+            104
+          ],
+          "steps": [
+            152,
+            0,
+            0,
+            0,
+            72,
+            11,
+            8,
+            4,
+            0,
+            2,
+            2,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            255,
+            1,
+            0,
+            0
+          ],
+          "steps": [
+            255,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6305,
+      "metrics": {
+        "original": {
+          "hit": 0.56640625,
+          "fbd": 0.45430616315917405,
+          "span": 0.04703550050707062,
+          "diversity": 0.7409288
+        },
+        "qwen": {
+          "hit": 0.60546875,
+          "fbd": 0.45250401564396014,
+          "span": 0.05173195649691717,
+          "diversity": 0.7397292
+        },
+        "midpoint": {
+          "hit": 0.63671875,
+          "fbd": 0.3344275772146723,
+          "span": 0.05633266929686376,
+          "diversity": 0.7385535
+        },
+        "first_reopen": {
+          "hit": 0.875,
+          "fbd": 0.6593755240829182,
+          "span": 0.09021055933681674,
+          "diversity": 0.7294083
+        },
+        "qwen_repair": {
+          "hit": 0.60546875,
+          "fbd": 0.45250401564396014,
+          "span": 0.05173195649691717,
+          "diversity": 0.7397292
+        },
+        "numeric_repair": {
+          "hit": 0.60546875,
+          "fbd": 0.45250401564396014,
+          "span": 0.05173195649691717,
+          "diversity": 0.7397292
+        },
+        "qwen_three": {
+          "hit": 0.6171875,
+          "fbd": 0.4482604147479563,
+          "span": 0.05348050068494667,
+          "diversity": 0.7393084
+        },
+        "numeric_three": {
+          "hit": 0.61328125,
+          "fbd": 0.4630644040967802,
+          "span": 0.053266936397898354,
+          "diversity": 0.739508
+        },
+        "qwen_limited": {
+          "hit": 0.62109375,
+          "fbd": 0.4441258896566609,
+          "span": 0.05382128760940003,
+          "diversity": 0.7392353
+        },
+        "numeric_limited": {
+          "hit": 0.625,
+          "fbd": 0.5051549762329977,
+          "span": 0.05470008368893438,
+          "diversity": 0.7391424
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            208,
+            0,
+            48,
+            0
+          ],
+          "steps": [
+            208,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3888
+        },
+        "first_reopen": {
+          "actions": [
+            158,
+            0,
+            0,
+            98
+          ],
+          "steps": [
+            158,
+            0,
+            0,
+            0,
+            58,
+            20,
+            5,
+            6,
+            5,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6306,
+      "metrics": {
+        "original": {
+          "hit": 0.5234375,
+          "fbd": 0.2625994361422457,
+          "span": 0.045677481428020666,
+          "diversity": 0.7424889
+        },
+        "qwen": {
+          "hit": 0.56640625,
+          "fbd": 0.2603284725898156,
+          "span": 0.05005910155203354,
+          "diversity": 0.7413003
+        },
+        "midpoint": {
+          "hit": 0.6171875,
+          "fbd": 0.32647754835402765,
+          "span": 0.05553423089102033,
+          "diversity": 0.739607
+        },
+        "first_reopen": {
+          "hit": 0.81640625,
+          "fbd": 0.3650726111011231,
+          "span": 0.07956473080866897,
+          "diversity": 0.732374
+        },
+        "qwen_repair": {
+          "hit": 0.56640625,
+          "fbd": 0.2603284725898156,
+          "span": 0.05005910155203354,
+          "diversity": 0.7413003
+        },
+        "numeric_repair": {
+          "hit": 0.5703125,
+          "fbd": 0.26141283445588215,
+          "span": 0.05055246769425481,
+          "diversity": 0.7411954
+        },
+        "qwen_three": {
+          "hit": 0.57421875,
+          "fbd": 0.2573753627906612,
+          "span": 0.05046384037859594,
+          "diversity": 0.7410475
+        },
+        "numeric_three": {
+          "hit": 0.57421875,
+          "fbd": 0.26512983805611867,
+          "span": 0.0510686705842913,
+          "diversity": 0.7411006
+        },
+        "qwen_limited": {
+          "hit": 0.58203125,
+          "fbd": 0.260188612790202,
+          "span": 0.05189569944138767,
+          "diversity": 0.7408048
+        },
+        "numeric_limited": {
+          "hit": 0.58203125,
+          "fbd": 0.2614115301575879,
+          "span": 0.05176114168561004,
+          "diversity": 0.7408535
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            202,
+            0,
+            54,
+            0
+          ],
+          "steps": [
+            202,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3894
+        },
+        "first_reopen": {
+          "actions": [
+            158,
+            0,
+            0,
+            98
+          ],
+          "steps": [
+            158,
+            0,
+            0,
+            0,
+            59,
+            14,
+            6,
+            10,
+            3,
+            4,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            255,
+            1,
+            0,
+            0
+          ],
+          "steps": [
+            255,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 6307,
+      "metrics": {
+        "original": {
+          "hit": 0.5,
+          "fbd": 0.5219554768878147,
+          "span": 0.042324672134004454,
+          "diversity": 0.7430614
+        },
+        "qwen": {
+          "hit": 0.52734375,
+          "fbd": 0.5036150316558086,
+          "span": 0.045682540027478506,
+          "diversity": 0.7422408
+        },
+        "midpoint": {
+          "hit": 0.57421875,
+          "fbd": 0.4345620253309441,
+          "span": 0.04878742804820388,
+          "diversity": 0.740944
+        },
+        "first_reopen": {
+          "hit": 0.7890625,
+          "fbd": 0.2671489243936769,
+          "span": 0.07638727265972801,
+          "diversity": 0.7327393
+        },
+        "qwen_repair": {
+          "hit": 0.52734375,
+          "fbd": 0.5036150316558086,
+          "span": 0.045682540027478506,
+          "diversity": 0.7422408
+        },
+        "numeric_repair": {
+          "hit": 0.52734375,
+          "fbd": 0.5036150316558086,
+          "span": 0.045682540027478506,
+          "diversity": 0.7422408
+        },
+        "qwen_three": {
+          "hit": 0.53515625,
+          "fbd": 0.49931099900080866,
+          "span": 0.046751255704130384,
+          "diversity": 0.7419685
+        },
+        "numeric_three": {
+          "hit": 0.53515625,
+          "fbd": 0.4779400105462557,
+          "span": 0.04646679038692493,
+          "diversity": 0.741965
+        },
+        "qwen_limited": {
+          "hit": 0.54296875,
+          "fbd": 0.5088679115043817,
+          "span": 0.047168172923818676,
+          "diversity": 0.7416914
+        },
+        "numeric_limited": {
+          "hit": 0.54296875,
+          "fbd": 0.4563715902124983,
+          "span": 0.04706064877400455,
+          "diversity": 0.7417119
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            206,
+            0,
+            50,
+            0
+          ],
+          "steps": [
+            206,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3890
+        },
+        "first_reopen": {
+          "actions": [
+            150,
+            0,
+            0,
+            106
+          ],
+          "steps": [
+            150,
+            0,
+            0,
+            0,
+            61,
+            17,
+            11,
+            9,
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6311,
+      "metrics": {
+        "original": {
+          "hit": 0.546875,
+          "fbd": 0.38945077550508955,
+          "span": 0.06448644585039122,
+          "diversity": 0.7418276
+        },
+        "qwen": {
+          "hit": 0.56640625,
+          "fbd": 0.38656343459291875,
+          "span": 0.06903880891489098,
+          "diversity": 0.7412284
+        },
+        "midpoint": {
+          "hit": 0.62109375,
+          "fbd": 0.3300854376834401,
+          "span": 0.07950858223543672,
+          "diversity": 0.7392462
+        },
+        "first_reopen": {
+          "hit": 0.8203125,
+          "fbd": 0.3684877488522247,
+          "span": 0.11919771438708264,
+          "diversity": 0.7311615
+        },
+        "qwen_repair": {
+          "hit": 0.56640625,
+          "fbd": 0.38656343459291875,
+          "span": 0.06903880891489098,
+          "diversity": 0.7412284
+        },
+        "numeric_repair": {
+          "hit": 0.56640625,
+          "fbd": 0.3877763785181756,
+          "span": 0.06836782913975827,
+          "diversity": 0.7412111
+        },
+        "qwen_three": {
+          "hit": 0.578125,
+          "fbd": 0.38178946747904163,
+          "span": 0.0710729499575829,
+          "diversity": 0.7409255
+        },
+        "numeric_three": {
+          "hit": 0.578125,
+          "fbd": 0.3801118547216866,
+          "span": 0.06994260220334225,
+          "diversity": 0.7408561
+        },
+        "qwen_limited": {
+          "hit": 0.5859375,
+          "fbd": 0.3675893598999842,
+          "span": 0.07193941668075993,
+          "diversity": 0.740724
+        },
+        "numeric_limited": {
+          "hit": 0.5859375,
+          "fbd": 0.37636902256558713,
+          "span": 0.07146726333266859,
+          "diversity": 0.740588
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            199,
+            0,
+            57,
+            0
+          ],
+          "steps": [
+            199,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            57,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3897
+        },
+        "first_reopen": {
+          "actions": [
+            147,
+            0,
+            0,
+            109
+          ],
+          "steps": [
+            147,
+            0,
+            0,
+            0,
+            68,
+            12,
+            9,
+            9,
+            5,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            254,
+            2,
+            0,
+            0
+          ],
+          "steps": [
+            254,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6312,
+      "metrics": {
+        "original": {
+          "hit": 0.5,
+          "fbd": 0.6231941783635264,
+          "span": 0.053682689710884184,
+          "diversity": 0.7426281
+        },
+        "qwen": {
+          "hit": 0.53515625,
+          "fbd": 0.618234457619792,
+          "span": 0.059001728558252704,
+          "diversity": 0.7417193
+        },
+        "midpoint": {
+          "hit": 0.58984375,
+          "fbd": 0.36229211732158006,
+          "span": 0.0675580547409198,
+          "diversity": 0.7400108
+        },
+        "first_reopen": {
+          "hit": 0.80859375,
+          "fbd": 0.48757718057940025,
+          "span": 0.10522372937875588,
+          "diversity": 0.7323409
+        },
+        "qwen_repair": {
+          "hit": 0.53515625,
+          "fbd": 0.618234457619792,
+          "span": 0.059001728558252704,
+          "diversity": 0.7417193
+        },
+        "numeric_repair": {
+          "hit": 0.53515625,
+          "fbd": 0.618234457619792,
+          "span": 0.059001728558252704,
+          "diversity": 0.7417193
+        },
+        "qwen_three": {
+          "hit": 0.54296875,
+          "fbd": 0.6010895779712584,
+          "span": 0.05945300293505286,
+          "diversity": 0.7415218
+        },
+        "numeric_three": {
+          "hit": 0.54296875,
+          "fbd": 0.6460409164318364,
+          "span": 0.06087143720303091,
+          "diversity": 0.7414844
+        },
+        "qwen_limited": {
+          "hit": 0.5546875,
+          "fbd": 0.5886845073751417,
+          "span": 0.061327208873611115,
+          "diversity": 0.7412012
+        },
+        "numeric_limited": {
+          "hit": 0.55078125,
+          "fbd": 0.6402424368559885,
+          "span": 0.06179626745467548,
+          "diversity": 0.7412623
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            201,
+            0,
+            55,
+            0
+          ],
+          "steps": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            55,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3895
+        },
+        "first_reopen": {
+          "actions": [
+            145,
+            0,
+            0,
+            111
+          ],
+          "steps": [
+            145,
+            0,
+            0,
+            0,
+            68,
+            19,
+            5,
+            8,
+            4,
+            5,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6313,
+      "metrics": {
+        "original": {
+          "hit": 0.5546875,
+          "fbd": 0.4559602865483825,
+          "span": 0.058932793636362606,
+          "diversity": 0.7419899
+        },
+        "qwen": {
+          "hit": 0.578125,
+          "fbd": 0.4352945704341664,
+          "span": 0.06270464779142655,
+          "diversity": 0.7411942
+        },
+        "midpoint": {
+          "hit": 0.6171875,
+          "fbd": 0.4605454587487614,
+          "span": 0.0689517301187624,
+          "diversity": 0.7395498
+        },
+        "first_reopen": {
+          "hit": 0.8046875,
+          "fbd": 0.3020934745830388,
+          "span": 0.10022150257870807,
+          "diversity": 0.7327191
+        },
+        "qwen_repair": {
+          "hit": 0.578125,
+          "fbd": 0.4352945704341664,
+          "span": 0.06270464779142655,
+          "diversity": 0.7411942
+        },
+        "numeric_repair": {
+          "hit": 0.578125,
+          "fbd": 0.4352945704341664,
+          "span": 0.06270464779142655,
+          "diversity": 0.7411942
+        },
+        "qwen_three": {
+          "hit": 0.58203125,
+          "fbd": 0.4249940288787819,
+          "span": 0.06282683971910327,
+          "diversity": 0.7410195
+        },
+        "numeric_three": {
+          "hit": 0.5859375,
+          "fbd": 0.42836158404395164,
+          "span": 0.06332072926513942,
+          "diversity": 0.7409151
+        },
+        "qwen_limited": {
+          "hit": 0.58984375,
+          "fbd": 0.4166687664305009,
+          "span": 0.0642653997503312,
+          "diversity": 0.7407186
+        },
+        "numeric_limited": {
+          "hit": 0.59375,
+          "fbd": 0.44316430036847976,
+          "span": 0.06467978218979646,
+          "diversity": 0.7407551
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            212,
+            0,
+            44,
+            0
+          ],
+          "steps": [
+            212,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3884
+        },
+        "first_reopen": {
+          "actions": [
+            158,
+            0,
+            0,
+            98
+          ],
+          "steps": [
+            158,
+            0,
+            0,
+            0,
+            61,
+            19,
+            2,
+            6,
+            3,
+            5,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6314,
+      "metrics": {
+        "original": {
+          "hit": 0.54296875,
+          "fbd": 0.6304164987391161,
+          "span": 0.06489410179181998,
+          "diversity": 0.7409546
+        },
+        "qwen": {
+          "hit": 0.59765625,
+          "fbd": 0.6416347693038453,
+          "span": 0.07447534099490855,
+          "diversity": 0.7394047
+        },
+        "midpoint": {
+          "hit": 0.640625,
+          "fbd": 0.32712422635152905,
+          "span": 0.08376120498204544,
+          "diversity": 0.7373872
+        },
+        "first_reopen": {
+          "hit": 0.85546875,
+          "fbd": 0.42051101127904644,
+          "span": 0.12659123075555545,
+          "diversity": 0.7295665
+        },
+        "qwen_repair": {
+          "hit": 0.59765625,
+          "fbd": 0.6416347693038453,
+          "span": 0.07447534099490855,
+          "diversity": 0.7394047
+        },
+        "numeric_repair": {
+          "hit": 0.59765625,
+          "fbd": 0.6416347693038453,
+          "span": 0.07447534099490855,
+          "diversity": 0.7394047
+        },
+        "qwen_three": {
+          "hit": 0.60546875,
+          "fbd": 0.6478478766421532,
+          "span": 0.07610072377381157,
+          "diversity": 0.7391493
+        },
+        "numeric_three": {
+          "hit": 0.60546875,
+          "fbd": 0.6230838475091787,
+          "span": 0.07451764981795475,
+          "diversity": 0.7390527
+        },
+        "qwen_limited": {
+          "hit": 0.6171875,
+          "fbd": 0.6196336066535153,
+          "span": 0.0779668536995778,
+          "diversity": 0.7387469
+        },
+        "numeric_limited": {
+          "hit": 0.61328125,
+          "fbd": 0.6443823216102302,
+          "span": 0.0758470856661056,
+          "diversity": 0.7387718
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            208,
+            0,
+            48,
+            0
+          ],
+          "steps": [
+            208,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3888
+        },
+        "first_reopen": {
+          "actions": [
+            162,
+            0,
+            0,
+            94
+          ],
+          "steps": [
+            162,
+            0,
+            0,
+            0,
+            62,
+            14,
+            5,
+            4,
+            3,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 6315,
+      "metrics": {
+        "original": {
+          "hit": 0.47265625,
+          "fbd": 0.3396903540831602,
+          "span": 0.053166158924303056,
+          "diversity": 0.7438763
+        },
+        "qwen": {
+          "hit": 0.55078125,
+          "fbd": 0.34392356916018585,
+          "span": 0.06313934188371918,
+          "diversity": 0.7419976
+        },
+        "midpoint": {
+          "hit": 0.58984375,
+          "fbd": 0.27047541880572723,
+          "span": 0.07377875203320251,
+          "diversity": 0.7405304
+        },
+        "first_reopen": {
+          "hit": 0.8125,
+          "fbd": 0.3805556370309304,
+          "span": 0.1093277088870899,
+          "diversity": 0.7326854
+        },
+        "qwen_repair": {
+          "hit": 0.55078125,
+          "fbd": 0.34392356916018585,
+          "span": 0.06313934188371918,
+          "diversity": 0.7419976
+        },
+        "numeric_repair": {
+          "hit": 0.55078125,
+          "fbd": 0.34392356916018585,
+          "span": 0.06313934188371918,
+          "diversity": 0.7419976
+        },
+        "qwen_three": {
+          "hit": 0.55859375,
+          "fbd": 0.34996622723319604,
+          "span": 0.06410819658491887,
+          "diversity": 0.7417963
+        },
+        "numeric_three": {
+          "hit": 0.55859375,
+          "fbd": 0.35567839040838933,
+          "span": 0.06430987803822144,
+          "diversity": 0.7417716
+        },
+        "qwen_limited": {
+          "hit": 0.5625,
+          "fbd": 0.3457068448931757,
+          "span": 0.06505017812625732,
+          "diversity": 0.7416634
+        },
+        "numeric_limited": {
+          "hit": 0.56640625,
+          "fbd": 0.3333729160400729,
+          "span": 0.06519126415505548,
+          "diversity": 0.7415538
+        }
+      },
+      "usage": {
+        "original": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "midpoint": {
+          "actions": [
+            211,
+            0,
+            45,
+            0
+          ],
+          "steps": [
+            211,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 3885
+        },
+        "first_reopen": {
+          "actions": [
+            150,
+            0,
+            0,
+            106
+          ],
+          "steps": [
+            150,
+            0,
+            0,
+            0,
+            60,
+            19,
+            8,
+            8,
+            4,
+            3,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_repair": {
+          "actions": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "steps": [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_three": {
+          "actions": [
+            253,
+            0,
+            0,
+            3
+          ],
+          "steps": [
+            253,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "qwen_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        },
+        "numeric_limited": {
+          "actions": [
+            250,
+            0,
+            0,
+            6
+          ],
+          "steps": [
+            250,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "denoiser_calls": 4096
+        }
+      }
+    }
+  ]
+}

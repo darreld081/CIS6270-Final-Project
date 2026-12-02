@@ -1,0 +1,861 @@
+{
+  "values": {
+    "control": {
+      "hit": 0.5625,
+      "fbd": 0.43372609500541986,
+      "span": 0.051328327088242254,
+      "outside": 0.0031216445660828076,
+      "diversity": 0.7411874333333333,
+      "delta": {
+        "hit": 0.0,
+        "fbd": 0.0,
+        "span": 0.0,
+        "outside": 0.0,
+        "diversity": 0.0
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 0,
+      "gained_hits": 0,
+      "hit_delta_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "qwen": {
+      "hit": 0.5572916666666666,
+      "fbd": 0.5007185527283214,
+      "span": 0.050811501785691604,
+      "outside": 0.0031583603825286652,
+      "diversity": 0.7412448333333334,
+      "delta": {
+        "hit": -0.00520833333333337,
+        "fbd": 0.06699245772290158,
+        "span": -0.0005168253025506497,
+        "outside": 3.6715816445857634e-05,
+        "diversity": 5.740000000009626e-05
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 544,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 7,
+      "gained_hits": 4,
+      "hit_delta_ci": [
+        -0.01736111111111111,
+        0.005208333333333335
+      ]
+    },
+    "shared": {
+      "hit": 0.5086805555555555,
+      "fbd": 0.4738262763301944,
+      "span": 0.0477402462016745,
+      "outside": 0.0031172766401297756,
+      "diversity": 0.7425048,
+      "delta": {
+        "hit": -0.05381944444444453,
+        "fbd": 0.04010018132477455,
+        "span": -0.003588080886567757,
+        "outside": -4.367925953032044e-06,
+        "diversity": 0.0013173666666667083
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 4968,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 147,
+      "gained_hits": 116,
+      "hit_delta_ci": [
+        -0.1076388888888889,
+        7.228014483262991e-21
+      ]
+    },
+    "stratified": {
+      "hit": 0.5364583333333334,
+      "fbd": 0.45537192956086514,
+      "span": 0.04868708104125454,
+      "outside": 0.0033351307191786506,
+      "diversity": 0.7419853666666666,
+      "delta": {
+        "hit": -0.02604166666666663,
+        "fbd": 0.021645834555445276,
+        "span": -0.002641246046987712,
+        "outside": 0.000213486153095843,
+        "diversity": 0.0007979333333333338
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 4722
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 120,
+      "gained_hits": 105,
+      "hit_delta_ci": [
+        -0.078125,
+        0.026041666666666668
+      ]
+    },
+    "coupled": {
+      "hit": 0.6024305555555555,
+      "fbd": 0.39773848456517297,
+      "span": 0.05642653566462191,
+      "outside": 0.003179653154238253,
+      "diversity": 0.7401534333333334,
+      "delta": {
+        "hit": 0.03993055555555547,
+        "fbd": -0.0359876104402469,
+        "span": 0.005098208576379659,
+        "outside": 5.800858815544537e-05,
+        "diversity": -0.0010339999999998684
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 5794,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 32,
+      "gained_hits": 55,
+      "hit_delta_ci": [
+        0.008680555555555556,
+        0.07118055555555557
+      ]
+    },
+    "mild": {
+      "hit": 0.6440972222222223,
+      "fbd": 0.383384690041557,
+      "span": 0.06043339372753006,
+      "outside": 0.0031152724960590776,
+      "diversity": 0.7384992333333334,
+      "delta": {
+        "hit": 0.08159722222222232,
+        "fbd": -0.05034140496386286,
+        "span": 0.009105066639287805,
+        "outside": -6.3720700237300185e-06,
+        "diversity": -0.0026881999999998074
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 6046,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 0,
+      "gained_hits": 47,
+      "hit_delta_ci": [
+        0.05902777777777778,
+        0.10416666666666667
+      ]
+    },
+    "mild_coupled": {
+      "hit": 0.6527777777777777,
+      "fbd": 0.39492457622927546,
+      "span": 0.06339644883969252,
+      "outside": 0.0031622277687126913,
+      "diversity": 0.7383357833333334,
+      "delta": {
+        "hit": 0.09027777777777768,
+        "fbd": -0.038801518776144406,
+        "span": 0.012068121751450264,
+        "outside": 4.0583202629883644e-05,
+        "diversity": -0.0028516499999998723
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 6156,
+        "coupled": 6156,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 30,
+      "gained_hits": 82,
+      "hit_delta_ci": [
+        0.05555555555555555,
+        0.1267361111111111
+      ]
+    },
+    "stronger": {
+      "hit": 0.7100694444444443,
+      "fbd": 0.39612335765378387,
+      "span": 0.06902194908228092,
+      "outside": 0.003063802649697782,
+      "diversity": 0.73608475,
+      "delta": {
+        "hit": 0.1475694444444443,
+        "fbd": -0.037602737351635995,
+        "span": 0.017693621994038664,
+        "outside": -5.784191638502547e-05,
+        "diversity": -0.005102683333333302
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 6509,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 0,
+      "gained_hits": 85,
+      "hit_delta_ci": [
+        0.11805555555555557,
+        0.17708333333333334
+      ]
+    },
+    "stronger_coupled": {
+      "hit": 0.7170138888888888,
+      "fbd": 0.3865612314902111,
+      "span": 0.07076911816790733,
+      "outside": 0.003191902124159445,
+      "diversity": 0.7362048,
+      "delta": {
+        "hit": 0.15451388888888884,
+        "fbd": -0.047164863515208766,
+        "span": 0.01944079107966508,
+        "outside": 7.02575580766372e-05,
+        "diversity": -0.004982633333333264
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 6556,
+        "coupled": 6556,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 26,
+      "gained_hits": 115,
+      "hit_delta_ci": [
+        0.11458333333333336,
+        0.19270833333333334
+      ]
+    },
+    "stratified_coupled": {
+      "hit": 0.53125,
+      "fbd": 0.47290584721260603,
+      "span": 0.0486355899465065,
+      "outside": 0.0032931715724202094,
+      "diversity": 0.7421962333333333,
+      "delta": {
+        "hit": -0.03125,
+        "fbd": 0.03917975220718617,
+        "span": -0.0026927371417357557,
+        "outside": 0.00017152700633740183,
+        "diversity": 0.001008800000000032
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 5371,
+        "shared": 0,
+        "stratified": 4709
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 135,
+      "gained_hits": 117,
+      "hit_delta_ci": [
+        -0.08333333333333333,
+        0.020833333333333332
+      ]
+    },
+    "slight": {
+      "hit": 0.5972222222222222,
+      "fbd": 0.3996036433275769,
+      "span": 0.05483218450607128,
+      "outside": 0.003111323163977324,
+      "diversity": 0.7400258000000001,
+      "delta": {
+        "hit": 0.03472222222222221,
+        "fbd": -0.034122451677842947,
+        "span": 0.0035038574178290274,
+        "outside": -1.032140210548366e-05,
+        "diversity": -0.0011616333333331896
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 5752,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 0,
+      "gained_hits": 20,
+      "hit_delta_ci": [
+        0.020833333333333332,
+        0.05034722222222222
+      ]
+    },
+    "slight_coupled": {
+      "hit": 0.6267361111111112,
+      "fbd": 0.40301526183186337,
+      "span": 0.059420322217988424,
+      "outside": 0.003186931336117372,
+      "diversity": 0.7393427666666668,
+      "delta": {
+        "hit": 0.06423611111111116,
+        "fbd": -0.030710833173556495,
+        "span": 0.00809199512974617,
+        "outside": 6.528677003456423e-05,
+        "diversity": -0.0018446666666664946
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 5968,
+        "coupled": 5968,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 32,
+      "gained_hits": 69,
+      "hit_delta_ci": [
+        0.03125,
+        0.09895833333333333
+      ]
+    },
+    "earlier": {
+      "hit": 0.5572916666666666,
+      "fbd": 0.5142618576320513,
+      "span": 0.05134942914219571,
+      "outside": 0.003133225552543475,
+      "diversity": 0.7412901166666668,
+      "delta": {
+        "hit": -0.00520833333333337,
+        "fbd": 0.08053576262663148,
+        "span": 2.1102053953454825e-05,
+        "outside": 1.1580986460667242e-05,
+        "diversity": 0.00010268333333351976
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 30,
+      "gained_hits": 27,
+      "hit_delta_ci": [
+        -0.03125,
+        0.020833333333333332
+      ]
+    },
+    "later": {
+      "hit": 0.5520833333333334,
+      "fbd": 0.3951050463396264,
+      "span": 0.05233537571850141,
+      "outside": 0.0031188488434884007,
+      "diversity": 0.7414811666666666,
+      "delta": {
+        "hit": -0.01041666666666663,
+        "fbd": -0.03862104866579347,
+        "span": 0.0010070486302591539,
+        "outside": -2.795722594406934e-06,
+        "diversity": 0.00029373333333337914
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 40,
+      "gained_hits": 34,
+      "hit_delta_ci": [
+        -0.03993055555555555,
+        0.01909722222222222
+      ]
+    },
+    "later_coupled": {
+      "hit": 0.5815972222222222,
+      "fbd": 0.37509013838161326,
+      "span": 0.0546131018960944,
+      "outside": 0.0031520716368262335,
+      "diversity": 0.7410121166666667,
+      "delta": {
+        "hit": 0.01909722222222221,
+        "fbd": -0.05863595662380661,
+        "span": 0.0032847748078521435,
+        "outside": 3.0427070743425846e-05,
+        "diversity": -0.00017531666666659174
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 5939,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 53,
+      "gained_hits": 64,
+      "hit_delta_ci": [
+        -0.01736111111111111,
+        0.05555555555555555
+      ]
+    },
+    "learned_timing": {
+      "hit": 0.5642361111111112,
+      "fbd": 0.4625064611516277,
+      "span": 0.05096666080570932,
+      "outside": 0.003087478001163106,
+      "diversity": 0.7411293666666667,
+      "delta": {
+        "hit": 0.0017361111111111605,
+        "fbd": 0.028780366146207825,
+        "span": -0.00036166628253293115,
+        "outside": -3.41665649197017e-05,
+        "diversity": -5.806666666652305e-05
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 122,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 8,
+      "gained_hits": 9,
+      "hit_delta_ci": [
+        -0.012152777777777778,
+        0.015625000000000003
+      ]
+    },
+    "learned_coupling": {
+      "hit": 0.5607638888888888,
+      "fbd": 0.4438672222609945,
+      "span": 0.05096660484258931,
+      "outside": 0.0031394957034304484,
+      "diversity": 0.7412742166666666,
+      "delta": {
+        "hit": -0.0017361111111111605,
+        "fbd": 0.010141127255574645,
+        "span": -0.00036172224565294425,
+        "outside": 1.785113734764079e-05,
+        "diversity": 8.67833333333401e-05
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 100,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 2,
+      "gained_hits": 1,
+      "hit_delta_ci": [
+        -0.006987847222222208,
+        0.0034722222222222225
+      ]
+    },
+    "learned_timing_coupling": {
+      "hit": 0.5625,
+      "fbd": 0.4748042318569989,
+      "span": 0.05077635523082566,
+      "outside": 0.0031056219148782906,
+      "diversity": 0.7412149,
+      "delta": {
+        "hit": 0.0,
+        "fbd": 0.04107813685157902,
+        "span": -0.0005519718574165944,
+        "outside": -1.6022651204517045e-05,
+        "diversity": 2.7466666666753348e-05
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 100,
+        "shared": 122,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 10,
+      "gained_hits": 10,
+      "hit_delta_ci": [
+        -0.015625,
+        0.015625
+      ]
+    },
+    "learned_value": {
+      "hit": 0.6493055555555557,
+      "fbd": 0.40456495202765436,
+      "span": 0.061024159338696926,
+      "outside": 0.003116849191054516,
+      "diversity": 0.7383790666666666,
+      "delta": {
+        "hit": 0.08680555555555569,
+        "fbd": -0.02916114297776551,
+        "span": 0.009695832250454672,
+        "outside": -4.795375028291554e-06,
+        "diversity": -0.0028083666666666174
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 2811,
+        "coupled": 1029,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 13,
+      "gained_hits": 63,
+      "hit_delta_ci": [
+        0.05902777777777777,
+        0.11631944444444443
+      ]
+    },
+    "learned_both": {
+      "hit": 0.6493055555555555,
+      "fbd": 0.4215863291882762,
+      "span": 0.06041028488430766,
+      "outside": 0.003090427086282177,
+      "diversity": 0.7384165,
+      "delta": {
+        "hit": 0.08680555555555547,
+        "fbd": -0.012139765817143655,
+        "span": 0.00908195779606541,
+        "outside": -3.12174798006307e-05,
+        "diversity": -0.0027709333333332253
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 2783,
+        "coupled": 1029,
+        "shared": 130,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 20,
+      "gained_hits": 70,
+      "hit_delta_ci": [
+        0.05381944444444445,
+        0.11979166666666667
+      ]
+    },
+    "learned_value_mild": {
+      "hit": 0.6128472222222223,
+      "fbd": 0.3929178096363704,
+      "span": 0.056698317510844344,
+      "outside": 0.003131422346151333,
+      "diversity": 0.7396609000000001,
+      "delta": {
+        "hit": 0.05034722222222232,
+        "fbd": -0.04080828536904946,
+        "span": 0.00536999042260209,
+        "outside": 9.777780068525276e-06,
+        "diversity": -0.001526533333333191
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 2706,
+        "coupled": 1011,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 14,
+      "gained_hits": 43,
+      "hit_delta_ci": [
+        0.026041666666666668,
+        0.07638888888888888
+      ]
+    },
+    "learned_both_mild": {
+      "hit": 0.6128472222222222,
+      "fbd": 0.4171337314015287,
+      "span": 0.056306583774189393,
+      "outside": 0.0030909845336248216,
+      "diversity": 0.73966195,
+      "delta": {
+        "hit": 0.05034722222222221,
+        "fbd": -0.016592363603891158,
+        "span": 0.00497825668594714,
+        "outside": -3.0660032457986014e-05,
+        "diversity": -0.001525483333333244
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 2695,
+        "coupled": 1014,
+        "shared": 127,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 22,
+      "gained_hits": 51,
+      "hit_delta_ci": [
+        0.022569444444444444,
+        0.07816840277777795
+      ]
+    },
+    "qwen_timing": {
+      "hit": 0.5625,
+      "fbd": 0.42533348202829774,
+      "span": 0.051260755398588764,
+      "outside": 0.003155258480971653,
+      "diversity": 0.7411616666666666,
+      "delta": {
+        "hit": 0.0,
+        "fbd": -0.008392612977122127,
+        "span": -6.757168965348948e-05,
+        "outside": 3.3613914888845284e-05,
+        "diversity": -2.5766666666648952e-05
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 0,
+        "shared": 66,
+        "stratified": 47
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 5,
+      "gained_hits": 5,
+      "hit_delta_ci": [
+        -0.010416666666666666,
+        0.010416666666666666
+      ]
+    },
+    "qwen_value": {
+      "hit": 0.6041666666666666,
+      "fbd": 0.405027229571233,
+      "span": 0.0563404605340076,
+      "outside": 0.0031363513565181252,
+      "diversity": 0.73990065,
+      "delta": {
+        "hit": 0.04166666666666663,
+        "fbd": -0.02869886543418687,
+        "span": 0.005012133445765343,
+        "outside": 1.470679043531764e-05,
+        "diversity": -0.001286783333333208
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 1960,
+        "coupled": 368,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 0,
+      "gained_hits": 24,
+      "hit_delta_ci": [
+        0.026041666666666668,
+        0.05902777777777778
+      ]
+    },
+    "qwen_value_mild": {
+      "hit": 0.5833333333333334,
+      "fbd": 0.40077403029891556,
+      "span": 0.05354162364953127,
+      "outside": 0.0031409855858340347,
+      "diversity": 0.7405428166666667,
+      "delta": {
+        "hit": 0.02083333333333337,
+        "fbd": -0.0329520647065043,
+        "span": 0.0022132965612890187,
+        "outside": 1.9341019751227106e-05,
+        "diversity": -0.0006446166666665976
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 1915,
+        "coupled": 361,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 1,
+      "gained_hits": 13,
+      "hit_delta_ci": [
+        0.008680555555555554,
+        0.03302951388888905
+      ]
+    },
+    "qwen_both": {
+      "hit": 0.6006944444444443,
+      "fbd": 0.39755713226625505,
+      "span": 0.05581074903765101,
+      "outside": 0.003172208073078242,
+      "diversity": 0.7399973333333333,
+      "delta": {
+        "hit": 0.03819444444444431,
+        "fbd": -0.03616896273916481,
+        "span": 0.004482421949408753,
+        "outside": 5.056350699543435e-05,
+        "diversity": -0.0011900999999999717
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 1960,
+        "coupled": 377,
+        "shared": 71,
+        "stratified": 47
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 4,
+      "gained_hits": 26,
+      "hit_delta_ci": [
+        0.019097222222222224,
+        0.057291666666666664
+      ]
+    },
+    "qwen_both_mild": {
+      "hit": 0.5815972222222223,
+      "fbd": 0.39676544144378195,
+      "span": 0.05315749016738127,
+      "outside": 0.0031789276041846687,
+      "diversity": 0.7405911500000001,
+      "delta": {
+        "hit": 0.01909722222222232,
+        "fbd": -0.03696065356163791,
+        "span": 0.0018291630791390165,
+        "outside": 5.728303810186106e-05,
+        "diversity": -0.0005962833333331696
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 1919,
+        "coupled": 371,
+        "shared": 68,
+        "stratified": 47
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 5,
+      "gained_hits": 16,
+      "hit_delta_ci": [
+        0.0034722222222222216,
+        0.03472222222222223
+      ]
+    },
+    "learned_value_dense": {
+      "hit": 0.65625,
+      "fbd": 0.3596999463174093,
+      "span": 0.061894896623207345,
+      "outside": 0.0030615454775411704,
+      "diversity": 0.7381829666666667,
+      "delta": {
+        "hit": 0.09375,
+        "fbd": -0.07402614868801055,
+        "span": 0.010566569534965091,
+        "outside": -6.009908854163722e-05,
+        "diversity": -0.0030044666666665387
+      },
+      "quality_pass": false,
+      "actions": {
+        "adjusted_strength": 5359,
+        "coupled": 1647,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 16,
+      "gained_hits": 70,
+      "hit_delta_ci": [
+        0.0642361111111111,
+        0.125
+      ]
+    },
+    "conditional_timing_coupled": {
+      "hit": 0.6024305555555555,
+      "fbd": 0.39773848456517297,
+      "span": 0.05642653566462191,
+      "outside": 0.003179653154238253,
+      "diversity": 0.7401534333333334,
+      "delta": {
+        "hit": 0.03993055555555547,
+        "fbd": -0.0359876104402469,
+        "span": 0.005098208576379659,
+        "outside": 5.800858815544537e-05,
+        "diversity": -0.0010339999999998684
+      },
+      "quality_pass": true,
+      "actions": {
+        "adjusted_strength": 0,
+        "coupled": 5794,
+        "shared": 0,
+        "stratified": 0
+      },
+      "runs": 3,
+      "samples": 576,
+      "lost_hits": 32,
+      "gained_hits": 55,
+      "hit_delta_ci": [
+        0.008680555555555556,
+        0.07118055555555557
+      ]
+    }
+  },
+  "quality_allowance": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "outside": 0.0003,
+    "diversity": -0.003
+  },
+  "selection": {
+    "timing_all": "qwen_timing",
+    "timing_learned": "qwen_timing",
+    "value_all": "learned_value_mild",
+    "value_learned": "learned_value_mild",
+    "both_all": "learned_both_mild",
+    "both_learned": "learned_both_mild",
+    "overall": "learned_value_mild",
+    "most_hits": "stronger_coupled"
+  }
+}

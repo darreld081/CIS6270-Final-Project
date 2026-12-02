@@ -1,0 +1,19 @@
+{
+  "stage": 1,
+  "actions": [
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "penalty": 4.0,
+  "training_hashes": {
+    "replay_r1_seed0.json": "48615eb7abc3891273fd5e02123ff87b4080ada994a76e7b9c768c2f4b60f6c2",
+    "replay_r1_seed1.json": "96ff28cef2d4940c8b4013a3bd75678a94131e1f463abf08469d22c8b484bf7f"
+  },
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "selector": "Qwen",
+  "decisions": []
+}

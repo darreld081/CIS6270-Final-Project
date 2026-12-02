@@ -1,0 +1,6614 @@
+{
+  "config": {
+    "slot": 2,
+    "checkpoint": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+    "inputs": {
+      "experiments/learned_timing/joint_burst_study.py": "7a1aaefd1618cb570142deea3e064617b336992ba78630f05b8c5ee9ffdde29e",
+      "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+      "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+      "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+      "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+      "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+      "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+      "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+      "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+      "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+      "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+      "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+      "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+      "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+      "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+      "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+      "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9"
+    },
+    "reference": "test",
+    "seeds": {
+      "canonical": [
+        5201,
+        5202,
+        5203,
+        5204,
+        5205,
+        5206
+      ],
+      "short_spacer": [
+        5211,
+        5212,
+        5213,
+        5214
+      ]
+    },
+    "methods": [
+      "original",
+      "qwen",
+      "g3_p10",
+      "g4_p10",
+      "g3_p10_matched",
+      "g3_p10_after2"
+    ],
+    "samples": 256,
+    "lock": "f12337bd3dbf0bf4c886d013c6ec2f24bdaa694e1063105c81d9c07cfe15efbb"
+  },
+  "rows": [
+    {
+      "context": "canonical",
+      "seed": 5201,
+      "metrics": {
+        "original": {
+          "hit": 0.54296875,
+          "fbd": 0.28496910531710284,
+          "span": 0.050028132635873315,
+          "diversity": 0.7418776
+        },
+        "qwen": {
+          "hit": 0.58203125,
+          "fbd": 0.3259421763248582,
+          "span": 0.05446911888288651,
+          "diversity": 0.7405813
+        },
+        "g3_p10": {
+          "hit": 0.5859375,
+          "fbd": 0.31463663117406426,
+          "span": 0.05650412419662233,
+          "diversity": 0.7402421
+        },
+        "g4_p10": {
+          "hit": 0.58203125,
+          "fbd": 0.3078575585091379,
+          "span": 0.054941731981080114,
+          "diversity": 0.740231
+        },
+        "g3_p10_matched": {
+          "hit": 0.60546875,
+          "fbd": 0.3876485073563529,
+          "span": 0.05964824625307301,
+          "diversity": 0.7394789
+        },
+        "g3_p10_after2": {
+          "hit": 0.59375,
+          "fbd": 0.31474339424429587,
+          "span": 0.055285286310352955,
+          "diversity": 0.7400967
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 138
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 104
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 138
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 104
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 148
+            },
+            {
+              "eligible": 216,
+              "heads": 23,
+              "changed": 23,
+              "revealed": 192
+            },
+            {
+              "eligible": 184,
+              "heads": 21,
+              "changed": 20,
+              "revealed": 161
+            },
+            {
+              "eligible": 167,
+              "heads": 18,
+              "changed": 18,
+              "revealed": 144
+            },
+            {
+              "eligible": 141,
+              "heads": 17,
+              "changed": 16,
+              "revealed": 128
+            },
+            {
+              "eligible": 124,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 124
+            },
+            {
+              "eligible": 102,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 106
+            },
+            {
+              "eligible": 87,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 96
+            },
+            {
+              "eligible": 74,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 91
+            },
+            {
+              "eligible": 54,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 99
+            },
+            {
+              "eligible": 35,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 83
+            },
+            {
+              "eligible": 26,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 92
+            },
+            {
+              "eligible": 17,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 91
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 79
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            }
+          ],
+          "used": 126,
+          "first_step_sum": 558
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 169
+            },
+            {
+              "eligible": 203,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 210
+            },
+            {
+              "eligible": 155,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 172
+            },
+            {
+              "eligible": 127,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 149
+            },
+            {
+              "eligible": 96,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 125
+            },
+            {
+              "eligible": 80,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 116
+            },
+            {
+              "eligible": 59,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 96
+            },
+            {
+              "eligible": 42,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 79
+            },
+            {
+              "eligible": 34,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 88
+            },
+            {
+              "eligible": 26,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 88
+            },
+            {
+              "eligible": 19,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 12,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 91
+            },
+            {
+              "eligible": 2,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 84
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 76
+            }
+          ],
+          "used": 108,
+          "first_step_sum": 388
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 109,
+              "revealed": 96
+            },
+            {
+              "eligible": 237,
+              "heads": 27,
+              "changed": 123,
+              "revealed": 110
+            },
+            {
+              "eligible": 219,
+              "heads": 21,
+              "changed": 113,
+              "revealed": 120
+            },
+            {
+              "eligible": 208,
+              "heads": 21,
+              "changed": 109,
+              "revealed": 111
+            },
+            {
+              "eligible": 187,
+              "heads": 23,
+              "changed": 102,
+              "revealed": 127
+            },
+            {
+              "eligible": 176,
+              "heads": 17,
+              "changed": 83,
+              "revealed": 104
+            },
+            {
+              "eligible": 157,
+              "heads": 13,
+              "changed": 76,
+              "revealed": 98
+            },
+            {
+              "eligible": 142,
+              "heads": 7,
+              "changed": 63,
+              "revealed": 93
+            },
+            {
+              "eligible": 130,
+              "heads": 11,
+              "changed": 71,
+              "revealed": 109
+            },
+            {
+              "eligible": 112,
+              "heads": 18,
+              "changed": 64,
+              "revealed": 129
+            },
+            {
+              "eligible": 93,
+              "heads": 8,
+              "changed": 52,
+              "revealed": 98
+            },
+            {
+              "eligible": 79,
+              "heads": 8,
+              "changed": 55,
+              "revealed": 123
+            },
+            {
+              "eligible": 56,
+              "heads": 11,
+              "changed": 38,
+              "revealed": 132
+            },
+            {
+              "eligible": 30,
+              "heads": 4,
+              "changed": 24,
+              "revealed": 111
+            },
+            {
+              "eligible": 11,
+              "heads": 1,
+              "changed": 7,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            }
+          ],
+          "used": 169,
+          "first_step_sum": 925
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 138
+            },
+            {
+              "eligible": 193,
+              "heads": 23,
+              "changed": 22,
+              "revealed": 172
+            },
+            {
+              "eligible": 179,
+              "heads": 18,
+              "changed": 18,
+              "revealed": 155
+            },
+            {
+              "eligible": 152,
+              "heads": 20,
+              "changed": 19,
+              "revealed": 145
+            },
+            {
+              "eligible": 137,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 129
+            },
+            {
+              "eligible": 115,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 118
+            },
+            {
+              "eligible": 98,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 106
+            },
+            {
+              "eligible": 79,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 101
+            },
+            {
+              "eligible": 59,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 108
+            },
+            {
+              "eligible": 39,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 86
+            },
+            {
+              "eligible": 29,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 99
+            },
+            {
+              "eligible": 19,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 95
+            },
+            {
+              "eligible": 5,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 77
+            }
+          ],
+          "used": 105,
+          "first_step_sum": 623
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 5202,
+      "metrics": {
+        "original": {
+          "hit": 0.5625,
+          "fbd": 0.35782151995797307,
+          "span": 0.04514457722698903,
+          "diversity": 0.7411238
+        },
+        "qwen": {
+          "hit": 0.58984375,
+          "fbd": 0.32413873290434125,
+          "span": 0.048562538202212395,
+          "diversity": 0.7403634
+        },
+        "g3_p10": {
+          "hit": 0.5859375,
+          "fbd": 0.33339149619934716,
+          "span": 0.04950198783482988,
+          "diversity": 0.7403531
+        },
+        "g4_p10": {
+          "hit": 0.5859375,
+          "fbd": 0.37985071810638615,
+          "span": 0.05003332469875743,
+          "diversity": 0.7403276
+        },
+        "g3_p10_matched": {
+          "hit": 0.6015625,
+          "fbd": 0.2322948786165142,
+          "span": 0.04954056274790625,
+          "diversity": 0.7402954
+        },
+        "g3_p10_after2": {
+          "hit": 0.58203125,
+          "fbd": 0.2985743283762048,
+          "span": 0.048925177952864315,
+          "diversity": 0.7404322
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 134
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 134
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 157
+            },
+            {
+              "eligible": 223,
+              "heads": 24,
+              "changed": 24,
+              "revealed": 174
+            },
+            {
+              "eligible": 193,
+              "heads": 24,
+              "changed": 24,
+              "revealed": 164
+            },
+            {
+              "eligible": 169,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 139
+            },
+            {
+              "eligible": 142,
+              "heads": 19,
+              "changed": 18,
+              "revealed": 159
+            },
+            {
+              "eligible": 120,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 112
+            },
+            {
+              "eligible": 100,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 91
+            },
+            {
+              "eligible": 88,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 122
+            },
+            {
+              "eligible": 67,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 116
+            },
+            {
+              "eligible": 47,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 100
+            },
+            {
+              "eligible": 32,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 84
+            },
+            {
+              "eligible": 22,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 75
+            },
+            {
+              "eligible": 17,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 83
+            },
+            {
+              "eligible": 8,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 70
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 68
+            }
+          ],
+          "used": 126,
+          "first_step_sum": 571
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 176
+            },
+            {
+              "eligible": 210,
+              "heads": 23,
+              "changed": 23,
+              "revealed": 192
+            },
+            {
+              "eligible": 170,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 178
+            },
+            {
+              "eligible": 133,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 141
+            },
+            {
+              "eligible": 108,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 149
+            },
+            {
+              "eligible": 82,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 108
+            },
+            {
+              "eligible": 67,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 88
+            },
+            {
+              "eligible": 53,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 114
+            },
+            {
+              "eligible": 41,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 111
+            },
+            {
+              "eligible": 25,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 86
+            },
+            {
+              "eligible": 15,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 71
+            },
+            {
+              "eligible": 9,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 72
+            },
+            {
+              "eligible": 4,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 79
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 75
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 71
+            }
+          ],
+          "used": 115,
+          "first_step_sum": 459
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 19,
+              "changed": 116,
+              "revealed": 88
+            },
+            {
+              "eligible": 240,
+              "heads": 26,
+              "changed": 125,
+              "revealed": 117
+            },
+            {
+              "eligible": 218,
+              "heads": 27,
+              "changed": 113,
+              "revealed": 117
+            },
+            {
+              "eligible": 204,
+              "heads": 18,
+              "changed": 99,
+              "revealed": 105
+            },
+            {
+              "eligible": 181,
+              "heads": 17,
+              "changed": 97,
+              "revealed": 120
+            },
+            {
+              "eligible": 165,
+              "heads": 12,
+              "changed": 86,
+              "revealed": 102
+            },
+            {
+              "eligible": 151,
+              "heads": 10,
+              "changed": 76,
+              "revealed": 110
+            },
+            {
+              "eligible": 143,
+              "heads": 14,
+              "changed": 68,
+              "revealed": 113
+            },
+            {
+              "eligible": 129,
+              "heads": 13,
+              "changed": 70,
+              "revealed": 115
+            },
+            {
+              "eligible": 114,
+              "heads": 5,
+              "changed": 69,
+              "revealed": 92
+            },
+            {
+              "eligible": 104,
+              "heads": 15,
+              "changed": 66,
+              "revealed": 129
+            },
+            {
+              "eligible": 78,
+              "heads": 1,
+              "changed": 54,
+              "revealed": 94
+            },
+            {
+              "eligible": 64,
+              "heads": 5,
+              "changed": 41,
+              "revealed": 122
+            },
+            {
+              "eligible": 40,
+              "heads": 3,
+              "changed": 27,
+              "revealed": 114
+            },
+            {
+              "eligible": 19,
+              "heads": 2,
+              "changed": 14,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            }
+          ],
+          "used": 153,
+          "first_step_sum": 783
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 205,
+              "heads": 28,
+              "changed": 28,
+              "revealed": 180
+            },
+            {
+              "eligible": 181,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 155
+            },
+            {
+              "eligible": 148,
+              "heads": 18,
+              "changed": 17,
+              "revealed": 166
+            },
+            {
+              "eligible": 128,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 118
+            },
+            {
+              "eligible": 109,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 100
+            },
+            {
+              "eligible": 95,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 135
+            },
+            {
+              "eligible": 75,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 121
+            },
+            {
+              "eligible": 55,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 107
+            },
+            {
+              "eligible": 39,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 90
+            },
+            {
+              "eligible": 28,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 80
+            },
+            {
+              "eligible": 21,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 85
+            },
+            {
+              "eligible": 10,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 77
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            }
+          ],
+          "used": 98,
+          "first_step_sum": 573
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 5203,
+      "metrics": {
+        "original": {
+          "hit": 0.5546875,
+          "fbd": 0.2628874609250431,
+          "span": 0.049630876530080845,
+          "diversity": 0.7414461
+        },
+        "qwen": {
+          "hit": 0.5859375,
+          "fbd": 0.2691470211540725,
+          "span": 0.05257314893457017,
+          "diversity": 0.7404396
+        },
+        "g3_p10": {
+          "hit": 0.59765625,
+          "fbd": 0.3524427350060648,
+          "span": 0.05493678240858146,
+          "diversity": 0.7399247
+        },
+        "g4_p10": {
+          "hit": 0.59375,
+          "fbd": 0.34049464559453924,
+          "span": 0.053531586852931835,
+          "diversity": 0.7399216
+        },
+        "g3_p10_matched": {
+          "hit": 0.58203125,
+          "fbd": 0.3331184302191197,
+          "span": 0.05262180440716764,
+          "diversity": 0.7408688
+        },
+        "g3_p10_after2": {
+          "hit": 0.60546875,
+          "fbd": 0.34010320356935964,
+          "span": 0.05514578796376146,
+          "diversity": 0.7398092
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 89
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 116
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 89
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 116
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 26,
+              "revealed": 181
+            },
+            {
+              "eligible": 217,
+              "heads": 23,
+              "changed": 22,
+              "revealed": 174
+            },
+            {
+              "eligible": 183,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 151
+            },
+            {
+              "eligible": 160,
+              "heads": 18,
+              "changed": 18,
+              "revealed": 137
+            },
+            {
+              "eligible": 141,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 116
+            },
+            {
+              "eligible": 130,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 126
+            },
+            {
+              "eligible": 114,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 111
+            },
+            {
+              "eligible": 86,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 105
+            },
+            {
+              "eligible": 71,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 105
+            },
+            {
+              "eligible": 51,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 88
+            },
+            {
+              "eligible": 34,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 100
+            },
+            {
+              "eligible": 22,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 80
+            },
+            {
+              "eligible": 11,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 67
+            },
+            {
+              "eligible": 7,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 89
+            },
+            {
+              "eligible": 2,
+              "heads": 2,
+              "changed": 1,
+              "revealed": 89
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 73
+            }
+          ],
+          "used": 127,
+          "first_step_sum": 585
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 26,
+              "revealed": 207
+            },
+            {
+              "eligible": 198,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 188
+            },
+            {
+              "eligible": 153,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 154
+            },
+            {
+              "eligible": 127,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 140
+            },
+            {
+              "eligible": 102,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 110
+            },
+            {
+              "eligible": 90,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 119
+            },
+            {
+              "eligible": 71,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 107
+            },
+            {
+              "eligible": 53,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 100
+            },
+            {
+              "eligible": 38,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 105
+            },
+            {
+              "eligible": 24,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 77
+            },
+            {
+              "eligible": 15,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 97
+            },
+            {
+              "eligible": 7,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 77
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 66
+            },
+            {
+              "eligible": 3,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 69
+            }
+          ],
+          "used": 112,
+          "first_step_sum": 439
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 130,
+              "revealed": 114
+            },
+            {
+              "eligible": 239,
+              "heads": 26,
+              "changed": 116,
+              "revealed": 114
+            },
+            {
+              "eligible": 221,
+              "heads": 19,
+              "changed": 114,
+              "revealed": 100
+            },
+            {
+              "eligible": 203,
+              "heads": 26,
+              "changed": 95,
+              "revealed": 123
+            },
+            {
+              "eligible": 180,
+              "heads": 14,
+              "changed": 90,
+              "revealed": 113
+            },
+            {
+              "eligible": 167,
+              "heads": 14,
+              "changed": 85,
+              "revealed": 102
+            },
+            {
+              "eligible": 152,
+              "heads": 12,
+              "changed": 81,
+              "revealed": 103
+            },
+            {
+              "eligible": 142,
+              "heads": 14,
+              "changed": 70,
+              "revealed": 110
+            },
+            {
+              "eligible": 126,
+              "heads": 8,
+              "changed": 67,
+              "revealed": 105
+            },
+            {
+              "eligible": 115,
+              "heads": 7,
+              "changed": 56,
+              "revealed": 102
+            },
+            {
+              "eligible": 97,
+              "heads": 8,
+              "changed": 56,
+              "revealed": 105
+            },
+            {
+              "eligible": 77,
+              "heads": 5,
+              "changed": 43,
+              "revealed": 106
+            },
+            {
+              "eligible": 59,
+              "heads": 11,
+              "changed": 36,
+              "revealed": 124
+            },
+            {
+              "eligible": 33,
+              "heads": 4,
+              "changed": 22,
+              "revealed": 121
+            },
+            {
+              "eligible": 16,
+              "heads": 1,
+              "changed": 13,
+              "revealed": 118
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 132
+            }
+          ],
+          "used": 147,
+          "first_step_sum": 704
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 195,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 155
+            },
+            {
+              "eligible": 178,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 147
+            },
+            {
+              "eligible": 156,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 132
+            },
+            {
+              "eligible": 142,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 142
+            },
+            {
+              "eligible": 125,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 116
+            },
+            {
+              "eligible": 97,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 117
+            },
+            {
+              "eligible": 79,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 117
+            },
+            {
+              "eligible": 59,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 99
+            },
+            {
+              "eligible": 39,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 112
+            },
+            {
+              "eligible": 23,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 85
+            },
+            {
+              "eligible": 12,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 73
+            },
+            {
+              "eligible": 7,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 92
+            },
+            {
+              "eligible": 2,
+              "heads": 2,
+              "changed": 1,
+              "revealed": 92
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 75
+            }
+          ],
+          "used": 99,
+          "first_step_sum": 657
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 5204,
+      "metrics": {
+        "original": {
+          "hit": 0.48828125,
+          "fbd": 0.26079726309987805,
+          "span": 0.03623979215757006,
+          "diversity": 0.7432493
+        },
+        "qwen": {
+          "hit": 0.54296875,
+          "fbd": 0.24322104837443348,
+          "span": 0.041881451937675965,
+          "diversity": 0.7419123
+        },
+        "g3_p10": {
+          "hit": 0.55078125,
+          "fbd": 0.23953674441211348,
+          "span": 0.04309036197639128,
+          "diversity": 0.7414315
+        },
+        "g4_p10": {
+          "hit": 0.5546875,
+          "fbd": 0.2662203058783703,
+          "span": 0.04313105359038287,
+          "diversity": 0.7413577
+        },
+        "g3_p10_matched": {
+          "hit": 0.59765625,
+          "fbd": 0.17275473564750854,
+          "span": 0.04781733184876244,
+          "diversity": 0.7401963
+        },
+        "g3_p10_after2": {
+          "hit": 0.5625,
+          "fbd": 0.26994517683842645,
+          "span": 0.042873664666228224,
+          "diversity": 0.7412807
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 116
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 126
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 116
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 126
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 26,
+              "revealed": 162
+            },
+            {
+              "eligible": 225,
+              "heads": 23,
+              "changed": 23,
+              "revealed": 172
+            },
+            {
+              "eligible": 184,
+              "heads": 17,
+              "changed": 17,
+              "revealed": 143
+            },
+            {
+              "eligible": 163,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 137
+            },
+            {
+              "eligible": 143,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 109
+            },
+            {
+              "eligible": 125,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 121
+            },
+            {
+              "eligible": 101,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 119
+            },
+            {
+              "eligible": 79,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 109
+            },
+            {
+              "eligible": 66,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 116
+            },
+            {
+              "eligible": 44,
+              "heads": 5,
+              "changed": 4,
+              "revealed": 95
+            },
+            {
+              "eligible": 29,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 83
+            },
+            {
+              "eligible": 17,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 84
+            },
+            {
+              "eligible": 13,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 92
+            },
+            {
+              "eligible": 8,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 86
+            },
+            {
+              "eligible": 3,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 81
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 83
+            }
+          ],
+          "used": 118,
+          "first_step_sum": 503
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 26,
+              "revealed": 188
+            },
+            {
+              "eligible": 211,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 189
+            },
+            {
+              "eligible": 157,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 144
+            },
+            {
+              "eligible": 133,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 145
+            },
+            {
+              "eligible": 114,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 107
+            },
+            {
+              "eligible": 92,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 118
+            },
+            {
+              "eligible": 65,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 107
+            },
+            {
+              "eligible": 46,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 103
+            },
+            {
+              "eligible": 34,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 110
+            },
+            {
+              "eligible": 19,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 91
+            },
+            {
+              "eligible": 12,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 73
+            },
+            {
+              "eligible": 8,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 81
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 82
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            }
+          ],
+          "used": 109,
+          "first_step_sum": 413
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 26,
+              "changed": 110,
+              "revealed": 109
+            },
+            {
+              "eligible": 238,
+              "heads": 23,
+              "changed": 104,
+              "revealed": 108
+            },
+            {
+              "eligible": 218,
+              "heads": 19,
+              "changed": 101,
+              "revealed": 97
+            },
+            {
+              "eligible": 204,
+              "heads": 17,
+              "changed": 105,
+              "revealed": 104
+            },
+            {
+              "eligible": 181,
+              "heads": 15,
+              "changed": 73,
+              "revealed": 93
+            },
+            {
+              "eligible": 173,
+              "heads": 14,
+              "changed": 79,
+              "revealed": 93
+            },
+            {
+              "eligible": 162,
+              "heads": 17,
+              "changed": 85,
+              "revealed": 105
+            },
+            {
+              "eligible": 145,
+              "heads": 7,
+              "changed": 77,
+              "revealed": 97
+            },
+            {
+              "eligible": 134,
+              "heads": 11,
+              "changed": 67,
+              "revealed": 119
+            },
+            {
+              "eligible": 124,
+              "heads": 11,
+              "changed": 68,
+              "revealed": 121
+            },
+            {
+              "eligible": 107,
+              "heads": 9,
+              "changed": 67,
+              "revealed": 119
+            },
+            {
+              "eligible": 88,
+              "heads": 8,
+              "changed": 47,
+              "revealed": 120
+            },
+            {
+              "eligible": 65,
+              "heads": 2,
+              "changed": 40,
+              "revealed": 115
+            },
+            {
+              "eligible": 50,
+              "heads": 7,
+              "changed": 41,
+              "revealed": 143
+            },
+            {
+              "eligible": 18,
+              "heads": 3,
+              "changed": 13,
+              "revealed": 126
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            }
+          ],
+          "used": 150,
+          "first_step_sum": 788
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            },
+            {
+              "eligible": 197,
+              "heads": 18,
+              "changed": 18,
+              "revealed": 154
+            },
+            {
+              "eligible": 177,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 146
+            },
+            {
+              "eligible": 156,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 115
+            },
+            {
+              "eligible": 141,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 135
+            },
+            {
+              "eligible": 121,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 133
+            },
+            {
+              "eligible": 97,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 116
+            },
+            {
+              "eligible": 77,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 121
+            },
+            {
+              "eligible": 54,
+              "heads": 6,
+              "changed": 5,
+              "revealed": 101
+            },
+            {
+              "eligible": 38,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 91
+            },
+            {
+              "eligible": 26,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 93
+            },
+            {
+              "eligible": 17,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 103
+            },
+            {
+              "eligible": 10,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 92
+            },
+            {
+              "eligible": 4,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 90
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 87
+            }
+          ],
+          "used": 85,
+          "first_step_sum": 537
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 5205,
+      "metrics": {
+        "original": {
+          "hit": 0.55078125,
+          "fbd": 0.26302243161793015,
+          "span": 0.042364260191350665,
+          "diversity": 0.7420442
+        },
+        "qwen": {
+          "hit": 0.5859375,
+          "fbd": 0.2809478529391676,
+          "span": 0.045877358183094005,
+          "diversity": 0.7409481
+        },
+        "g3_p10": {
+          "hit": 0.6015625,
+          "fbd": 0.32835433974041806,
+          "span": 0.04621224212379149,
+          "diversity": 0.7401508
+        },
+        "g4_p10": {
+          "hit": 0.6015625,
+          "fbd": 0.3524671042781051,
+          "span": 0.0483924814392573,
+          "diversity": 0.7401874
+        },
+        "g3_p10_matched": {
+          "hit": 0.58984375,
+          "fbd": 0.3983609723797841,
+          "span": 0.050598467870464015,
+          "diversity": 0.7402472
+        },
+        "g3_p10_after2": {
+          "hit": 0.58984375,
+          "fbd": 0.3140406459694489,
+          "span": 0.04621317757232953,
+          "diversity": 0.7406652
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 92
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 100
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 92
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 123
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 100
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 27,
+              "changed": 27,
+              "revealed": 162
+            },
+            {
+              "eligible": 219,
+              "heads": 27,
+              "changed": 27,
+              "revealed": 188
+            },
+            {
+              "eligible": 184,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 150
+            },
+            {
+              "eligible": 169,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 143
+            },
+            {
+              "eligible": 147,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 117
+            },
+            {
+              "eligible": 130,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 116
+            },
+            {
+              "eligible": 114,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 131
+            },
+            {
+              "eligible": 91,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 98
+            },
+            {
+              "eligible": 71,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 108
+            },
+            {
+              "eligible": 54,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 98
+            },
+            {
+              "eligible": 37,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 94
+            },
+            {
+              "eligible": 21,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 80
+            },
+            {
+              "eligible": 12,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 79
+            },
+            {
+              "eligible": 5,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 72
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 71
+            }
+          ],
+          "used": 130,
+          "first_step_sum": 576
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 27,
+              "changed": 27,
+              "revealed": 189
+            },
+            {
+              "eligible": 201,
+              "heads": 26,
+              "changed": 26,
+              "revealed": 210
+            },
+            {
+              "eligible": 152,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 153
+            },
+            {
+              "eligible": 129,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 137
+            },
+            {
+              "eligible": 103,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 117
+            },
+            {
+              "eligible": 88,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 108
+            },
+            {
+              "eligible": 70,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 121
+            },
+            {
+              "eligible": 48,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 90
+            },
+            {
+              "eligible": 33,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 93
+            },
+            {
+              "eligible": 25,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 94
+            },
+            {
+              "eligible": 12,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 94
+            },
+            {
+              "eligible": 8,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 3,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 73
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 68
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 77
+            }
+          ],
+          "used": 115,
+          "first_step_sum": 434
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 27,
+              "changed": 111,
+              "revealed": 126
+            },
+            {
+              "eligible": 233,
+              "heads": 29,
+              "changed": 126,
+              "revealed": 129
+            },
+            {
+              "eligible": 206,
+              "heads": 16,
+              "changed": 99,
+              "revealed": 104
+            },
+            {
+              "eligible": 191,
+              "heads": 26,
+              "changed": 96,
+              "revealed": 125
+            },
+            {
+              "eligible": 175,
+              "heads": 14,
+              "changed": 97,
+              "revealed": 101
+            },
+            {
+              "eligible": 161,
+              "heads": 17,
+              "changed": 88,
+              "revealed": 99
+            },
+            {
+              "eligible": 146,
+              "heads": 12,
+              "changed": 69,
+              "revealed": 114
+            },
+            {
+              "eligible": 136,
+              "heads": 14,
+              "changed": 71,
+              "revealed": 111
+            },
+            {
+              "eligible": 118,
+              "heads": 13,
+              "changed": 58,
+              "revealed": 131
+            },
+            {
+              "eligible": 102,
+              "heads": 10,
+              "changed": 56,
+              "revealed": 110
+            },
+            {
+              "eligible": 82,
+              "heads": 9,
+              "changed": 51,
+              "revealed": 115
+            },
+            {
+              "eligible": 64,
+              "heads": 10,
+              "changed": 33,
+              "revealed": 120
+            },
+            {
+              "eligible": 46,
+              "heads": 4,
+              "changed": 28,
+              "revealed": 94
+            },
+            {
+              "eligible": 31,
+              "heads": 1,
+              "changed": 25,
+              "revealed": 106
+            },
+            {
+              "eligible": 14,
+              "heads": 1,
+              "changed": 10,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 104
+            }
+          ],
+          "used": 158,
+          "first_step_sum": 782
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 92
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 193,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 156
+            },
+            {
+              "eligible": 179,
+              "heads": 24,
+              "changed": 24,
+              "revealed": 155
+            },
+            {
+              "eligible": 155,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 131
+            },
+            {
+              "eligible": 140,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 124
+            },
+            {
+              "eligible": 126,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 151
+            },
+            {
+              "eligible": 101,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 112
+            },
+            {
+              "eligible": 78,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 119
+            },
+            {
+              "eligible": 59,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 109
+            },
+            {
+              "eligible": 42,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 100
+            },
+            {
+              "eligible": 27,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 91
+            },
+            {
+              "eligible": 16,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 88
+            },
+            {
+              "eligible": 6,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 90
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 74
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 79
+            }
+          ],
+          "used": 96,
+          "first_step_sum": 599
+        }
+      }
+    },
+    {
+      "context": "canonical",
+      "seed": 5206,
+      "metrics": {
+        "original": {
+          "hit": 0.5703125,
+          "fbd": 0.18267491044970896,
+          "span": 0.05442297382466793,
+          "diversity": 0.7413638
+        },
+        "qwen": {
+          "hit": 0.60546875,
+          "fbd": 0.18967348925902883,
+          "span": 0.05907419153911937,
+          "diversity": 0.7403853
+        },
+        "g3_p10": {
+          "hit": 0.5859375,
+          "fbd": 0.18954998706799842,
+          "span": 0.05761012948067776,
+          "diversity": 0.7409039
+        },
+        "g4_p10": {
+          "hit": 0.58203125,
+          "fbd": 0.20439551166672487,
+          "span": 0.05528009819381309,
+          "diversity": 0.7409677
+        },
+        "g3_p10_matched": {
+          "hit": 0.5703125,
+          "fbd": 0.16564361823036933,
+          "span": 0.05566914998385643,
+          "diversity": 0.740963
+        },
+        "g3_p10_after2": {
+          "hit": 0.59765625,
+          "fbd": 0.2044359437236274,
+          "span": 0.059170012463915296,
+          "diversity": 0.7406339
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 97
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 120
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 97
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 120
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 131
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 155
+            },
+            {
+              "eligible": 215,
+              "heads": 24,
+              "changed": 24,
+              "revealed": 161
+            },
+            {
+              "eligible": 189,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 143
+            },
+            {
+              "eligible": 176,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 139
+            },
+            {
+              "eligible": 147,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 123
+            },
+            {
+              "eligible": 128,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 136
+            },
+            {
+              "eligible": 107,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 119
+            },
+            {
+              "eligible": 85,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 128
+            },
+            {
+              "eligible": 65,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 105
+            },
+            {
+              "eligible": 50,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 93
+            },
+            {
+              "eligible": 34,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 105
+            },
+            {
+              "eligible": 22,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 74
+            },
+            {
+              "eligible": 13,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 69
+            },
+            {
+              "eligible": 8,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 2,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 73
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            }
+          ],
+          "used": 122,
+          "first_step_sum": 530
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 176
+            },
+            {
+              "eligible": 203,
+              "heads": 24,
+              "changed": 24,
+              "revealed": 184
+            },
+            {
+              "eligible": 159,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 150
+            },
+            {
+              "eligible": 134,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 136
+            },
+            {
+              "eligible": 108,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 129
+            },
+            {
+              "eligible": 85,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 125
+            },
+            {
+              "eligible": 68,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 116
+            },
+            {
+              "eligible": 55,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 112
+            },
+            {
+              "eligible": 41,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 97
+            },
+            {
+              "eligible": 27,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 83
+            },
+            {
+              "eligible": 15,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 96
+            },
+            {
+              "eligible": 8,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 74
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 70
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 89
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 69
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 86
+            }
+          ],
+          "used": 109,
+          "first_step_sum": 420
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 21,
+              "changed": 116,
+              "revealed": 100
+            },
+            {
+              "eligible": 234,
+              "heads": 26,
+              "changed": 111,
+              "revealed": 103
+            },
+            {
+              "eligible": 218,
+              "heads": 22,
+              "changed": 96,
+              "revealed": 109
+            },
+            {
+              "eligible": 207,
+              "heads": 17,
+              "changed": 95,
+              "revealed": 107
+            },
+            {
+              "eligible": 184,
+              "heads": 21,
+              "changed": 94,
+              "revealed": 120
+            },
+            {
+              "eligible": 165,
+              "heads": 13,
+              "changed": 87,
+              "revealed": 102
+            },
+            {
+              "eligible": 150,
+              "heads": 16,
+              "changed": 72,
+              "revealed": 121
+            },
+            {
+              "eligible": 132,
+              "heads": 13,
+              "changed": 61,
+              "revealed": 123
+            },
+            {
+              "eligible": 117,
+              "heads": 10,
+              "changed": 64,
+              "revealed": 114
+            },
+            {
+              "eligible": 102,
+              "heads": 13,
+              "changed": 58,
+              "revealed": 113
+            },
+            {
+              "eligible": 85,
+              "heads": 6,
+              "changed": 51,
+              "revealed": 116
+            },
+            {
+              "eligible": 68,
+              "heads": 4,
+              "changed": 42,
+              "revealed": 103
+            },
+            {
+              "eligible": 53,
+              "heads": 5,
+              "changed": 26,
+              "revealed": 99
+            },
+            {
+              "eligible": 35,
+              "heads": 1,
+              "changed": 25,
+              "revealed": 127
+            },
+            {
+              "eligible": 12,
+              "heads": 1,
+              "changed": 7,
+              "revealed": 122
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            }
+          ],
+          "used": 146,
+          "first_step_sum": 689
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 200,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 145
+            },
+            {
+              "eligible": 187,
+              "heads": 17,
+              "changed": 17,
+              "revealed": 157
+            },
+            {
+              "eligible": 158,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 130
+            },
+            {
+              "eligible": 139,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 153
+            },
+            {
+              "eligible": 119,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 126
+            },
+            {
+              "eligible": 95,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 133
+            },
+            {
+              "eligible": 76,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 111
+            },
+            {
+              "eligible": 57,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 104
+            },
+            {
+              "eligible": 38,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 111
+            },
+            {
+              "eligible": 25,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 77
+            },
+            {
+              "eligible": 14,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 79
+            },
+            {
+              "eligible": 8,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 95
+            },
+            {
+              "eligible": 2,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            }
+          ],
+          "used": 101,
+          "first_step_sum": 613
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 5211,
+      "metrics": {
+        "original": {
+          "hit": 0.50390625,
+          "fbd": 0.3366992030521594,
+          "span": 0.056254383869182724,
+          "diversity": 0.7426941
+        },
+        "qwen": {
+          "hit": 0.53515625,
+          "fbd": 0.314052074088508,
+          "span": 0.059833264291388716,
+          "diversity": 0.7418555
+        },
+        "g3_p10": {
+          "hit": 0.52734375,
+          "fbd": 0.2636154117204299,
+          "span": 0.059605005408194134,
+          "diversity": 0.7418792
+        },
+        "g4_p10": {
+          "hit": 0.52734375,
+          "fbd": 0.2461172183342697,
+          "span": 0.059678488863056794,
+          "diversity": 0.741817
+        },
+        "g3_p10_matched": {
+          "hit": 0.51953125,
+          "fbd": 0.2504748286940348,
+          "span": 0.05488822562142588,
+          "diversity": 0.7421532
+        },
+        "g3_p10_after2": {
+          "hit": 0.5546875,
+          "fbd": 0.2996252027529138,
+          "span": 0.06324799324964929,
+          "diversity": 0.7412231
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 118
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 134
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 89
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 121
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 118
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 99
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 101
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 134
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 89
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 20,
+              "changed": 20,
+              "revealed": 152
+            },
+            {
+              "eligible": 214,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 155
+            },
+            {
+              "eligible": 186,
+              "heads": 17,
+              "changed": 16,
+              "revealed": 153
+            },
+            {
+              "eligible": 168,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 138
+            },
+            {
+              "eligible": 146,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 111
+            },
+            {
+              "eligible": 133,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 140
+            },
+            {
+              "eligible": 105,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 127
+            },
+            {
+              "eligible": 86,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 125
+            },
+            {
+              "eligible": 65,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 118
+            },
+            {
+              "eligible": 43,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 91
+            },
+            {
+              "eligible": 28,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 90
+            },
+            {
+              "eligible": 11,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 66
+            },
+            {
+              "eligible": 9,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 88
+            },
+            {
+              "eligible": 6,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 83
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 94
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 61
+            }
+          ],
+          "used": 121,
+          "first_step_sum": 549
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 20,
+              "changed": 20,
+              "revealed": 172
+            },
+            {
+              "eligible": 204,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 172
+            },
+            {
+              "eligible": 168,
+              "heads": 17,
+              "changed": 17,
+              "revealed": 168
+            },
+            {
+              "eligible": 140,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 143
+            },
+            {
+              "eligible": 111,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 106
+            },
+            {
+              "eligible": 98,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 132
+            },
+            {
+              "eligible": 72,
+              "heads": 7,
+              "changed": 6,
+              "revealed": 108
+            },
+            {
+              "eligible": 56,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 117
+            },
+            {
+              "eligible": 37,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 108
+            },
+            {
+              "eligible": 22,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 88
+            },
+            {
+              "eligible": 11,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 79
+            },
+            {
+              "eligible": 5,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 75
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 86
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 92
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 61
+            }
+          ],
+          "used": 108,
+          "first_step_sum": 428
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 20,
+              "changed": 113,
+              "revealed": 88
+            },
+            {
+              "eligible": 233,
+              "heads": 23,
+              "changed": 116,
+              "revealed": 121
+            },
+            {
+              "eligible": 207,
+              "heads": 17,
+              "changed": 97,
+              "revealed": 107
+            },
+            {
+              "eligible": 196,
+              "heads": 17,
+              "changed": 91,
+              "revealed": 100
+            },
+            {
+              "eligible": 179,
+              "heads": 16,
+              "changed": 82,
+              "revealed": 112
+            },
+            {
+              "eligible": 164,
+              "heads": 19,
+              "changed": 83,
+              "revealed": 134
+            },
+            {
+              "eligible": 144,
+              "heads": 27,
+              "changed": 92,
+              "revealed": 141
+            },
+            {
+              "eligible": 121,
+              "heads": 10,
+              "changed": 68,
+              "revealed": 123
+            },
+            {
+              "eligible": 104,
+              "heads": 18,
+              "changed": 69,
+              "revealed": 139
+            },
+            {
+              "eligible": 84,
+              "heads": 6,
+              "changed": 53,
+              "revealed": 104
+            },
+            {
+              "eligible": 70,
+              "heads": 6,
+              "changed": 42,
+              "revealed": 96
+            },
+            {
+              "eligible": 58,
+              "heads": 4,
+              "changed": 33,
+              "revealed": 100
+            },
+            {
+              "eligible": 39,
+              "heads": 4,
+              "changed": 25,
+              "revealed": 115
+            },
+            {
+              "eligible": 21,
+              "heads": 1,
+              "changed": 11,
+              "revealed": 109
+            },
+            {
+              "eligible": 11,
+              "heads": 0,
+              "changed": 9,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 90
+            }
+          ],
+          "used": 148,
+          "first_step_sum": 752
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 201,
+              "heads": 18,
+              "changed": 17,
+              "revealed": 167
+            },
+            {
+              "eligible": 182,
+              "heads": 17,
+              "changed": 17,
+              "revealed": 157
+            },
+            {
+              "eligible": 158,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 124
+            },
+            {
+              "eligible": 145,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 150
+            },
+            {
+              "eligible": 115,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 136
+            },
+            {
+              "eligible": 93,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 131
+            },
+            {
+              "eligible": 71,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 126
+            },
+            {
+              "eligible": 47,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 89
+            },
+            {
+              "eligible": 32,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 100
+            },
+            {
+              "eligible": 12,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 67
+            },
+            {
+              "eligible": 9,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 90
+            },
+            {
+              "eligible": 6,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 84
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 97
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 66
+            }
+          ],
+          "used": 96,
+          "first_step_sum": 578
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 5212,
+      "metrics": {
+        "original": {
+          "hit": 0.58984375,
+          "fbd": 0.2768895024180402,
+          "span": 0.07602997528050877,
+          "diversity": 0.7402066
+        },
+        "qwen": {
+          "hit": 0.6328125,
+          "fbd": 0.3103622505507708,
+          "span": 0.08329995675554243,
+          "diversity": 0.7387148
+        },
+        "g3_p10": {
+          "hit": 0.59375,
+          "fbd": 0.2766634646064432,
+          "span": 0.07572041872292692,
+          "diversity": 0.7398182
+        },
+        "g4_p10": {
+          "hit": 0.59765625,
+          "fbd": 0.2576166528834243,
+          "span": 0.07371970768511882,
+          "diversity": 0.7399314
+        },
+        "g3_p10_matched": {
+          "hit": 0.58984375,
+          "fbd": 0.3147686702251917,
+          "span": 0.06922289135278056,
+          "diversity": 0.7403353
+        },
+        "g3_p10_after2": {
+          "hit": 0.6328125,
+          "fbd": 0.2781683819222813,
+          "span": 0.08038025626447091,
+          "diversity": 0.7386368
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 126
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 125
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 133
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 126
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 88
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 125
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 109
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 33,
+              "revealed": 197
+            },
+            {
+              "eligible": 214,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 156
+            },
+            {
+              "eligible": 191,
+              "heads": 16,
+              "changed": 15,
+              "revealed": 159
+            },
+            {
+              "eligible": 169,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 129
+            },
+            {
+              "eligible": 154,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 143
+            },
+            {
+              "eligible": 126,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 129
+            },
+            {
+              "eligible": 105,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 115
+            },
+            {
+              "eligible": 86,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 87
+            },
+            {
+              "eligible": 75,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 111
+            },
+            {
+              "eligible": 51,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 96
+            },
+            {
+              "eligible": 37,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 85
+            },
+            {
+              "eligible": 26,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 70
+            },
+            {
+              "eligible": 17,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 89
+            },
+            {
+              "eligible": 10,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 83
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 71
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 72
+            }
+          ],
+          "used": 129,
+          "first_step_sum": 550
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 33,
+              "revealed": 230
+            },
+            {
+              "eligible": 199,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 176
+            },
+            {
+              "eligible": 163,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 160
+            },
+            {
+              "eligible": 135,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 119
+            },
+            {
+              "eligible": 114,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 132
+            },
+            {
+              "eligible": 89,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 132
+            },
+            {
+              "eligible": 67,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 99
+            },
+            {
+              "eligible": 55,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 89
+            },
+            {
+              "eligible": 42,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 105
+            },
+            {
+              "eligible": 26,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 86
+            },
+            {
+              "eligible": 19,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 76
+            },
+            {
+              "eligible": 15,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 65
+            },
+            {
+              "eligible": 4,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 91
+            },
+            {
+              "eligible": 2,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 86
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 72
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 74
+            }
+          ],
+          "used": 111,
+          "first_step_sum": 397
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 119,
+              "revealed": 131
+            },
+            {
+              "eligible": 225,
+              "heads": 20,
+              "changed": 115,
+              "revealed": 109
+            },
+            {
+              "eligible": 205,
+              "heads": 12,
+              "changed": 91,
+              "revealed": 82
+            },
+            {
+              "eligible": 197,
+              "heads": 14,
+              "changed": 99,
+              "revealed": 98
+            },
+            {
+              "eligible": 183,
+              "heads": 15,
+              "changed": 94,
+              "revealed": 111
+            },
+            {
+              "eligible": 170,
+              "heads": 17,
+              "changed": 84,
+              "revealed": 106
+            },
+            {
+              "eligible": 157,
+              "heads": 21,
+              "changed": 80,
+              "revealed": 133
+            },
+            {
+              "eligible": 138,
+              "heads": 11,
+              "changed": 65,
+              "revealed": 112
+            },
+            {
+              "eligible": 124,
+              "heads": 10,
+              "changed": 64,
+              "revealed": 122
+            },
+            {
+              "eligible": 110,
+              "heads": 10,
+              "changed": 58,
+              "revealed": 109
+            },
+            {
+              "eligible": 93,
+              "heads": 9,
+              "changed": 53,
+              "revealed": 110
+            },
+            {
+              "eligible": 74,
+              "heads": 5,
+              "changed": 41,
+              "revealed": 92
+            },
+            {
+              "eligible": 53,
+              "heads": 5,
+              "changed": 34,
+              "revealed": 115
+            },
+            {
+              "eligible": 34,
+              "heads": 1,
+              "changed": 25,
+              "revealed": 127
+            },
+            {
+              "eligible": 14,
+              "heads": 2,
+              "changed": 13,
+              "revealed": 119
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 116
+            }
+          ],
+          "used": 151,
+          "first_step_sum": 773
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 209,
+              "heads": 18,
+              "changed": 17,
+              "revealed": 175
+            },
+            {
+              "eligible": 188,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 144
+            },
+            {
+              "eligible": 172,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 164
+            },
+            {
+              "eligible": 146,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 149
+            },
+            {
+              "eligible": 119,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 126
+            },
+            {
+              "eligible": 99,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 95
+            },
+            {
+              "eligible": 84,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 114
+            },
+            {
+              "eligible": 60,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 107
+            },
+            {
+              "eligible": 43,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 90
+            },
+            {
+              "eligible": 29,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 76
+            },
+            {
+              "eligible": 18,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 93
+            },
+            {
+              "eligible": 10,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 88
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 82
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 77
+            }
+          ],
+          "used": 105,
+          "first_step_sum": 648
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 5213,
+      "metrics": {
+        "original": {
+          "hit": 0.55078125,
+          "fbd": 0.3812689196783552,
+          "span": 0.06579376798108119,
+          "diversity": 0.7413588
+        },
+        "qwen": {
+          "hit": 0.5703125,
+          "fbd": 0.34298295875937157,
+          "span": 0.06894704691533407,
+          "diversity": 0.7407986
+        },
+        "g3_p10": {
+          "hit": 0.6015625,
+          "fbd": 0.31778619151710785,
+          "span": 0.07573824040502605,
+          "diversity": 0.7399505
+        },
+        "g4_p10": {
+          "hit": 0.6015625,
+          "fbd": 0.326129281960565,
+          "span": 0.07526386821979575,
+          "diversity": 0.7399843
+        },
+        "g3_p10_matched": {
+          "hit": 0.58984375,
+          "fbd": 0.2756720817874374,
+          "span": 0.07159764746584757,
+          "diversity": 0.7401978
+        },
+        "g3_p10_after2": {
+          "hit": 0.59375,
+          "fbd": 0.3520549604620484,
+          "span": 0.07117652452267126,
+          "diversity": 0.7401269
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 104
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 128
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 114
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 104
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 98
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 117
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 128
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 119
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 112
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 28,
+              "changed": 28,
+              "revealed": 182
+            },
+            {
+              "eligible": 221,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 149
+            },
+            {
+              "eligible": 187,
+              "heads": 21,
+              "changed": 21,
+              "revealed": 159
+            },
+            {
+              "eligible": 169,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 140
+            },
+            {
+              "eligible": 143,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 129
+            },
+            {
+              "eligible": 124,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 110
+            },
+            {
+              "eligible": 110,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 99
+            },
+            {
+              "eligible": 95,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 111
+            },
+            {
+              "eligible": 77,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 111
+            },
+            {
+              "eligible": 57,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 88
+            },
+            {
+              "eligible": 40,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 96
+            },
+            {
+              "eligible": 28,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 100
+            },
+            {
+              "eligible": 19,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 85
+            },
+            {
+              "eligible": 5,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 82
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 73
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            }
+          ],
+          "used": 111,
+          "first_step_sum": 478
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 28,
+              "changed": 28,
+              "revealed": 210
+            },
+            {
+              "eligible": 203,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 153
+            },
+            {
+              "eligible": 165,
+              "heads": 17,
+              "changed": 17,
+              "revealed": 164
+            },
+            {
+              "eligible": 138,
+              "heads": 11,
+              "changed": 10,
+              "revealed": 135
+            },
+            {
+              "eligible": 112,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 133
+            },
+            {
+              "eligible": 89,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 104
+            },
+            {
+              "eligible": 75,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 99
+            },
+            {
+              "eligible": 57,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 97
+            },
+            {
+              "eligible": 40,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 116
+            },
+            {
+              "eligible": 24,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 81
+            },
+            {
+              "eligible": 17,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 89
+            },
+            {
+              "eligible": 10,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 91
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 1,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 74
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 81
+            }
+          ],
+          "used": 101,
+          "first_step_sum": 385
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 28,
+              "changed": 116,
+              "revealed": 114
+            },
+            {
+              "eligible": 234,
+              "heads": 13,
+              "changed": 111,
+              "revealed": 93
+            },
+            {
+              "eligible": 214,
+              "heads": 23,
+              "changed": 100,
+              "revealed": 113
+            },
+            {
+              "eligible": 203,
+              "heads": 15,
+              "changed": 106,
+              "revealed": 101
+            },
+            {
+              "eligible": 188,
+              "heads": 17,
+              "changed": 94,
+              "revealed": 112
+            },
+            {
+              "eligible": 175,
+              "heads": 12,
+              "changed": 93,
+              "revealed": 112
+            },
+            {
+              "eligible": 161,
+              "heads": 15,
+              "changed": 75,
+              "revealed": 109
+            },
+            {
+              "eligible": 148,
+              "heads": 5,
+              "changed": 81,
+              "revealed": 93
+            },
+            {
+              "eligible": 134,
+              "heads": 11,
+              "changed": 74,
+              "revealed": 115
+            },
+            {
+              "eligible": 115,
+              "heads": 7,
+              "changed": 64,
+              "revealed": 97
+            },
+            {
+              "eligible": 100,
+              "heads": 11,
+              "changed": 61,
+              "revealed": 113
+            },
+            {
+              "eligible": 81,
+              "heads": 5,
+              "changed": 57,
+              "revealed": 115
+            },
+            {
+              "eligible": 63,
+              "heads": 6,
+              "changed": 36,
+              "revealed": 126
+            },
+            {
+              "eligible": 41,
+              "heads": 6,
+              "changed": 32,
+              "revealed": 132
+            },
+            {
+              "eligible": 20,
+              "heads": 2,
+              "changed": 15,
+              "revealed": 120
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            }
+          ],
+          "used": 136,
+          "first_step_sum": 725
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 106
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 127
+            },
+            {
+              "eligible": 197,
+              "heads": 22,
+              "changed": 22,
+              "revealed": 168
+            },
+            {
+              "eligible": 180,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 156
+            },
+            {
+              "eligible": 154,
+              "heads": 15,
+              "changed": 15,
+              "revealed": 138
+            },
+            {
+              "eligible": 135,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 122
+            },
+            {
+              "eligible": 118,
+              "heads": 8,
+              "changed": 8,
+              "revealed": 103
+            },
+            {
+              "eligible": 101,
+              "heads": 9,
+              "changed": 9,
+              "revealed": 123
+            },
+            {
+              "eligible": 80,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 122
+            },
+            {
+              "eligible": 58,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 96
+            },
+            {
+              "eligible": 39,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 98
+            },
+            {
+              "eligible": 27,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 101
+            },
+            {
+              "eligible": 18,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 92
+            },
+            {
+              "eligible": 4,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 85
+            },
+            {
+              "eligible": 3,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 76
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 79
+            }
+          ],
+          "used": 89,
+          "first_step_sum": 524
+        }
+      }
+    },
+    {
+      "context": "short_spacer",
+      "seed": 5214,
+      "metrics": {
+        "original": {
+          "hit": 0.57421875,
+          "fbd": 0.26633351405633476,
+          "span": 0.06698043008677587,
+          "diversity": 0.7408065
+        },
+        "qwen": {
+          "hit": 0.62109375,
+          "fbd": 0.2652863429443606,
+          "span": 0.0734860084715307,
+          "diversity": 0.7395529
+        },
+        "g3_p10": {
+          "hit": 0.59375,
+          "fbd": 0.2885103405780214,
+          "span": 0.07023990224475243,
+          "diversity": 0.7404168
+        },
+        "g4_p10": {
+          "hit": 0.58984375,
+          "fbd": 0.3135614096947812,
+          "span": 0.070411248811061,
+          "diversity": 0.7405146
+        },
+        "g3_p10_matched": {
+          "hit": 0.60546875,
+          "fbd": 0.30454233127552754,
+          "span": 0.07860934597292402,
+          "diversity": 0.7401276
+        },
+        "g3_p10_after2": {
+          "hit": 0.6171875,
+          "fbd": 0.24695670471048814,
+          "span": 0.07139568425484667,
+          "diversity": 0.7397158
+        }
+      },
+      "usage": {
+        "original": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 118
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 128
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "qwen": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 108
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 129
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 118
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 105
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 128
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 103
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 111
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 124
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 110
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 107
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 96
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 102
+            }
+          ],
+          "used": 0,
+          "first_step_sum": 0
+        },
+        "g3_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 33,
+              "revealed": 198
+            },
+            {
+              "eligible": 220,
+              "heads": 36,
+              "changed": 36,
+              "revealed": 204
+            },
+            {
+              "eligible": 179,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 124
+            },
+            {
+              "eligible": 166,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 153
+            },
+            {
+              "eligible": 141,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 134
+            },
+            {
+              "eligible": 122,
+              "heads": 14,
+              "changed": 14,
+              "revealed": 118
+            },
+            {
+              "eligible": 102,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 129
+            },
+            {
+              "eligible": 84,
+              "heads": 3,
+              "changed": 3,
+              "revealed": 99
+            },
+            {
+              "eligible": 62,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 96
+            },
+            {
+              "eligible": 42,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 88
+            },
+            {
+              "eligible": 31,
+              "heads": 3,
+              "changed": 2,
+              "revealed": 82
+            },
+            {
+              "eligible": 18,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 86
+            },
+            {
+              "eligible": 6,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 74
+            },
+            {
+              "eligible": 3,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 75
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 64
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 68
+            }
+          ],
+          "used": 135,
+          "first_step_sum": 485
+        },
+        "g4_p10": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 33,
+              "revealed": 231
+            },
+            {
+              "eligible": 202,
+              "heads": 34,
+              "changed": 34,
+              "revealed": 231
+            },
+            {
+              "eligible": 146,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 130
+            },
+            {
+              "eligible": 121,
+              "heads": 12,
+              "changed": 12,
+              "revealed": 151
+            },
+            {
+              "eligible": 93,
+              "heads": 11,
+              "changed": 11,
+              "revealed": 125
+            },
+            {
+              "eligible": 76,
+              "heads": 10,
+              "changed": 10,
+              "revealed": 113
+            },
+            {
+              "eligible": 61,
+              "heads": 7,
+              "changed": 7,
+              "revealed": 112
+            },
+            {
+              "eligible": 43,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            },
+            {
+              "eligible": 29,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 85
+            },
+            {
+              "eligible": 18,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 85
+            },
+            {
+              "eligible": 9,
+              "heads": 2,
+              "changed": 2,
+              "revealed": 79
+            },
+            {
+              "eligible": 2,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 87
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 80
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 71
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 63
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 71
+            }
+          ],
+          "used": 124,
+          "first_step_sum": 406
+        },
+        "g3_p10_matched": {
+          "steps": [
+            {
+              "eligible": 256,
+              "heads": 33,
+              "changed": 133,
+              "revealed": 134
+            },
+            {
+              "eligible": 234,
+              "heads": 37,
+              "changed": 116,
+              "revealed": 147
+            },
+            {
+              "eligible": 207,
+              "heads": 17,
+              "changed": 96,
+              "revealed": 91
+            },
+            {
+              "eligible": 195,
+              "heads": 18,
+              "changed": 98,
+              "revealed": 111
+            },
+            {
+              "eligible": 176,
+              "heads": 18,
+              "changed": 80,
+              "revealed": 111
+            },
+            {
+              "eligible": 165,
+              "heads": 20,
+              "changed": 79,
+              "revealed": 115
+            },
+            {
+              "eligible": 153,
+              "heads": 21,
+              "changed": 72,
+              "revealed": 133
+            },
+            {
+              "eligible": 133,
+              "heads": 7,
+              "changed": 75,
+              "revealed": 86
+            },
+            {
+              "eligible": 124,
+              "heads": 14,
+              "changed": 67,
+              "revealed": 115
+            },
+            {
+              "eligible": 104,
+              "heads": 13,
+              "changed": 57,
+              "revealed": 115
+            },
+            {
+              "eligible": 82,
+              "heads": 10,
+              "changed": 48,
+              "revealed": 113
+            },
+            {
+              "eligible": 64,
+              "heads": 6,
+              "changed": 42,
+              "revealed": 113
+            },
+            {
+              "eligible": 43,
+              "heads": 5,
+              "changed": 29,
+              "revealed": 116
+            },
+            {
+              "eligible": 24,
+              "heads": 2,
+              "changed": 17,
+              "revealed": 97
+            },
+            {
+              "eligible": 9,
+              "heads": 1,
+              "changed": 5,
+              "revealed": 100
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 95
+            }
+          ],
+          "used": 171,
+          "first_step_sum": 749
+        },
+        "g3_p10_after2": {
+          "steps": [
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 113
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 115
+            },
+            {
+              "eligible": 201,
+              "heads": 13,
+              "changed": 13,
+              "revealed": 138
+            },
+            {
+              "eligible": 185,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 176
+            },
+            {
+              "eligible": 160,
+              "heads": 19,
+              "changed": 19,
+              "revealed": 154
+            },
+            {
+              "eligible": 138,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 135
+            },
+            {
+              "eligible": 121,
+              "heads": 16,
+              "changed": 16,
+              "revealed": 157
+            },
+            {
+              "eligible": 97,
+              "heads": 4,
+              "changed": 4,
+              "revealed": 109
+            },
+            {
+              "eligible": 74,
+              "heads": 6,
+              "changed": 6,
+              "revealed": 99
+            },
+            {
+              "eligible": 54,
+              "heads": 5,
+              "changed": 5,
+              "revealed": 96
+            },
+            {
+              "eligible": 39,
+              "heads": 3,
+              "changed": 2,
+              "revealed": 96
+            },
+            {
+              "eligible": 24,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 96
+            },
+            {
+              "eligible": 8,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 78
+            },
+            {
+              "eligible": 5,
+              "heads": 1,
+              "changed": 1,
+              "revealed": 82
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 72
+            },
+            {
+              "eligible": 0,
+              "heads": 0,
+              "changed": 0,
+              "revealed": 76
+            }
+          ],
+          "used": 92,
+          "first_step_sum": 534
+        }
+      }
+    }
+  ]
+}

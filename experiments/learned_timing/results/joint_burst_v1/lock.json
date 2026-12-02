@@ -1,0 +1,112 @@
+{
+  "checkpoint": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+  "validation_checkpoints": [
+    "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6",
+    "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+  ],
+  "inputs": {
+    "experiments/learned_timing/joint_burst_study.py": "7a1aaefd1618cb570142deea3e064617b336992ba78630f05b8c5ee9ffdde29e",
+    "experiments/learned_timing/path_count.py": "75a58f8c3e22dfc8826c86b528aa0f99a1b91b0cee279f3ed4149a9babae6a77",
+    "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+    "experiments/learned_timing/advanced_study.py": "2875c1bc40f0b838e5b876d0f0db830ff5e084ab5af1cf3409d90b64e3d9d7a9",
+    "experiments/learned_timing/repair_quality.py": "22025cc824cfef54282cc28f478d75ee8df4d39e193a3b404965982ae7bfd94b",
+    "experiments/learned_timing/repair_quality_study.py": "fb21a5e1e56e3a9fd91372530935de478f40c4507eec85468866245e38d61fad",
+    "experiments/learned_timing/regularized_study.py": "0133b285eb62505437f3bcf3b8b469bef786fc056952e6742aa4feeed75543bb",
+    "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d",
+    "experiments/learned_timing/results/advanced/qwen/policy.json": "922456d4e588948e130a022a6e74b28b20ada8022469e46a51b53f9a82f0b953",
+    "data/raw/dhs.txt": "ba1063a9a3d0054020ae2e9f8add974550ae91fe2d21989e790e5d6cb2cb4d58",
+    "checkpoints/fbd_classifier.pt": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+    "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+    "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+    "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+    "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+    "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+    "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9"
+  },
+  "validation": {
+    "validate_seed0.json": "c24fb828fa2f0cf54bcc6eed39b2edd5e20e4205d8f0edf8c39a8b9c7c94b5b0",
+    "validate_seed1.json": "80f6056da3354834f39cb26b662466e1a30242e652b43df90fa47404df5e95ac"
+  },
+  "seeds": {
+    "canonical": [
+      5201,
+      5202,
+      5203,
+      5204,
+      5205,
+      5206
+    ],
+    "short_spacer": [
+      5211,
+      5212,
+      5213,
+      5214
+    ]
+  },
+  "methods": [
+    "original",
+    "qwen",
+    "g3_p10",
+    "g4_p10",
+    "g3_p10_matched",
+    "g3_p10_after2"
+  ],
+  "selected": "g3_p10_after2",
+  "validation_quality": false,
+  "samples": 256,
+  "rules": {
+    "g3_p05": {
+      "size": 3,
+      "probability": 0.05,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g3_p10": {
+      "size": 3,
+      "probability": 0.1,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g3_p20": {
+      "size": 3,
+      "probability": 0.2,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g4_p05": {
+      "size": 4,
+      "probability": 0.05,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g4_p10": {
+      "size": 4,
+      "probability": 0.1,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g4_p20": {
+      "size": 4,
+      "probability": 0.2,
+      "first_step": 0,
+      "preserve_mean": false
+    },
+    "g3_p10_after2": {
+      "size": 3,
+      "probability": 0.1,
+      "first_step": 2,
+      "preserve_mean": false
+    },
+    "g3_p10_matched": {
+      "size": 3,
+      "probability": 0.1,
+      "first_step": 0,
+      "preserve_mean": true
+    }
+  },
+  "quality_limits": {
+    "fbd": 0.025,
+    "span": 0.006,
+    "diversity_drop": 0.003
+  }
+}
