@@ -25,6 +25,7 @@ scalar coupling schedule, is the high-leverage object.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -57,12 +58,23 @@ class BlockStructureError(ValueError):
 
 @dataclass(frozen=True)
 class BlockStructure:
-    """A partition of constrained positions into jointly-jumped blocks."""
+    """A partition of constrained positions into jointly-jumped blocks.
+
+    Optional per-block controls (Stage 4 closed-loop refinement):
+        ``w_refs``: per-block reference early tilt weights in ``[0, 1)`` (one per block).
+            When ``None``, the sampler's global ``w_ref`` or ``gamma`` applies uniformly.
+        ``time_windows``: per-block active guidance windows ``(t_start, t_end)`` with
+            ``0 <= t_start <= t_end <= 1`` (one per block). Outside a block's window its
+            tilt weight is 0 while preserving every position's marginal reveal probability
+            ``d_k`` exactly.
+    """
 
     blocks: tuple[tuple[int, ...], ...]
     name: str = "blocks"
     abort: AbortMode = "block"
     rationale: str = ""
+    w_refs: tuple[float, ...] | None = None
+    time_windows: tuple[tuple[float, float], ...] | None = None
 
     def __post_init__(self) -> None:
         if self.abort not in _ABORT_MODES:
@@ -76,6 +88,39 @@ class BlockStructure:
                 raise BlockStructureError("blocks must be non-empty")
             if len(set(b)) != len(b):
                 raise BlockStructureError(f"block {b} contains duplicate positions")
+        if self.w_refs is not None:
+            if len(self.w_refs) != len(self.blocks):
+                raise BlockStructureError(
+                    f"w_refs length ({len(self.w_refs)}) must match num_blocks ({len(self.blocks)})"
+                )
+            for idx, w in enumerate(self.w_refs):
+                if not isinstance(w, (int, float)) or isinstance(w, bool):
+                    raise BlockStructureError(f"w_refs[{idx}] must be a float, got {w!r}")
+                wf = float(w)
+                if not math.isfinite(wf) or not (0.0 <= wf < 1.0):
+                    raise BlockStructureError(
+                        f"w_refs[{idx}] must be finite and in [0, 1), got {w!r}"
+                    )
+        if self.time_windows is not None:
+            if len(self.time_windows) != len(self.blocks):
+                raise BlockStructureError(
+                    f"time_windows length ({len(self.time_windows)}) must match "
+                    f"num_blocks ({len(self.blocks)})"
+                )
+            for idx, win in enumerate(self.time_windows):
+                if not isinstance(win, (tuple, list)) or len(win) != 2:
+                    raise BlockStructureError(
+                        f"time_windows[{idx}] must be a [t_start, t_end] pair, got {win!r}"
+                    )
+                if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in win):
+                    raise BlockStructureError(
+                        f"time_windows[{idx}] bounds must be floats, got {win!r}"
+                    )
+                t0, t1 = float(win[0]), float(win[1])
+                if not (math.isfinite(t0) and math.isfinite(t1) and 0.0 <= t0 <= t1 <= 1.0):
+                    raise BlockStructureError(
+                        f"time_windows[{idx}] must satisfy 0 <= t_start <= t_end <= 1, got {win!r}"
+                    )
 
     @property
     def num_blocks(self) -> int:
@@ -116,12 +161,17 @@ class BlockStructure:
         return [tuple(index[p] for p in b) for b in self.blocks]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "name": self.name,
             "blocks": [list(b) for b in self.blocks],
             "abort": self.abort,
             "rationale": self.rationale,
         }
+        if self.w_refs is not None:
+            out["w_refs"] = [float(w) for w in self.w_refs]
+        if self.time_windows is not None:
+            out["time_windows"] = [[float(t0), float(t1)] for t0, t1 in self.time_windows]
+        return out
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any]) -> BlockStructure:
@@ -134,11 +184,47 @@ class BlockStructure:
             blocks = tuple(tuple(int(p) for p in b) for b in raw)
         except (TypeError, ValueError) as exc:
             raise BlockStructureError(f"block positions must be integers: {exc}") from exc
+
+        w_refs: tuple[float, ...] | None = None
+        if payload.get("w_refs") is not None:
+            raw_w = payload["w_refs"]
+            if not isinstance(raw_w, list):
+                raise BlockStructureError("'w_refs' must be a list of floats")
+            try:
+                w_refs = tuple(
+                    float(w)
+                    if not isinstance(w, bool) and isinstance(w, (int, float))
+                    else (_ for _ in ()).throw(TypeError(f"invalid w_ref {w!r}"))
+                    for w in raw_w
+                )
+            except (TypeError, ValueError) as exc:
+                raise BlockStructureError(f"invalid 'w_refs': {exc}") from exc
+
+        time_windows: tuple[tuple[float, float], ...] | None = None
+        if payload.get("time_windows") is not None:
+            raw_tw = payload["time_windows"]
+            if not isinstance(raw_tw, list):
+                raise BlockStructureError("'time_windows' must be a list of [t_start, t_end] pairs")
+            parsed_tw: list[tuple[float, float]] = []
+            for idx, item in enumerate(raw_tw):
+                if not isinstance(item, list) or len(item) != 2:
+                    raise BlockStructureError(
+                        f"time_windows[{idx}] must be a 2-element list, got {item!r}"
+                    )
+                if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in item):
+                    raise BlockStructureError(
+                        f"time_windows[{idx}] bounds must be numbers, got {item!r}"
+                    )
+                parsed_tw.append((float(item[0]), float(item[1])))
+            time_windows = tuple(parsed_tw)
+
         return cls(
             blocks=blocks,
             name=str(payload.get("name", "blocks")),
             abort=payload.get("abort", "block"),
             rationale=str(payload.get("rationale", "")),
+            w_refs=w_refs,
+            time_windows=time_windows,
         )
 
 

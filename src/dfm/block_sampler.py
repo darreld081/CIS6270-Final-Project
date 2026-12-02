@@ -80,6 +80,7 @@ class BlockSamplerDiagnostics:
     mismatch_fraction: list[float] = field(default_factory=list)
     mean_w_per_block: list[list[float]] = field(default_factory=list)
     first_mismatch_step: np.ndarray | None = None
+    first_mismatch_block_fraction: list[float] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -98,11 +99,20 @@ class BlockSamplerDiagnostics:
             "mismatch_fraction": self.mismatch_fraction,
             "mean_w_per_block": self.mean_w_per_block,
         }
+        if self.first_mismatch_block_fraction:
+            out["first_mismatch_block_fraction"] = list(self.first_mismatch_block_fraction)
         if self.first_mismatch_step is not None:
             mm = self.first_mismatch_step[self.first_mismatch_step >= 0]
             out["ever_mismatched_fraction"] = float(len(mm) / self.num_samples)
             out["mean_first_mismatch_step"] = float(mm.mean()) if len(mm) else None
             out["median_first_mismatch_step"] = float(np.median(mm)) if len(mm) else None
+            if len(mm) and self.num_steps > 0:
+                q_idx = np.minimum((mm * 4) // self.num_steps, 3)
+                out["mismatch_quartile_fractions"] = [
+                    float((q_idx == q).sum() / self.num_samples) for q in range(4)
+                ]
+            else:
+                out["mismatch_quartile_fractions"] = [0.0, 0.0, 0.0, 0.0]
         return out
 
 
@@ -129,6 +139,7 @@ def _block_step_update(
     value: ValueMode,
     policy: PolicyFn,
     generator: torch.Generator | None,
+    time_windows: tuple[tuple[float, float], ...] | None = None,
 ) -> tuple[Tensor, dict[str, Tensor]]:
     """One parallel transition step under a programmed block structure."""
     batch_size, seq_length = x.shape
@@ -156,6 +167,10 @@ def _block_step_update(
     r_blocks = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
     w_blocks = torch.zeros_like(r_blocks)
     m_blocks = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
+    active_blocks = [
+        True if time_windows is None else (time_windows[b][0] <= t_k <= time_windows[b][1])
+        for b in range(num_blocks)
+    ]
     for b, idx in enumerate(block_local):
         masked_b = is_masked[:, idx]
         num_masked_b = masked_b.sum(dim=1)
@@ -171,7 +186,7 @@ def _block_step_update(
         r_b = torch.where(num_masked_b > 0, r_b, torch.zeros_like(r_b))
         r_blocks[:, b] = r_b
         g_b = gammas[b]
-        if float(g_b) > 0.0:
+        if active_blocks[b] and float(g_b) > 0.0:
             w_blocks[:, b] = (g_b * r_b) / (1.0 + g_b * r_b)
 
     m_total = m_blocks.sum(dim=1)  # (B,)
@@ -198,10 +213,12 @@ def _block_step_update(
         raise ValueError(f"unknown value mode: {value!r}")
     y_cons = torch.where(take_target, target_grid, y_cons_base)
 
-    # 4. Reveal timing: per-block shared coin with the |B| < 2 / r == 0 fallbacks.
+    # 4. Reveal timing: per-block shared coin with the |B| < 2 / r == 0 / inactive fallbacks.
     rho = torch.zeros((batch_size, num_blocks), device=device, dtype=torch.float64)
     if timing == "shared":
         for b in range(num_blocks):
+            if not active_blocks[b]:
+                continue
             eligible = (m_blocks[:, b] >= 2) & (r_blocks[:, b] > 0.0)
             raw = policy(t_k, m_blocks[:, b], m_total, r_blocks[:, b])
             raw = raw.to(device=device, dtype=torch.float64)
@@ -251,10 +268,15 @@ def _block_step_update(
 
     next_cons = x_next[:, cons_pos]
     next_masked = next_cons == MASK_ID
-    next_mismatch = ~(next_masked | (next_cons == target_row)).all(dim=1)
+    next_visible_ok = next_masked | (next_cons == target_row)
+    next_mismatch = ~next_visible_ok.all(dim=1)
+    next_block_mismatch = torch.stack(
+        [~next_visible_ok[:, idx].all(dim=1) for idx in block_local], dim=1
+    )
 
     return x_next, {
         "next_mismatch": next_mismatch,
+        "next_block_mismatch": next_block_mismatch,
         "masked_frac": (x == MASK_ID).float().mean(dim=1),
         "cons_masked_frac": is_masked.float().mean(dim=1),
         "w_blocks": w_blocks,
@@ -381,7 +403,12 @@ def sample_block_dfm(
         raise ValueError(f"num_samples must be positive, got {num_samples}")
     if num_steps < 1:
         raise ValueError(f"num_steps must be at least 1, got {num_steps}")
-    if (gamma is None) == (w_ref is None):
+    if gamma is not None and w_ref is not None:
+        raise ValueError("provide at most one of gamma or w_ref")
+    if structure.w_refs is not None:
+        if gamma is not None:
+            raise ValueError("cannot combine raw gamma with per-block structure.w_refs")
+    elif (gamma is None) == (w_ref is None):
         raise ValueError("provide exactly one of gamma or w_ref")
 
     structure.validate(constraints)
@@ -399,7 +426,12 @@ def sample_block_dfm(
     local = structure.local_blocks(constraints)
     block_local = [torch.tensor(b, dtype=torch.long, device=dev) for b in local]
 
-    if gamma is not None:
+    if structure.w_refs is not None:
+        gamma_list = [
+            gamma_from_w_ref(float(w_b), len(b))
+            for w_b, b in zip(structure.w_refs, local, strict=True)
+        ]
+    elif gamma is not None:
         if gamma < 0.0:
             raise ValueError(f"gamma must be non-negative, got {gamma}")
         gamma_list = [float(gamma)] * structure.num_blocks
@@ -412,6 +444,7 @@ def sample_block_dfm(
     sum_cons_masked = np.zeros(num_steps, dtype=np.float64)
     sum_mismatch = np.zeros(num_steps, dtype=np.float64)
     sum_w = np.zeros((num_steps, structure.num_blocks), dtype=np.float64)
+    sum_first_mm_block = np.zeros(structure.num_blocks, dtype=np.float64)
     first_mismatch_chunks: list[np.ndarray] = []
     num_calls = 0
 
@@ -427,6 +460,9 @@ def sample_block_dfm(
                 (bs, constraints.seq_length), MASK_ID, dtype=torch.long, device=dev
             )
             first_mm = torch.full((bs,), -1, dtype=torch.long, device=dev)
+            first_mm_block = torch.zeros(
+                (bs, structure.num_blocks), dtype=torch.bool, device=dev
+            )
 
             for k in range(num_steps):
                 t_k = float(grid[k].item())
@@ -449,6 +485,7 @@ def sample_block_dfm(
                     value=value,
                     policy=policy,
                     generator=generator,
+                    time_windows=structure.time_windows,
                 )
 
                 # Recorded before any corrector runs, so mean_masked_fraction[k] is the
@@ -497,23 +534,35 @@ def sample_block_dfm(
                         value=value,
                         policy=policy,
                         generator=generator,
+                        time_windows=structure.time_windows,
                     )
                     num_calls += 1
 
                 # A mismatch that a corrector step later repaired is no longer the
                 # sequence's fate, so first-mismatch is recomputed from the live state
                 # rather than latched forever as in the irreversible sampler.
+                newly_mm = info["next_mismatch"] & (first_mm < 0)
                 if corrector_steps > 0 and corrector_eta > 0.0:
                     still_broken = info["next_mismatch"]
                     first_mm = torch.where(
-                        still_broken & (first_mm < 0), torch.full_like(first_mm, k), first_mm
+                        newly_mm, torch.full_like(first_mm, k), first_mm
                     )
                     first_mm = torch.where(
                         ~still_broken, torch.full_like(first_mm, -1), first_mm
                     )
+                    first_mm_block = torch.where(
+                        newly_mm.unsqueeze(1), info["next_block_mismatch"], first_mm_block
+                    )
+                    first_mm_block = torch.where(
+                        ~still_broken.unsqueeze(1),
+                        torch.zeros_like(first_mm_block),
+                        first_mm_block,
+                    )
                 else:
-                    newly_mm = info["next_mismatch"] & (first_mm < 0)
                     first_mm = torch.where(newly_mm, torch.full_like(first_mm, k), first_mm)
+                    first_mm_block = torch.where(
+                        newly_mm.unsqueeze(1), info["next_block_mismatch"], first_mm_block
+                    )
 
                 if return_diagnostics:
                     sum_masked[k] += float(pred_info["masked_frac"].sum().item())
@@ -524,6 +573,7 @@ def sample_block_dfm(
             chunks.append(x)
             if return_diagnostics:
                 first_mismatch_chunks.append(first_mm.cpu().numpy())
+                sum_first_mm_block += first_mm_block.sum(dim=0).cpu().numpy()
             remaining -= bs
 
         if dev.type == "cuda":
@@ -556,5 +606,6 @@ def sample_block_dfm(
         mismatch_fraction=(sum_mismatch / num_samples).tolist(),
         mean_w_per_block=(sum_w / num_samples).tolist(),
         first_mismatch_step=np.concatenate(first_mismatch_chunks, axis=0),
+        first_mismatch_block_fraction=(sum_first_mm_block / num_samples).tolist(),
     )
     return seqs, diag
