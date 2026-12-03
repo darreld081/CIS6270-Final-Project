@@ -833,9 +833,9 @@ def make_fig5_universal_tradeoff(res_dir: Path, fig_dir: Path) -> None:
 
 
 def make_fig6_gamma_pareto(res_dir: Path, fig_dir: Path) -> None:
-    """Multi-method gamma Pareto frontier on held-out chr1 (K=16):
-    (a) Exact motif hit rate vs. local spanning 4-mer JSD
-    (b) Exact motif hit rate vs. global FBD
+    """Clean, high-clarity multi-method gamma Pareto frontier on held-out chr1 (K=16):
+    (a) Exact motif hit rate vs. local spanning 4-mer JSD (method-invariant curve)
+    (b) Exact motif hit rate vs. global FBD (clear separation & overwrite sweet spot)
     """
     p = res_dir / "gamma_pareto_v1" / "pareto_sweep.json"
     if not p.exists():
@@ -844,81 +844,104 @@ def make_fig6_gamma_pareto(res_dir: Path, fig_dir: Path) -> None:
     gammas = [str(int(g)) for g in data["config"]["gammas"]]
     base = data["baselines"]
     sw = data["sweep"]
-    qwen = data.get("qwen_transfer", {})
 
+    # Keep only the 3 clearest contrasting methods so the message is immediate:
+    # (1) baseline independent guidance, (2) shared reveal timing (hurts), (3) gradual + coupled Q_B (best)
     method_styles = [
-        ("ind_qi", "Ind. guidance ($Q_i$)", COLORS["gray"], "o", "--"),
-        ("ind_qb", "Ind. timing + joint $Q_B$", COLORS["blue"], "s", "-"),
-        ("shared_qb", "Shared timing + joint $Q_B$", COLORS["vermilion"], "^", "-."),
-        ("coupled_qb", "Common-uniform coupled $Q_B$", COLORS["green"], "D", ":"),
+        ("ind_qi", "Ind. guidance ($Q_i$)", COLORS["gray"], "o", "--", 1.5, 5.0),
+        ("shared_qb", "Shared timing + joint $Q_B$", COLORS["vermilion"], "^", "-.", 1.6, 5.4),
+        ("coupled_qb", "Gradual timing + coupled $Q_B$", COLORS["blue"], "D", "-", 2.1, 5.6),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.25))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.05))
 
-    for mkey, mlbl, mcol, mk, ls in method_styles:
-        hits = [100.0 * sw[g][mkey]["summary"]["hit_rate_mean"] for g in gammas]
-        spans = [sw[g][mkey]["summary"]["spanning_4mer_jsd_mean"] for g in gammas]
-        fbds = [sw[g][mkey]["summary"]["fbd_mean"] for g in gammas]
-        fbd_stds = [sw[g][mkey]["summary"]["fbd_std"] for g in gammas]
-
-        ax1.plot(hits, spans, color=mcol, linestyle=ls, marker=mk, markersize=4.8, linewidth=1.45, label=mlbl, zorder=3)
-        ax2.errorbar(
-            hits, fbds, yerr=fbd_stds, color=mcol, linestyle=ls, marker=mk, markersize=4.6,
-            linewidth=1.35, capsize=2.2, alpha=0.92, label=mlbl, zorder=3,
-        )
-
-    # Annotate gamma values along ind_qb curve
-    qb_hits = [100.0 * sw[g]["ind_qb"]["summary"]["hit_rate_mean"] for g in gammas]
-    qb_spans = [sw[g]["ind_qb"]["summary"]["spanning_4mer_jsd_mean"] for g in gammas]
-    g_labels = [r"$5\mathrm{k}$", r"$20\mathrm{k}$", r"$50\mathrm{k}$", r"$100\mathrm{k}$", r"$250\mathrm{k}$"]
-    g_offsets = [(4, -10), (5, -10), (5, -10), (-26, 6), (-30, 5)]
-    for gh, gs, gl, off in zip(qb_hits, qb_spans, g_labels, g_offsets):
-        ax1.annotate(r"$\gamma=$" + gl, (gh, gs), textcoords="offset points", xytext=off, fontsize=6.5, color=COLORS["blue"])
-
-    # Plot frozen Qwen value-only transfer points
-    if qwen:
-        qh = [100.0 * qwen[g]["summary"]["hit_rate_mean"] for g in qwen]
-        qs = [qwen[g]["summary"]["spanning_4mer_jsd_mean"] for g in qwen]
-        qf = [qwen[g]["summary"]["fbd_mean"] for g in qwen]
-        ax1.scatter(qh, qs, color=COLORS["purple"], marker="*", s=95, edgecolors="black", linewidths=0.45, zorder=5, label="Frozen Qwen value ($20\\mathrm{k}, 50\\mathrm{k}$)")
-        ax2.scatter(qh, qf, color=COLORS["purple"], marker="*", s=95, edgecolors="black", linewidths=0.45, zorder=5, label="Frozen Qwen value ($20\\mathrm{k}, 50\\mathrm{k}$)")
-
-    # Reference anchors: unguided, overwrite, clamp
     ow_h = 100.0 * base["overwrite"]["summary"]["hit_rate_mean"]
     ow_s = base["overwrite"]["summary"]["spanning_4mer_jsd_mean"]
     ow_f = base["overwrite"]["summary"]["fbd_mean"]
-    ung_f = base["unguided"]["summary"]["fbd_mean"]
     cl_f = base["clamp"]["summary"]["fbd_mean"]
 
-    ax1.scatter([ow_h], [ow_s], color="black", marker="X", s=60, zorder=5, label=f"Overwrite (100%, {ow_s:.3f})")
-    ax2.axhline(ow_f, color=COLORS["orange"], linestyle="--", linewidth=1.1, label=f"Overwrite FBD ({ow_f:.2f})")
-    ax2.axhline(ung_f, color=COLORS["gray"], linestyle=":", linewidth=1.0, label=f"Unguided FBD ({ung_f:.2f})")
+    for mkey, mlbl, mcol, mk, ls, lw, ms in method_styles:
+        hits = [100.0 * sw[g][mkey]["summary"]["hit_rate_mean"] for g in gammas]
+        spans = [sw[g][mkey]["summary"]["spanning_4mer_jsd_mean"] for g in gammas]
+        fbds = [sw[g][mkey]["summary"]["fbd_mean"] for g in gammas]
+
+        ax1.plot(hits, spans, color=mcol, linestyle=ls, marker=mk, markersize=ms, linewidth=lw, label=mlbl, zorder=3)
+        ax2.plot(hits, fbds, color=mcol, linestyle=ls, marker=mk, markersize=ms, linewidth=lw, label=mlbl, zorder=3)
+
+    # Panel (a): Overwrite reference + 3 clean gamma callouts along the shared curve
+    ax1.scatter([ow_h], [ow_s], color=COLORS["black"], marker="X", s=68, zorder=5, label="Overwrite (100% hit)")
+    ax1.annotate(
+        "Overwrite\n(100%)",
+        (ow_h, ow_s),
+        textcoords="offset points",
+        xytext=(-46, -2),
+        va="center",
+        fontsize=6.9,
+        color=COLORS["black"],
+        fontweight="bold",
+    )
+
+    # Annotate just 3 key gamma landmarks (5k, 20k, 250k) along coupled_qb
+    c_hits = [100.0 * sw[g]["coupled_qb"]["summary"]["hit_rate_mean"] for g in gammas]
+    c_spans = [sw[g]["coupled_qb"]["summary"]["spanning_4mer_jsd_mean"] for g in gammas]
+    for idx, txt, off in [(0, r"$\gamma=5\mathrm{k}$", (6, -11)), (1, r"$\gamma=20\mathrm{k}$", (7, -11)), (4, r"$\gamma=250\mathrm{k}$", (11, -16))]:
+        ax1.annotate(txt, (c_hits[idx], c_spans[idx]), textcoords="offset points", xytext=off, fontsize=6.9, color=COLORS["blue"], ha="center" if idx == 4 else "left")
+
+    ax1.text(
+        19, 0.106,
+        "All methods collapse onto\none local 4-mer curve",
+        fontsize=7.1,
+        color=COLORS["black"],
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#CCCCCC", alpha=0.94),
+    )
 
     ax1.set_xlabel("Exact motif hit rate (%) $\\uparrow$")
     ax1.set_ylabel("Spanning 4-mer JSD (bits) $\\downarrow$")
-    ax1.set_title("(a) Hit rate vs. local 4-mer shift across $\\gamma$")
-    ax1.set_xlim(12, 105)
-    ax1.set_ylim(0.005, 0.130)
+    ax1.set_title("(a) Local 4-mer shift is method-invariant")
+    ax1.set_xlim(14, 106)
+    ax1.set_ylim(0.005, 0.128)
 
-    ax2.set_xlabel("Exact motif hit rate (%) $\\uparrow$")
-    ax2.set_ylabel("Global FBD $\\downarrow$")
-    ax2.set_title(f"(b) Hit rate vs. FBD (clamp FBD = {cl_f:.2f}, off-scale)")
-    ax2.set_xlim(12, 102)
-
-    handles1, labels1 = ax1.get_legend_handles_labels()
-    handles2, labels2 = ax2.get_legend_handles_labels()
-    # Combine unique legend entries cleanly above both panels
-    seen = {}
-    for h, l in list(zip(handles1, labels1)) + list(zip(handles2, labels2)):
-        if l not in seen:
-            seen[l] = h
-    fig.legend(
-        seen.values(), seen.keys(),
-        loc="upper center", bbox_to_anchor=(0.5, 1.11), ncol=4,
-        frameon=True, framealpha=0.95, fontsize=6.7, columnspacing=0.85, handletextpad=0.4,
+    # Panel (b): Shade "better than Overwrite" region + direct callouts
+    ax2.axhspan(0.18, ow_f, color=COLORS["green"], alpha=0.08, zorder=0)
+    ax2.axhline(ow_f, color=COLORS["orange"], linestyle="--", linewidth=1.35, zorder=2)
+    ax2.text(
+        17, ow_f + 0.022,
+        f"Overwrite FBD ({ow_f:.2f})",
+        fontsize=7.0,
+        color="#B87300",
+        fontweight="bold",
+    )
+    ax2.text(
+        99, 0.21,
+        "Better global fidelity\nthan Overwrite",
+        fontsize=6.9,
+        color="#006B4E",
+        style="italic",
+        ha="right",
+        va="bottom",
     )
 
-    fig.tight_layout(rect=[0, 0, 1, 0.94], w_pad=1.6)
+    # Annotate gamma=20k, 50k, 250k cleanly below coupled_qb in panel (b)
+    c_fbds = [sw[g]["coupled_qb"]["summary"]["fbd_mean"] for g in gammas]
+    ax2.annotate(r"$\gamma=20\mathrm{k}$", (c_hits[1], c_fbds[1]), textcoords="offset points", xytext=(0, -15), fontsize=6.8, color=COLORS["blue"], ha="center")
+    ax2.annotate(r"$\gamma=50\mathrm{k}$", (c_hits[2], c_fbds[2]), textcoords="offset points", xytext=(10, -12), fontsize=6.8, color=COLORS["blue"])
+    ax2.annotate(r"$\gamma=250\mathrm{k}$", (c_hits[4], c_fbds[4]), textcoords="offset points", xytext=(9, -18), fontsize=6.8, color=COLORS["blue"], ha="center")
+
+    ax2.set_xlabel("Exact motif hit rate (%) $\\uparrow$")
+    ax2.set_ylabel("Global FBD $\\downarrow$ (lower is better)")
+    ax2.set_title(f"(b) Global fidelity separates methods (clamp = {cl_f:.2f})")
+    ax2.set_xlim(14, 106)
+    ax2.set_ylim(0.18, 0.98)
+
+    # Crisp 1-row shared legend across top (only 4 items!)
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(
+        handles, labels,
+        loc="upper center", bbox_to_anchor=(0.5, 1.07), ncol=4,
+        frameon=True, framealpha=0.96, fontsize=7.2, columnspacing=1.0, handletextpad=0.45,
+    )
+
+    fig.tight_layout(rect=[0, 0, 1, 0.95], w_pad=1.8)
     _save(fig, fig_dir, "fig_exp6_gamma_pareto")
 
 

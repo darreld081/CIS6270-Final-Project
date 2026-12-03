@@ -1,0 +1,605 @@
+\documentclass[10pt]{article}
+
+% CIS 6270 Project 2 final paper (anonymous ICML 2026 submission format).
+
+\usepackage{hyperref}
+\usepackage[preprint]{icml2026}
+\makeatletter
+\renewcommand{\Notice@String}{}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{graphicx,subcaption}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl} % Break long reference URLs safely in narrow ICML columns
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu
+\hypersetup{hidelinks,pdfsubject={CIS 6270 Project 2 final paper}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{float}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\pdat}{p_{\mathrm{data}}}
+\newcommand{\mask}{\mathtt{M}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\icmltitlerunning{LLM-Programmed Joint Jumps for Discrete DNA Generation}
+
+\begin{document}
+\twocolumn[
+\icmltitle{LLM-Programmed Joint Jumps for Discrete DNA Generation}
+
+\begin{icmlauthorlist}\icmlauthor{Pranshav Lakhia}{cis}
+\icmlauthor{Rutva Patel}{cis}
+\icmlauthor{Ratish Panda}{pics}
+\icmlauthor{Darrel Dsouza}{cis}
+\end{icmlauthorlist}
+
+\icmlaffiliation{cis}{Department of Computer and Information
+Science, University of Pennsylvania}
+
+\icmlaffiliation{pics}{Penn Institute of Computational
+Sciences, University of Pennsylvania}
+\icmlcorrespondingauthor{Pranshav Lakhia}{pranshav@engineering.upenn.edu}
+\icmlcorrespondingauthor{Rutva Patel}{rp7404@engineering.upenn.edu}
+\icmlcorrespondingauthor{Darrel Dsouza}{darreld@engineering.upenn.edu}
+\icmlcorrespondingauthor{Ratish Panda}{panda1@engineering.upenn.edu}
+\icmlkeywords{Discrete Flow Matching, Regulatory DNA, Sampling Guidance}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A discrete generator for regulatory DNA can be asked to place two short motifs at a specified spacing. Single-site rate guidance can favor individual bases but cannot add a jump that reveals multiple masked motif positions together. We propose an inference-time sampler for masked discrete flow matching that reallocates rate from single-base jumps to a joint motif jump while preserving each position's reveal probability. A language model reads source excerpts on the motif and proposes a bounded rule for when to use the joint jump. On 200-base K562 sequences across three independently trained denoisers, we compare this sampler with matched-marginal single-base guidance, hard motif clamping, and post-generation motif overwriting at equal denoiser-call budgets ($K\in\{16,32\}$). Joint value draws ($Q_B$) consistently improve held-out \code{chr1} motif-pair completion over independent single-base guidance ($+3.2\%$ at $K=32$, $+4.9\%$ at $K=16$, and $+2.7\%$ to $+4.2\%$ on four held-out placements/spacers) at equal runtime, while beating post-generation overwriting on Fr\'echet Biological Distance ($0.258$--$0.284$ vs.\ $0.320$ at $K=32$) and diversity ($0.743$ vs.\ $0.724$) and avoiding hard clamping's distributional collapse (FBD $2.117$). Under equal validation budgets, however, one-shot LLM-proposed rules (GPT-6.2) do not outperform constant or simple searched policies, isolating the joint-jump formulation itself as the primary source of gain.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\paragraph{Problem and motivation.}
+We study controlled generation of fixed-length regulatory DNA over the four nucleotide categories via Discrete Flow Matching (DFM). The target is a specified pair of short motifs with a prescribed spacer. Proper placement of these protein-binding motifs, such as GATA1 or TAL1, is crucial in generation of regulatory sequences including promoters and enhancers. A generator must coordinate bases across the motif pair while producing a surrounding sequence that is still realistic. The benchmark measures sequence-level control, background fit, and motif--context compatibility using the DNA-Diffusion dataset \citep{dasilva2026dnadiffusion}. We investigate whether coordinating motif-base reveals improves joint motif satisfaction at a fixed sampling budget while limiting changes to sequence statistics and diversity.
+
+\paragraph{Technical gap and closest related methods.}
+Discrete Guidance rescales existing transition rates
+\citep[Section~4, Equations~2--3]{nisonoff2025guidance}.
+On a backbone restricted to single-site jumps, this
+rescaling cannot introduce a direct multi-site transition.
+This restricts the available transitions but does not
+prevent the model from generating dependent bases across
+successive steps. At a fixed interior time, two specified
+masked positions reveal independently within a small step
+with probability $\mathcal{O}(\Delta t^2)$, whereas a
+dedicated joint event can reveal them with probability
+$\mathcal{O}(\Delta t)$.
+
+Discrete Copula Diffusion addresses dependence between
+within-step outputs using an auxiliary generative model
+\citep{liu2025copula}. Similarly, ADJUST approximates
+joint token sampling in diffusion language models by
+training a lightweight auxiliary sampler on top of a
+frozen backbone \citep{bansal2026joint}. Unlike these
+learned approaches, our method constructs an analytical
+motif-block distribution without training an additional
+sampling network. We combine this distribution with
+joint-jump rates that preserve each position's marginal
+reveal probability. An offline LLM proposes the rule
+allocating rate to these joint events. Whether this
+construction improves motif completion and motif--context
+compatibility under a fixed sampling budget, while
+limiting changes to sequence statistics and diversity,
+is the question we test.
+
+\paragraph{Proposed idea and research hypothesis.}
+We introduce a joint categorical draw for masked motif positions driven by a shared update rate. The LLM reads source excerpts about the target motifs to propose a rate-allocation rule, which shifts a portion of the individual motif positions' reveal rates into this joint update mechanism. We test the hypothesis that at an equal denoiser budget and matching guidance strength, joint jumps improve motif-pair completion (hit rate) over independent draws from the same marginal distributions and improve motif--context compatibility over clamping and overwriting, while preserving sequence diversity and naturalness of DNA segments outside the motif regions.
+
+\paragraph{Novelty statement.}
+We reuse the existing masked Discrete Flow Matching (DFM) model and its standard guidance mechanism for favoring target DNA bases, without changing any of the model's trained weights. Our main contribution is adding a single, synchronized step that can update a whole group of motif positions at once, even when they are separated by variable-length spacing sequences. We fund this group update by taking a portion of the individual base update rates, which ensures that each position's overall chance of being revealed at any step remains unchanged---allowing for a fair comparison at the exact same model call budget. An offline policy (compared across constant, hand-written, simple searched, and LLM-generated rules) decides how much update rate to allocate to this group update versus the individual updates.
+
+\section{Related Work}
+
+\paragraph{Discrete generation and DNA design.}
+Discrete Flow Matching derives jump rates from probability paths and learned clean-data predictions \citep{gat2024dfm}. Masked diffusion learns clean tokens from partially masked sequences \citep{sahoo2024mdlm}. Dirichlet Flow Matching operates on the continuous probability simplex and evaluates guided DNA generation \citep{stark2024dirichlet}. We use a discrete mask path and change the inference-time sampler.
+
+\paragraph{Guidance and dependence between sampled bases.}
+Discrete Guidance provides a framework for guiding discrete diffusion and flow models \citep{nisonoff2025guidance}. Multiplying the rates of a single-site generator changes the probabilities of its existing transitions; our construction also adds multi-site transitions. Discrete Copula Diffusion uses an auxiliary generative model to capture dependence between within-step outputs \citep{liu2025copula}. Our motif-specific joint distribution is sampled analytically, without the need for an additional learned model at sample time (the LLM in this setup is used offline to determine joint jump-rate allocation).
+
+\paragraph{Biological flow guidance.}
+The arXiv version of MOG-DFM \citep{chen2025mog} proposes multi-objective transition scoring and filtering for biological sequences. It is relevant to sampling-time guidance, but the present task uses one supplied motif constraint and an offline rate-allocation policy.
+
+\section{Preliminaries and Problem Setup}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Discrete Objects, Conditioning, and Evaluation Task}
+
+Let $\A=\{\mathtt A,\mathtt C,\mathtt G,\mathtt T\}$, $L=200$, and $\X=(\A\cup\{\mask\})^L$. A sample is a length-$L$ string in $\A^L$. The supplied condition $c$ is a motif start index $s$ and a pattern with required bases $b_i^\star$ on positions $\mathcal I(c)$. We use \code{CTG}, nine free bases, and \code{GATA}, motivated by a composite pattern reported in erythroid TAL1 analysis \citep{kassouf2010tal1}. For the primary benchmark we fix the central start $s=92$, so $\mathcal I(c)=\{92,93,94,104,\ldots,107\}$ (span $[92,108)$ with 92 flanking bases on each side), and we additionally evaluate four held-out placements and spacer lengths ($s\in\{40,144\}$ with spacer 9; spacers 6 and 12 centered at $s=93$ and $s=90$). The denoiser learns unconditional K562 sequence statistics. Only the sampler receives $c$. The motif was reported in primary mouse erythroid cells. Here it defines a sequence constraint; its functional effect in K562 is not established by that study.
+
+\subsection{Time Convention and Markov Dynamics}
+
+Time $t\in[0,1]$ runs from $x_0=\mask^L$ to complete DNA. We use the row convention, where $R_t(x,y)$ is the rate from $x$ to $y$. The validity conditions and master equation are
+\begin{equation}\label{eq:rate_constraints}
+\begin{aligned}
+R_t(x,y)&\geq 0 \quad (y\ne x),\\
+R_t(x,x)&=-\sum_{y\ne x}R_t(x,y),\\
+\dot p_t&=p_tR_t .
+\end{aligned}
+\end{equation}
+For a full-state Euler step, $I+hR_t$ is stochastic when $h\sum_{y\ne x}R_t(x,y)\leq 1$ at each source. Section~\ref{sec:sample} defines our parallel kernel directly.
+
+\subsection{Probability Path and Base Velocity}
+
+Given a clean sequence $z\sim\pdat$, the base training path independently reveals each base with probability $t$:
+\begin{equation}\label{eq:mask_path}
+q_t(x\mid z)=\prod_{i=1}^{L}
+\big[(1-t)\1\{x_i=\mask\}+t\1\{x_i=z_i\}\big].
+\end{equation}
+The source is deterministic, so the marginal training path is $p_t(x)=\E_{z\sim\pdat}[q_t(x\mid z)]$. Write $p_i(a)=p_\theta(z_i=a\mid x,t)$ for the model's categorical prediction and $x^{i\to a}$ for a state with position $i$ changed to $a$. Conditional on a site still being masked at $t$, its base hazard is $\lambda_t=1/(1-t)$. Averaging the conditional rate over the denoiser's estimate of the clean base gives $R_t(x,x^{i\to a})=\lambda_t p_i(a)$ for $x_i=\mask$ \citep{gat2024dfm}.
+
+\subsection{Notation and Assumptions}
+
+The denoiser reads the full partially masked sequence and predicts a probability distribution over A, C, G, and T at each position. We use the product of these predictions as an approximation to the probability of a complete assignment. This product does not represent every dependency between bases. After training, the denoiser's weights $\theta$ are held fixed during all sampler comparisons. A separate policy $\rho_\psi(x,t,c)\in[0,1]$ determines how much reveal rate is assigned to the joint event.
+
+Section~\ref{sec:properties} establishes two properties of the proposed sampling rule: it defines valid transition probabilities, and each position has the same marginal probability of remaining masked as under the base reveal schedule. This invariance guarantee is strictly restricted to per-position mask-survival marginals; joint mask correlations and the probabilities of completed DNA strings can change, as intended under guidance.
+
+\section{Proposed Method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Method Overview and Core Idea}
+
+Figure~\ref{fig:method_overview} shows how the trained denoiser, with its weights held fixed, and the offline policy feed the sampler. At each step the sampler computes a motif-tilted block distribution from one denoiser call. It samples a motif-block proposal and commits either independently selected positions or the entire block under a shared event. Independent draws from the same base marginals provide the value-dependence control.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  state/.style={draw=black!65,rounded corners=2pt,fill=blue!6,align=center,
+    font=\small,inner sep=5pt,minimum height=0.8cm},
+  component/.style={state,fill=gray!9},
+  proposed/.style={state,draw=blue!65!black,very thick,fill=blue!14},
+  edge/.style={->,line width=0.7pt},
+  offline/.style={edge,dashed,black!65}
+]
+\node[state] (current) at (0,0) {Partial DNA\\$x_k\in\X,\ t_k$};
+\node[component] (net) at (3.1,0) {CNN denoiser\\base probabilities $p_i$};
+\node[proposed] (kernel) at (7.1,0) {Motif jump controller\\$Q_B,\ Q_i,\ \rho,\ d_k$};
+\node[state] (single) at (11.2,0.60) {Independent reveals\\commit selected bases};
+\node[state] (joint) at (11.2,-0.70) {Shared reveal\\commit the motif block};
+\node[state] (next) at (14.6,0) {Updated DNA\\$x_{k+1}$};
+\node[component] (train) at (3.1,1.95) {K562 DNA\\masked-token training};
+\node[component] (policy) at (7.1,1.95) {Offline LLM\\proposes policy $\rho_\psi$};
+\node[component] (sources) at (11.2,1.95) {Motif evidence and\\validation summaries};
+\draw[edge] (current) -- (net);
+\draw[edge] (net) -- (kernel);
+\draw[edge] (kernel.east) -- node[above,sloped,font=\scriptsize] {$1-\rho$} (single.west);
+\draw[edge] (kernel.east) -- node[below,sloped,font=\scriptsize] {$\rho$} (joint.west);
+\draw[edge] (single.east) -- (next.west);
+\draw[edge] (joint.east) -- (next.west);
+\draw[offline] (train) -- (net);
+\draw[offline] (sources) -- (policy);
+\draw[offline] (policy) -- (kernel);
+\draw[edge] (next.south) -- (14.6,-1.58) -- node[below,font=\scriptsize]
+  {Repeat on the time grid until every base is revealed} (0,-1.58) -- (current.south);
+\end{tikzpicture}%
+}
+\caption{Proposed sampling pipeline. Dashed arrows indicate offline inputs. The highlighted controller uses the current state, time, and supplied motif condition. It gives each currently masked site reveal probability $d_k$. The branches control dependence between reveal events; the joint-versus-independent value draw is a separate ablation. Outside the motif, positions use the base DFM update.}
+\label{fig:method_overview}
+\end{figure*}
+
+\subsection{Novel Discrete Generative Formulation}
+
+Let $B=\{i\in\mathcal I(c):x_i=\mask\}$. At a step with $B\ne\varnothing$, define the product $P_B(b_B)=\prod_{i\in B}p_i(b_i)$ and the event $E$ that the visible and newly drawn motif bases agree with $c$. Its probability under $P_B$ is
+\begin{equation}\label{eq:motif_mass}
+r=\1\{\text{visible motif bases match}\}\prod_{i\in B}p_i(b_i^\star).
+\end{equation}
+For strength $\gamma\geq0$ we define
+\begin{equation}\label{eq:tilt}
+Q_B(b_B)=\frac{P_B(b_B)[1+\gamma\1_E(b_B)]}{1+\gamma r},
+\qquad w=\frac{\gamma r}{1+\gamma r}.
+\end{equation}
+Draw from the motif assignment with probability $w$ and from $P_B$ otherwise. The corresponding marginal is $Q_i=(1-w)p_i+w\delta_{b_i^\star}$. When a revealed motif base conflicts with the target, $r=w=0$, reverting to the unguided base prediction $p_i$.
+
+Write $x^{B\to b_B}$ for replacing all masks in $B$ with $b_B$. Given a policy output $\rho\in[0,1]$, the off-diagonal rates on motif positions are
+\begin{align}
+\tilde R_t(x,x^{i\to a})&=(1-\rho)\lambda_t Q_i(a),
+   && i\in B,\label{eq:solo_rate}\\
+\tilde R_t(x,x^{B\to b_B})&=\rho\lambda_t Q_B(b_B),
+   && |B|\geq 2.\label{eq:joint_rate}
+\end{align}
+We explicitly set $\rho=0$ whenever $|B|<2$ or $r=0$. When only one motif position remains masked ($|B|=1$), this prevents Equation~\eqref{eq:joint_rate} from dropping out while Equation~\eqref{eq:solo_rate} still scales by $1-\rho$, ensuring the singleton update retains its full reveal rate $\lambda_t Q_i(a)$ and every masked motif position preserves total reveal hazard $\lambda_t$.
+
+\paragraph{LLM policy.}
+The LLM proposes a candidate rule for $\rho$: how strongly to couple reveal events at the remaining motif positions. It receives the supplied motif rule and relevant source excerpts, the permitted inputs ($t$, the remaining masked positions $m_1, m_2$ in each motif half, and $r$), and summaries from validation runs. These summaries contain motif success, sequence diversity, sequence-statistic differences from held-out DNA, FBD, runtime, and mismatch rates.
+
+For example, a proposed rule can assign more rate to joint reveals once few motif positions remain or while both motif halves are incomplete. Each program is parsed by a sandboxed AST evaluator enforcing permitted arithmetic/comparisons, a 40-AST-node size limit, and outputs clamped to $[0,1]$; the sampler enforces the fallback conditions ($\rho=0$ when $|B|<2$ or $r=0$). We compare one budgeted batch of 8 LLM proposals (both with and without biological source excerpts, using GPT-6.2 high-thinking in fresh temporary chats) against equal-size 8-candidate sets of constant-$\rho$, hand-written, and simple random-searched rules under identical inputs, size limits, and validation budgets. Chosen programs are frozen before test evaluation and run directly during sampling without per-step LLM calls.
+
+\subsection{Training Objective and Parameterization}
+
+Sample $z$ from the training split, $t\sim\mathrm{Uniform}(0,1)$, and $x\sim q_t(\cdot\mid z)$. Let $\mathcal M(x)=\{i:x_i=\mask\}$. The learned target is the clean base at each masked site:
+\begin{equation}\label{eq:ce}
+\mathcal L(\theta)=
+\E_{z,t,x}\!\left[
+\frac{-\sum_{i\in\mathcal M(x)}\log p_\theta(z_i\mid x,t)}
+{\max(1,|\mathcal M(x)|)}
+\right].
+\end{equation}
+A completely unmasked example contributes zero. We adapt the time-conditioned CNN backbone released with MOG-DFM \citep{chen2025mog}, using its \href{https://github.com/ynuozhang/MOG-DFM/blob/main/models/enhancer_models.py}{\code{CNNModel}} implementation with one-dimensional dilated residual convolutions (kernel size 9, dilations $(1,1,4,16,64)$) and Gaussian Fourier time embeddings. We extend the input embedding to accept A/C/G/T and the mask token (5 inputs), while retaining four centered output logits per position. We train three independent checkpoints (\code{seed 0/1/2}) on K562 DNA with AdamW ($\text{embed\_dim}=\text{hidden\_dim}=256$, $\text{lr}=3\times 10^{-4}$, weight decay $0.01$, cosine schedule with $10\%$ warmup, batch size $256$, $200$ epochs, \code{bf16-mixed}) and select each checkpoint by lowest validation masked cross-entropy on \code{chr2} ($1.3068$, $1.3064$, and $1.3083$ nats).
+
+\subsection{Sampling Algorithm and Legality of Discrete Outputs}
+\label{sec:sample}
+
+For $K$ calls, set $t_k=k/K$ for $k=0,\ldots,K$ and initialize $x_0=\mask^L$. Evaluate the denoiser once per interval and set $d_k=(t_{k+1}-t_k)/(1-t_k)$. Enforce $\rho=0$ whenever $|B|<2$ or $r=0$ (including after any irreversible motif mismatch, where $r=w=0$ and $Q_i=p_i$). With probability $\rho$, use one Bernoulli$(d_k)$ draw for all sites in $B$; otherwise use independent Bernoulli$(d_k)$ draws. Independently of timing, draw one proposal $Y_B\sim Q_B$ (or $Y_B\sim\prod_{i\in B}Q_i$ in the independent-value control) and commit only the revealed sites, discarding uncommitted values. Outside $B$, use independent Bernoulli$(d_k)$ draws with $p_i$. All draws use predictions from $x_k$ and are applied together to form $x_{k+1}$. At $k=K-1$, $d_k=1$, so every remaining mask is replaced by a nucleotide.
+
+\subsection{Theoretical Properties, Assumptions, and Cost}
+\label{sec:properties}
+
+At fixed interior time, the probability of an individual jump in a small step is its rate times the step size plus $O(\Delta t^2)$, and the same holds for the shared event (with $\rho=0$ enforced when $|B|<2$ or $r=0$). The conditional reveal probability for any masked site is $d_k$ in either branch. Starting with all masks gives $\Pr(X_{k,i}=\mask)=1-t_k$ by induction. This guarantee is strictly restricted to per-position mask-survival marginals; joint mask correlations and terminal DNA probabilities can change. The first-order claim holds at fixed interior time $t<1$; the normalized final step ($d_{K-1}=1$) is verified directly for legality rather than claimed to integrate the singular continuous-time generator. Irreversible motif mismatches ($r=w=0$) explicitly revert to unguided single-site updates. With independent reveal clocks, joint value proposals affect simultaneous reveals at second order and retain the singleton first-order rates.
+
+Computing $r$ and the mixture on $B$ (in \code{float64}) costs $O(|B|)$ per sample per step, in addition to the $O(L|\A|)$ categorical sampling work. The sampler uses one denoiser forward pass per step. We measure wall-clock cost including all guidance operations and report offline LLM proposal and validation costs separately. Equal denoiser calls do not themselves establish a wall-clock speedup. The guidance calculation multiplies the denoiser's individual base probabilities to estimate the chance of completing the motif; we use this approximation to construct the guidance update, not to predict the final sampler's success rate, and we evaluate motif success on completed sequences.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental Setup}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Benchmarks, Splits, and Data Processing}
+\label{sec:dataset}
+
+We use the K562 subset of the public 200-base DNase-I-hypersensitive-site (DHS) sequences released with DNA-Diffusion \citep{dasilva2026dnadiffusion}. DHSs are regions of accessible chromatin. The published dataset supports regulatory-sequence generation; our fixed-position motif-pair task is an additional controlled experiment, not an existing benchmark result from that paper.
+
+Following the released data loader, chromosome 1 is held out for testing ($1{,}321$ sequences) and chromosome 2 for validation ($878$ sequences), with the remaining chromosomes used for training ($9{,}769$ sequences; $11{,}968$ valid length-200 K562 A/C/G/T strings total). We additionally group exact duplicates and reverse complements under a canonical key, prevent groups from crossing splits (zero cross-split groups found), and record the file SHA-256 and retained counts in a fixed split manifest (Appendix~\ref{sec:repro}). Held-out K562 sequences provide the reference distribution for sequence statistics. MOG-DFM instead studies a melanoma-enhancer dataset; its reported scores are not directly comparable to this K562 task.
+
+\subsection{Baselines and Fair Comparisons}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{Unguided DFM.} Base update on every site with the same time grid.
+\item \textbf{Matched-marginal single-base guidance.} Frozen-product rate-ratio approximation motivated by \citet{nisonoff2025guidance} (a same-backbone control, not a full reproduction), giving $Q_i$ in Equation~\eqref{eq:tilt} and independent reveals ($\rho=0$). Appendix~\ref{sec:proofs} gives the identity.
+\item \textbf{Hard motif clamp.} Fix the seven target letters at initialization, then run the same denoiser and reveal schedule on the remaining positions.
+\item \textbf{Post-generation overwrite.} Generate with unguided DFM, then overwrite only the seven required bases, reusing identical unguided outputs with no extra denoiser calls.
+\end{itemize}
+
+Following a staged order, we establish these baselines first, then run the full $2\times 2$ timing-by-value ablation before optimizing policies. All comparisons share the same nucleotide vocabulary, frozen checkpoints, target position, sample counts, evaluation code, hardware (NVIDIA L4), and denoiser-call budget.
+
+\subsection{Evaluation Metrics}
+
+\textbf{Motif success} is the fraction of strings matching all seven required bases at the specified spacing and position (plus per-half rates), measured with an exact check.
+
+\textbf{Sequence statistics and motif--context compatibility} compare generated and held-out DNA using 4-mer Jensen--Shannon divergence (JSD, in bits) and GC content. We report 4-mer JSD for (i) complete sequences, (ii) substrings wholly outside the motif span (\code{Out JS}), and (iii) \textbf{motif-spanning substrings} overlapping the motif boundaries and spacer (\code{Span JS}, compared against full held-out K562 4-mers). Beyond $k$-mers, we evaluate distributional and biological compatibility using \textbf{Fr\'echet Biological Distance (FBD $\downarrow$)} \citep{stark2024dirichlet} and mean \textbf{K562 probability ($\uparrow$)} from a frozen 4-cell-line \code{CellTypeCNN} embedder trained on the identical \code{chr1}/\code{chr2}-held-out split ($78.0\%$ val / $76.6\%$ test accuracy vs.\ $28.9\%$ chance).
+
+\textbf{Diversity} is measured by unique fraction, normalized pairwise Hamming distance, and strand-agnostic exact matches to training sequences (memorization). \textbf{Cost} includes denoiser calls per sample, measured wall-clock ms/seq, and offline policy-selection budgets. Alphabet and length validity are checked on every sample.
+
+Post-generation overwriting achieves $100\%$ motif success and leaves \code{Out JS} unchanged; demonstrating practical value over overwriting therefore requires improved motif--context compatibility (\code{Span JS} and FBD) and diversity at comparable cost.
+
+\subsection{Training Budget, Randomness, and Statistical Reporting}
+\label{sec:budget}
+
+We train three independent CNN denoisers (\code{base\_seed0/1/2}) and keep \code{base\_seed0} fixed for pilot sweeps, $2\times 2$ ablations, and equal-budget policy selection on \code{chr2} validation ($512$ samples $\times$ 3 seeds), before evaluating all frozen methods on held-out \code{chr1} across all three checkpoints ($1{,}024$ samples $\times$ 3 sampling seeds per checkpoint, at $K=32$ and $K=16$). Constant, hand-written, simple searched, and LLM candidates (with and without excerpts) each use an equal budget of 8 candidates, 40-node AST limit, and identical tolerances ($\Delta\text{Out JS}\le 0.005$, $\Delta\text{Div}\le 0.02$ relative to unguided DFM) maximizing hit rate with lower FBD as tie-breaker. We report both within-checkpoint sampling standard deviations (3 seeds) and across-checkpoint standard deviations (3 denoisers).
+
+\subsection{Controlled Ablations and Claim Mapping}
+
+We cross two timing strategies (independent reveals vs.\ joint-reveal mixture) with two value-sampling options ($\prod_i Q_i$ vs.\ $Q_B$), yielding four experimental groups sharing the denoiser, $\gamma=20{,}000$, and per-site reveal probabilities. Both shared-timing ablation groups use the same frozen policy ($\rho=1.0$ if $m_1>0\text{ and }m_2>0$ else $0.25$). The policy comparison then isolates the $\rho$ rule across constant, hand-written, simple searched, and LLM families under equal validation budgets. Table~\ref{tab:claims_plan} maps each hypothesis to its evaluation.
+
+\begin{table}[t]
+\caption{Claim-to-experiment map. Comparisons share frozen checkpoints and matched sampling and validation budgets.}
+\label{tab:claims_plan}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}YY@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Controlled comparison} & \textbf{Evidence} \\
+\midrule
+Joint jumps improve control & Joint jumps vs.\ ind.\ $Q_i$, clamp, and overwrite & Hit rate, Span JS, FBD, K562 prob, and diversity \\
+Dependence matters & All four timing/value combinations & Hit-rate and FBD differences at shared $\gamma$ \\
+Policy choice helps & Constant, hand-written, searched, and LLM rules & Equal-budget val \& held-out \code{chr1} performance \\
+Generalization & Second budget ($K=16$), 4 held-out motifs, 3 denoisers & Consistent gains across budgets, geometries, and seeds \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We report results in four stages, separating the joint-jump mechanism (Stages~1--2) from the rate-allocation policy $\rho$ that parameterizes it (Stages~3--4): (1)~fixing $\gamma$ on \code{chr2} validation, (2)~isolating timing and value coupling via the $2\times 2$ ablation, (3)~comparing offline policy families---where the LLM enters---under an equal budget, and (4)~evaluating frozen winners and baselines on held-out \code{chr1}.
+
+\subsection{Stage 1: Fixing the guidance strength (validation \code{chr2})}
+
+Figure~\ref{fig:gamma_tradeoff} sweeps $\gamma$ on \code{chr2} validation ($K=128$, \code{base\_seed0}) under independent guidance ($Q_i$). Because $r\approx 4^{-7}\approx 6.1\times 10^{-5}$ at $t=0$, hit rate climbs from $6.2\%$ ($\gamma=10^3$) to $91.6\%$ ($\gamma=2.5\times 10^5$). FBD forms a clean U-shape, dropping from $0.769$ (unguided) to a minimum of \textbf{$0.245$ at $\gamma=20{,}000$} ($50.6\%$ hit; \code{Out JS} $0.0013$ vs.\ unguided $0.0014$) before degrading at $\gamma\ge 50{,}000$ ($0.255\to 0.384$). We freeze $\gamma=20{,}000$ for all remaining experiments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig1_gamma_tradeoff.pdf}
+\caption{Validation (\code{chr2}, $K=128$) $\gamma$ sweep for independent guidance ($Q_i$). (a) Motif hit rate vs.\ $\gamma$. (b) U-shaped FBD curve attaining its minimum ($0.245$) at $\gamma=20{,}000$, below unguided ($0.769$) and overwrite ($0.250$). Error bars show std across 3 seeds.}
+\label{fig:gamma_tradeoff}
+\end{figure}
+
+\subsection{Stage 2: What the joint jump buys (validation \code{chr2})}
+
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation_2x2} present the $2\times 2$ timing-by-value ablation at $\gamma=20{,}000$ ($K\in\{32,16\}$), using one frozen placeholder rule ($\rho=1.0$ if $m_1>0$ and $m_2>0$ else $0.25$) for both shared-timing arms to isolate the kernel from policy search. Two effects emerge: (1)~\textbf{Joint value draws ($Q_B$) drive motif completion.} Under shared reveals, independent marginals collapse (\code{Shared+$Q_i$}: $5.7\%$ at $K=32$, $7.4\%$ at $K=16$), whereas $Q_B$ recovers $48.2\%$ and $48.8\%$ ($+41$--$43$ pp); under independent timing, $Q_B$ also adds $+4.7\%$ ($K=32$) and $+6.0\%$ ($K=16$). (2)~\textbf{Shared timing lowers FBD by delaying motif commits.} Independent clocks incur early mismatches around $t\approx 0.16$ (mean step $5.3/32$, $2.4/16$), whereas shared reveals shift commitment to mid-trajectory (step $15.9/32$, $7.6/16$), cutting FBD from $0.331\to 0.263$ ($K=32$) and $0.359\to 0.299$ ($K=16$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig2_ablation_2x2.pdf}
+\caption{Controlled $2\times 2$ timing-by-value ablation on validation (\code{chr2}, $\gamma=20{,}000$). Joint $Q_B$ prevents hit-rate collapse under shared timing, while shared timing improves FBD at both $K=16$ and $K=32$.}
+\label{fig:ablation_2x2}
+\end{figure}
+
+\begin{table}[t]
+\caption{Controlled $2\times 2$ timing/value ablation on validation (\code{chr2}, $\gamma=20{,}000$, 512 samples $\times$ 3 seeds, \code{base\_seed0}).}
+\label{tab:ablation}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Ycccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Hit@32 $\uparrow$} & \textbf{FBD@32 $\downarrow$} & \textbf{Hit@16 $\uparrow$} & \textbf{FBD@16 $\downarrow$} \\
+\midrule
+Independent reveals, $Q_i$ & 48.0\% & 0.292 & 44.5\% & 0.337 \\
+Independent reveals, joint $Q_B$ & 52.7\% & 0.331 & 50.5\% & 0.359 \\
+Shared reveal, independent $Q_i$ & 5.7\% & 0.474 & 7.4\% & 0.679 \\
+Shared reveal, joint $Q_B$ & 48.2\% & 0.263 & 48.8\% & 0.299 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stage 3: Offline LLM policy synthesis (validation \code{chr2})}
+\label{sec:stage3}
+
+The only free component left by Stages~1--2 is the rate-allocation policy $\rho(x,t,c)$, which is also the sole place an LLM enters. Queried offline before test evaluation, each returned expression is frozen and evaluated arithmetically during sampling, adding zero LLM overhead at inference time.
+
+\paragraph{LLM proposals.}
+Given the motif specification, permitted inputs ($t, m_1, m_2, r$), 40-node AST limit, and Stage~1--2 validation summaries, GPT-6.2 (high thinking, fresh chats) produced 8 proposals with and 8 without biological source excerpts; all $16/16$ parsed and met the feasibility tolerances (full list in Appendix~\ref{sec:supp}). Proposals fell into time ramps (e.g., \code{clip((t-0.15)/0.5,0,1)}) and motif-state switches (e.g., \code{0.9 if m1+m2<=3 else 0.25}). Biological excerpts shifted program structure: $5/8$ excerpt-conditioned rules read motif state ($m_1, m_2, r$) versus $3/8$ without, and avoided the two degenerate constants (\code{1.0}, \code{0.5}) produced without excerpts.
+
+\paragraph{Equal-budget comparison.}
+Figure~\ref{fig:policy_pareto} compares all $40$ feasible candidates ($8$/family) at $K=32$, $\gamma=20{,}000$. Sweeping constant $\rho\in[0,0.86]$ traces a clean Hit--FBD Pareto frontier, trading $3.0\%$ hit ($52.7\%\to 49.7\%$) for a $35\%$ FBD drop ($0.331\to 0.215$, below overwrite's $0.253$); no LLM rule lies outside it. Across batches, excerpt-conditioned LLM rules average $50.4\%$ hit / $0.267$ FBD versus $49.6\%$ / $0.277$ without excerpts. Under our selection rule (max hit rate, FBD tie-break), the nominal winner is excerpt-conditioned \code{llm\_6} (\code{0.9 if m1+m2<=3 else 0.25}, $52.9\pm 1.8\%$ hit, FBD $0.297$), edging constant \code{const\_0.00} ($\rho=0$, $52.7\pm 1.2\%$, $0.331$) and searched \code{search\_2} ($52.7\pm 1.5\%$, $0.291$) by $0.2$ points---well within sampling noise---with hand-written \code{hw\_late\_rescue} ($51.7\pm 1.8\%$) and no-excerpt \code{llm\_1} ($0.5$, $52.0\pm 2.7\%$) in the same band. Despite producing more motif-aware rules with excerpts, all five families occupy a flat $\sim 1$-point validation band.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig3_policy_pareto.pdf}
+\caption{Equal-budget validation policies (8/family, \code{chr2}, $K=32$, $\gamma=20{,}000$). Constant $\rho\in[0,1]$ (connected blue points) spans the Hit--FBD frontier (reaching FBD $0.215$ at $\rho=0.86$, below overwrite's $0.253$). LLM rules overlap with constant and searched rules.}
+\label{fig:policy_pareto}
+\end{figure}
+
+\subsection{Stage 4: Held-out \code{chr1} test results}
+
+We evaluate the five frozen Stage~3 winners and four baselines on held-out \code{chr1} across three independent denoisers ($3\text{ checkpoints}\times 3\text{ seeds}=9$ runs/method; $100\%$ validity, $100\%$ uniqueness, and $0.000$ memorization throughout). Tables~\ref{tab:main_results} and~\ref{tab:main_results_k16} report full metrics at $K=32$ and $K=16$; Table~\ref{tab:policy_families} tracks validation-to-test transfer across policy families.
+
+\paragraph{Joint-jump mechanism.}
+At $K=32$, every joint-value method beats independent guidance ($50.0\pm 0.9\%$) on all three denoisers ($51.6\%$--$53.2\%$ hit, identical $3.77$ ms/seq, zero \code{Out JS} drift). At $K=16$ ($1.88$ ms/seq), the gain widens to $+4.7$--$4.9\%$ (\code{constant}: $51.4\pm 0.8\%$; \code{LLM+excerpts}: $51.2\pm 0.7\%$, best guided FBD $0.238$; vs.\ independent $46.5\pm 1.1\%$). Hard clamping collapses distributionally across all checkpoints (FBD $2.117\pm 0.354$ at $K=32$, $1.970\pm 0.195$ at $K=16$; diversity $0.7206$). At $K=32$, all joint-jump variants outperform post-generation overwrite on \textbf{FBD across every denoiser} ($0.258$--$0.293$ vs.\ $0.320\pm 0.036$), \code{Span JS} ($0.037$ vs.\ $0.109$), and diversity ($0.7425$ vs.\ $0.7235$); at $K=16$, overwrite retains lower FBD ($0.218$ vs.\ $0.238$) at lower diversity ($0.7235$ vs.\ $0.7429$).
+
+\paragraph{Policy transfer.}
+All five frozen policies beat independent guidance on every run at both budgets, but validation rankings do not persist (Table~\ref{tab:policy_families}). At $K=32$, \code{constant} ($\rho=0$) leads ($53.2\pm 1.5\%$), followed by \code{LLM+excerpts} ($52.6\pm 1.0\%$), \code{search} ($52.5\pm 0.8\%$), \code{hand-written} ($51.8\pm 1.1\%$), and \code{LLM (no excerpts)} ($51.6\pm 0.6\%$)---all within sampling noise. Biological excerpts consistently help within the LLM family ($+1.0\%$ hit, $-0.027$ FBD at $K=32$; $+0.6\%$ hit, $-0.019$ FBD at $K=16$ across all three denoisers), and \code{LLM+excerpts} achieves the best guided FBD at $K=16$ ($0.238$) while matching constant hit rate ($51.2\%$ vs.\ $51.4\%$). Two factors explain the flat policy landscape: optimizing hit rate drives the constant family to $\rho=0$ (pure $Q_B$ with independent clocks), whereas shared timing primarily improves FBD rather than completion; on a single 7-base motif, a scalar constant already nears the ceiling.
+
+\paragraph{Generalization.}
+Figure~\ref{fig:test_gen}(a) confirms consistent $K=32$ and $K=16$ rankings on each checkpoint individually. Figure~\ref{fig:test_gen}(b) and Table~\ref{tab:held_out} (Appendix~\ref{sec:supp}) show that gains transfer to all four held-out placements and spacers ($+2.7\%$ to $+4.2\%$ hit over independent guidance, and lower FBD than overwrite on both shifted placements), with \code{constant} and \code{LLM+excerpts} tied within $0.6$ points everywhere.
+
+\begin{table}[t]
+\caption{Equal-budget policy comparison (8 candidates/family, 40-node AST limit). \textbf{Val} is \code{chr2} validation hit rate (\%) at $K=32$ (\code{base\_seed0}); test columns report held-out \code{chr1} hit rate (\%) and FBD averaged over 3 denoisers $\times$ 3 seeds (selected rules in Section~\ref{sec:stage3} and Appendix~\ref{sec:supp}).}
+\label{tab:policy_families}
+\centering\footnotesize\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\columnwidth}{@{}Yccccc@{}}
+\toprule
+\textbf{Policy family} & \textbf{Val} & \textbf{Hit@32} & \textbf{FBD@32} & \textbf{Hit@16} & \textbf{FBD@16} \\
+\midrule
+Ind.\ guidance ($Q_i$) & 48.0 & 50.0 & 0.249 & 46.5 & 0.243 \\
+\midrule
+Constant ($\rho{=}0$) & 52.7 & \textbf{53.2} & 0.258 & \textbf{51.4} & 0.258 \\
+Hand-written & 51.7 & 51.8 & 0.284 & 50.3 & 0.244 \\
+Simple search & 52.7 & 52.5 & 0.280 & 50.9 & 0.248 \\
+LLM (excerpts) & \textbf{52.9} & 52.6 & 0.266 & 51.2 & \textbf{0.238} \\
+LLM (no excerpts) & 52.0 & 51.6 & 0.293 & 50.6 & 0.257 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[t]
+\caption{Main held-out \code{chr1} test comparison at $K=32$ denoiser calls ($\gamma=20{,}000$, $1{,}024$ samples $\times$ 3 sampling seeds per denoiser). Values report mean $\pm$ std across 3 separately trained denoisers (within-checkpoint sampling stds are $0.8$--$1.4\%$ for hit rate and $0.027$--$0.060$ for FBD). JS columns report 4-mer Jensen--Shannon divergence (bits).}
+\label{tab:main_results}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Yccccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Hit (\%) $\uparrow$} & \textbf{Out JS $\downarrow$} & \textbf{Span JS $\downarrow$} & \textbf{FBD $\downarrow$} & \textbf{K562 $\uparrow$} & \textbf{Div. $\uparrow$} & \textbf{ms/seq $\downarrow$} \\
+\midrule
+Unguided DFM & 0.0 $\pm$ 0.0 & 0.0012 & 0.0047 & 0.683 $\pm$ 0.121 & 0.593 & 0.7497 & 3.72 \\
+Independent motif guidance ($Q_i$) & 50.0 $\pm$ 0.9 & 0.0013 & 0.0350 & 0.249 $\pm$ 0.009 & 0.681 & 0.7429 & 3.77 \\
+Post-generation overwrite & 100.0 $\pm$ 0.0 & 0.0012 & 0.1090 & 0.320 $\pm$ 0.036 & 0.729 & 0.7235 & 3.72 \\
+Hard motif clamp & 100.0 $\pm$ 0.0 & 0.0014 & 0.1139 & 2.117 $\pm$ 0.354 & 0.820 & 0.7206 & 3.70 \\
+Joint jumps, constant rule ($\rho=0$) & 53.2 $\pm$ 1.5 & 0.0013 & 0.0386 & 0.258 $\pm$ 0.006 & 0.683 & 0.7423 & 3.77 \\
+Joint jumps, hand-written rule & 51.8 $\pm$ 1.1 & 0.0013 & 0.0364 & 0.284 $\pm$ 0.027 & 0.685 & 0.7427 & 3.78 \\
+Joint jumps, simple searched rule & 52.5 $\pm$ 0.8 & 0.0013 & 0.0374 & 0.280 $\pm$ 0.036 & 0.688 & 0.7425 & 3.78 \\
+Joint jumps, LLM rule (with excerpts) & 52.6 $\pm$ 1.0 & 0.0013 & 0.0372 & 0.266 $\pm$ 0.024 & 0.684 & 0.7425 & 3.77 \\
+Joint jumps, LLM rule (no excerpts) & 51.6 $\pm$ 0.6 & 0.0013 & 0.0365 & 0.293 $\pm$ 0.030 & 0.689 & 0.7427 & 3.77 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Held-out \code{chr1} test comparison at the coarser budget $K=16$ ($\gamma=20{,}000$, $1{,}024$ samples $\times$ 3 sampling seeds per denoiser, mean $\pm$ std across 3 separately trained denoisers).}
+\label{tab:main_results_k16}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Yccccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Hit (\%) $\uparrow$} & \textbf{Out JS $\downarrow$} & \textbf{Span JS $\downarrow$} & \textbf{FBD $\downarrow$} & \textbf{K562 $\uparrow$} & \textbf{Div. $\uparrow$} & \textbf{ms/seq $\downarrow$} \\
+\midrule
+Unguided DFM & 0.0 $\pm$ 0.0 & 0.0019 & 0.0056 & 0.850 $\pm$ 0.135 & 0.588 & 0.7497 & 1.83 \\
+Independent motif guidance ($Q_i$) & 46.5 $\pm$ 1.1 & 0.0018 & 0.0325 & 0.243 $\pm$ 0.055 & 0.661 & 0.7435 & 1.88 \\
+Post-generation overwrite & 100.0 $\pm$ 0.0 & 0.0019 & 0.1103 & 0.218 $\pm$ 0.030 & 0.730 & 0.7235 & 1.83 \\
+Hard motif clamp & 100.0 $\pm$ 0.0 & 0.0017 & 0.1124 & 1.970 $\pm$ 0.195 & 0.820 & 0.7205 & 1.85 \\
+Joint jumps, constant rule ($\rho=0$) & 51.4 $\pm$ 0.8 & 0.0018 & 0.0373 & 0.258 $\pm$ 0.053 & 0.666 & 0.7428 & 1.88 \\
+Joint jumps, hand-written rule & 50.3 $\pm$ 0.9 & 0.0018 & 0.0356 & 0.244 $\pm$ 0.031 & 0.671 & 0.7431 & 1.88 \\
+Joint jumps, simple searched rule & 50.9 $\pm$ 0.8 & 0.0018 & 0.0365 & 0.248 $\pm$ 0.047 & 0.673 & 0.7431 & 1.88 \\
+Joint jumps, LLM rule (with excerpts) & 51.2 $\pm$ 0.7 & 0.0018 & 0.0367 & 0.238 $\pm$ 0.040 & 0.671 & 0.7429 & 1.88 \\
+Joint jumps, LLM rule (no excerpts) & 50.6 $\pm$ 0.9 & 0.0018 & 0.0366 & 0.257 $\pm$ 0.036 & 0.673 & 0.7431 & 1.88 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig4_test_generalization.pdf}
+\caption{Held-out \code{chr1} test generalization. (a) Multi-denoiser confirmation across three separately trained checkpoints (black dots) at $K=16$ and $K=32$. (b) Held-out placements and spacer lengths (\code{base\_seed0}, $K=32$).}
+\label{fig:test_gen}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion and Limitations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\paragraph{Mechanism vs.\ policy synthesis.}
+Our experiments cleanly isolate what drives performance. The analytical joint-jump formulation ($Q_B$ plus marginal-preserving shared reveals) yields consistent hit-rate gains over matched-marginal independent guidance at coarse budgets ($+3.2\%$ at $K=32$, $+4.9\%$ at $K=16$) and on all four held-out geometries with zero extra denoiser calls, avoids hard clamping's FBD collapse ($2.12\to 0.26$), and beats post-generation overwriting on FBD, \code{Span JS}, and diversity at $K=32$. By contrast, under equal 8-candidate budgets on this 7-base motif, one-shot GPT-6.2 rules (\code{LLM+excerpts}: $52.6\%$) did \emph{not} beat constant ($53.2\%$) or simple random-searched ($52.5\%$) rules, although supplying biological excerpts consistently edged out no-excerpt LLM rules ($+1.0\%$ hit rate and $-0.027$ FBD at $K=32$). Notably, maximizing pure hit rate selected $\rho=0$ (pure $Q_B$) for the constant winner, whereas higher $\rho$ (e.g., $\rho=0.86$, validation FBD $0.215$) trades $2$--$3\%$ hit rate for stronger biological fidelity by delaying motif commitment (mean first mismatch moves from step $5.3\to 6.6$--$8.4$).
+
+\paragraph{Limitations and future work.}
+First, irreversible early mismatches remain the dominant failure mode ($\sim 48\%$ of trajectories at $\gamma=20{,}000$); pairing joint jumps with remasking/corrector steps is a natural extension. Second, \code{Span JS} partially reflects motif prevalence ($100\%$ in overwrite vs.\ $\sim 52\%$ in guided DFM), and our FBD embedder is a 4-cell-line DHS CNN rather than a wet-lab assay or large pretrained chromatin oracle; evaluating hit-only \code{Span JS} and external accessibility predictors would further strengthen functional claims. Third, testing richer multi-motif grammars (3+ motifs or variable spacers), iterative validation feedback, and additional frontier LLMs (e.g., Claude, Gemini) would test whether LLM policy synthesis provides stronger gains when a scalar constant $\rho$ is insufficient. Finally, held-out placements were evaluated on one denoiser seed (\code{base\_seed0}) rather than all three.
+
+% Bibliography embedded so this paper can be delivered as one .tex file.
+\begin{thebibliography}{8}
+\bibitem[Gat et~al.(2024)]{gat2024dfm}
+Gat, I., Remez, T., Shaul, N., Kreuk, F., Chen, R.~T.~Q., Synnaeve, G., Adi, Y., and Lipman, Y.
+\newblock Discrete Flow Matching.
+\newblock \emph{Advances in Neural Information Processing Systems 37}, 2024.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/f0d629a734b56a642701bba7bc8bb3ed-Abstract-Conference.html}.
+
+\bibitem[Sahoo et~al.(2024)]{sahoo2024mdlm}
+Sahoo, S.~S., Arriola, M., Schiff, Y., Gokaslan, A., Marroquin, E., Chiu, J.~T., Rush, A., and Kuleshov, V.
+\newblock Simple and Effective Masked Diffusion Language Models.
+\newblock \emph{Advances in Neural Information Processing Systems 37}, 2024.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb0b13cc515724ab8015bc978fdde0ad-Abstract-Conference.html}.
+
+\bibitem[Stark et~al.(2024)]{stark2024dirichlet}
+Stark, H., Jing, B., Wang, C., Corso, G., Berger, B., Barzilay, R., and Jaakkola, T.
+\newblock Dirichlet Flow Matching with Applications to DNA Sequence Design.
+\newblock \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235:46495--46513, 2024.
+\newblock \url{https://proceedings.mlr.press/v235/stark24b.html}.
+
+\bibitem[Nisonoff et~al.(2025)]{nisonoff2025guidance}
+Nisonoff, H., Xiong, J., Allenspach, S., and Listgarten, J.
+\newblock Unlocking Guidance for Discrete State-Space Diffusion and Flow Models.
+\newblock \emph{International Conference on Learning Representations}, 2025.
+\newblock \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/597254dc45be8c166d3ccf0ba2d56325-Abstract-Conference.html}.
+
+\bibitem[Liu et~al.(2025)]{liu2025copula}
+Liu, A., Broadrick, O., Niepert, M., and Van den Broeck, G.
+\newblock Discrete Copula Diffusion.
+\newblock \emph{International Conference on Learning Representations}, 2025.
+\newblock \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/dd1fef536655685898a6602bfbf16857-Abstract-Conference.html}.
+
+\bibitem[Chen et~al.(2025)]{chen2025mog}
+Chen, T., Zhang, Y., Tang, S., and Chatterjee, P.
+\newblock Multi-Objective-Guided Discrete Flow Matching for Controllable Biological Sequence Design.
+\newblock \emph{arXiv manuscript}, arXiv:2505.07086v2, May 2025. Version consulted for method and architecture details.
+\newblock \url{https://arxiv.org/abs/2505.07086v2}.
+
+\bibitem[DaSilva et~al.(2026)]{dasilva2026dnadiffusion}
+DaSilva, L.~F., Senan, S., Kribelbauer-Swietek, J.~F., et~al.
+\newblock Designing synthetic regulatory elements using the generative AI framework DNA-Diffusion.
+\newblock \emph{Nature Genetics}, 58:180--194, 2026. Published online December 23, 2025.
+\newblock \url{https://doi.org/10.1038/s41588-025-02441-6}.
+
+\bibitem[Kassouf et~al.(2010)]{kassouf2010tal1}
+Kassouf, M.~T., Hughes, J.~R., Taylor, S., McGowan, S.~J., Soneji, S., Green, A.~L., Vyas, P., and Porcher, C.
+\newblock Genome-wide identification of TAL1's functional targets: Insights into its mechanisms of action in primary erythroid cells.
+\newblock \emph{Genome Research}, 20(8):1064--1083, 2010.
+\newblock \url{https://doi.org/10.1101/gr.104935.110}.
+
+
+\bibitem[Bansal and Sanghavi(2026)]{bansal2026joint}
+Bansal, P., and Sanghavi, S.
+\newblock Enabling Approximate Joint Sampling in Diffusion LMs.
+\newblock \emph{Advances in Neural Information Processing Systems 39}, 2026.
+\newblock \url{https://arxiv.org/abs/2509.22738}.
+\end{thebibliography}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\raggedbottom
+\section{Appendix: Reproducibility Details}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Dataset and Configuration Record}
+\label{sec:repro}
+
+We use the \href{https://github.com/pinellolab/DNA-Diffusion/blob/fdc760716a06b20b51b5a8730601863784d3eadd/data/K562_hESCT0_HepG2_GM12878_12k_sequences_per_group.txt}{processed DNA-Diffusion sequence table} (SHA-256 \code{ba1063a9a3d0...}, $47{,}872$ rows total) and chromosome split (\code{chr1} test, \code{chr2} val) from its released \href{https://github.com/pinellolab/DNA-Diffusion/blob/main/src/dnadiffusion/data/dataloader.py}{data loader}. Filtering to \code{K562\_ENCLB843GMH} yields $11{,}968$ valid 200-bp A/C/G/T sequences ($0$ invalid, $0$ duplicates/reverse complements): $9{,}769$ train, $878$ val, $1{,}321$ test.
+
+\textbf{Training and evaluation configuration:} Adapted MOG-DFM \code{CNNModel} (5-token input embedding, $\text{embed\_dim}=\text{hidden\_dim}=256$, kernel 9, dilations $(1,1,4,16,64)$, centered 4-base logits); AdamW ($\text{lr}=3\times 10^{-4}$, weight decay $0.01$, cosine schedule with $10\%$ warmup, grad clip $1.0$, batch size 256, 200 epochs, \code{bf16-mixed}) on one NVIDIA L4 GPU (Python 3.13.16, PyTorch 2.14.1+cu130, PyTorch Lightning 2.6.6). Best \code{chr2} validation masked cross-entropy: \code{base\_seed0} $=1.3068$ ($512.6$ s), \code{base\_seed1} $=1.3064$ ($514.2$ s), \code{base\_seed2} $=1.3083$ ($514.3$ s). Primary $k$-mer statistic uses $k=4$; guidance sweep grid $\gamma\in\{10,50,200,1000,5000,20000,50000,100000,250000\}$; frozen $\gamma=20{,}000$; step budgets $K\in\{32,16\}$; validation tolerances $\Delta\text{Out JS}\le 0.005$, $\Delta\text{Div}\le 0.02$; policy budget $8$ candidates/family, max $40$ AST nodes; sampling seeds $\{0,1,2\}$.
+
+\subsection{Additional Proofs and Correctness Checks}
+\label{sec:proofs}
+
+\paragraph{Rate-ratio baseline.}
+At a fixed sampler state, write $H(x)=\E_{P_B}[1+\gamma\1_E]=1+\gamma r$. For a candidate single-site reveal $x^{i\to a}$, evaluate $H(x^{i\to a})$ by clamping $b_i=a$ with the other base predictions frozen. Marginalizing Equation~\eqref{eq:tilt} gives $Q_i(a)=p_i(a)H(x^{i\to a})/H(x)$. Hence the independent baseline uses the same per-site categorical law as the solo branch of the joint method at the same state. This frozen-prediction identity is not a proof that $H$ equals the exact future terminal reward expectation or that the sampler is an exact Doob transform.
+
+\paragraph{Effect of a joint draw and continuous-time telescoping.}
+For a feasible partial motif, let $a_i=p_i(b_i^\star)$. A joint draw completes the pattern with probability $w+(1-w)\prod_{i\in B}a_i$, while independent draws from its marginals complete it with probability $\prod_{i\in B}[w+(1-w)a_i]$. The joint probability is at least as large, since
+\[
+\begin{aligned}
+&w+(1-w)ab\\
+&\qquad - [w+(1-w)a][w+(1-w)b]\\
+&=w(1-w)(1-a)(1-b)\geq 0
+\end{aligned}
+\]
+for $a,b,w\in[0,1]$ and the inequality can be applied inductively. This comparison applies to one draw from the same partial state. Notably, on a static denoiser in the continuous-time limit ($K\to\infty$, sites unmasking sequentially), the sequential marginals $Q^{(m)}(b_m^\star)=a_m(1+\gamma r_{m-1})/(1+\gamma r_m)$ telescope to $r_M(1+\gamma)/(1+\gamma r_M)=w_M+(1-w_M)r_M$; empirical gains therefore arise from finite-step multi-site collisions ($K=16,32$) and context-dependent denoiser updates.
+
+\paragraph{Implementation checks.}
+All 62 automated \code{pytest} checks pass, enumerating all four timing/value kernels for $|B|\in\{2,3\}$ (normalization, rates, and base marginals), verifying 20,000-sample Monte Carlo agreement with the exact kernel, confirming overwrite invariance outside the motif span, testing $|B|=1$ ($\rho=0$ rate preservation), $\rho\in\{0,1\}$, $\gamma=0$, irreversible mismatches ($r=w=0$), and the final step ($d_{K-1}=1$), empirically verifying mask survival against $1-t_k$, and asserting length-200 nucleotide-only outputs and sandboxed policy AST safety.
+
+\subsection{Reproducibility Records}
+
+All data split manifests, run configurations, package versions, seeds, validation/test JSON logs, offline LLM prompts and candidate JSONs, figure-generation scripts, and a token-free reproduction notebook are included in the code repository alongside the 62-test verification suite.
+
+\subsection{Supplemental Experiments and Candidate Policies}
+\label{sec:supp}
+
+Table~\ref{tab:held_out} summarizes held-out motif placement and spacer results on \code{chr1} (\code{base\_seed0}, $K=32$). At fine step budget $K=128, \gamma=5{,}000$ on \code{chr2} validation, \code{ind\_qi} ($22.3\%$, FBD $0.421$), \code{ind\_qb} ($22.6\%$, FBD $0.421$), and \code{shared\_qb} ($22.1\%$, FBD $0.502$) confirm near-telescoping hit rates while \code{shared\_qi} collapses to $0.7\%$ (FBD $0.897$). Across all 9 test runs at $K=32$, shared policies fired on $48.2\%$--$64.1\%$ of sequences and delayed mean first mismatch from step $5.4$ (\code{ind\_qi}) to $6.6$--$8.4$.
+
+\begin{table}[t]
+\caption{Held-out motif placements and spacers on \code{chr1} test (\code{base\_seed0}, $K=32$, $\gamma=20{,}000$, 1,024 samples $\times$ 3 seeds; FBD in parentheses).}
+\label{tab:held_out}
+\centering\small\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\columnwidth}{@{}Yccccc@{}}
+\toprule
+\textbf{Held-out motif} & \textbf{Ind.\ $Q_i$} & \textbf{Const} & \textbf{LLM+ex} & \textbf{OW FBD} & \textbf{Clamp FBD} \\
+\midrule
+\code{CTG\_9\_GATA@40} & 48.6\% (0.215) & 51.9\% (0.225) & 52.0\% (0.257) & 0.304 & 1.485 \\
+\code{CTG\_9\_GATA@144} & 48.3\% (0.223) & 52.4\% (0.216) & 52.1\% (0.223) & 0.313 & 1.189 \\
+\code{CTG\_6\_GATA@93} & 47.8\% (0.256) & 51.3\% (0.218) & 51.2\% (0.267) & 0.151 & 0.676 \\
+\code{CTG\_12\_GATA@90} & 48.1\% (0.280) & 50.2\% (0.279) & 50.8\% (0.273) & 0.147 & 0.519 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Offline LLM candidate policies (GPT-6.2 high thinking, fresh temporary chats, personalization off; 8/8 valid each; validation hit rate and FBD shown).}
+\emph{With biological excerpts:}
+\code{llm\_0}: \code{0.8 if r>0 and m1+m2>=2 else 0} ($50.4\%$, $0.223$);
+\code{llm\_1}: \code{clip((t-0.15)/0.5,0,1)} ($51.8\%$, $0.302$);
+\code{llm\_2}: \code{0.05+0.95*(1-t)**2} ($49.8\%$, $0.287$);
+\code{llm\_3}: \code{0.15+0.85*exp(-((t-0.55)/0.24)**2)} ($49.2\%$, $0.258$);
+\code{llm\_4}: \code{0.95 if m1>0 and m2>0 else 0.15} ($48.8\%$, $0.238$);
+\code{llm\_5}: \code{min(0.95,0.12+0.12*(m1+m2))} ($48.8\%$, $0.244$);
+\code{llm\_6} (winner): \code{0.9 if m1+m2<=3 else 0.25} ($52.9\%$, $0.297$);
+\code{llm\_7}: \code{clip(0.15+0.65*t+0.3*min(m1/3,m2/4),0,1)} ($51.6\%$, $0.286$).
+
+\emph{Without biological excerpts:}
+\code{llm\_0}: \code{1.0} ($48.2\%$, $0.263$);
+\code{llm\_1} (winner): \code{0.5} ($52.0\%$, $0.310$);
+\code{llm\_2}: \code{(1-t)**2} ($49.5\%$, $0.287$);
+\code{llm\_3}: \code{t**2} ($51.8\%$, $0.306$);
+\code{llm\_4}: \code{4*t*(1-t)} ($49.8\%$, $0.300$);
+\code{llm\_5}: \code{clip((m1+m2-1)/6,0,1)} ($48.2\%$, $0.263$);
+\code{llm\_6}: \code{0.9 if m1>0 and m2>0 else 0.1} ($49.4\%$, $0.227$);
+\code{llm\_7}: \code{0.15+0.85/(1+abs(r))} ($48.2\%$, $0.263$).
+
+\end{document}

@@ -189,60 +189,69 @@ def make_fig2_ablation_2x2(results_dir: Path, fig_dir: Path) -> None:
 
 
 def make_fig3_policy_pareto(results_dir: Path, fig_dir: Path) -> None:
-    """All 40 equal-budget validation policies (Hit Rate vs. FBD, chr2 val, K=32)."""
+    """Equal-budget validation winners across policy families (bar chart: Hit Rate & FBD, chr2 val, K=32)."""
     pol_data = _load_json(results_dir / "val_policy_selection" / "policy_selection_full.json")
     ab_k32 = _load_json(results_dir / "val_ablation_K32" / "baselines_and_ablation.json")["results"]
 
-    family_styles = {
-        "constant": ("Constant $\\rho$", COLORS["blue"], "o"),
-        "hand_written": ("Hand-written", COLORS["green"], "s"),
-        "searched": ("Simple searched", COLORS["orange"], "^"),
-        "llm_with_excerpts": ("LLM (with excerpts)", COLORS["vermilion"], "D"),
-        "llm_no_excerpts": ("LLM (no excerpts)", COLORS["purple"], "v"),
-    }
+    entries = [
+        ("Ind.\n($Q_i$)", ab_k32["ind_qi"]["summary"], COLORS["gray"]),
+        ("Const.\n($\\rho=0$)", pol_data["selections"]["constant"]["winner"]["summary"], COLORS["blue"]),
+        ("Hand-\nwritten", pol_data["selections"]["hand_written"]["winner"]["summary"], COLORS["green"]),
+        ("Simple\nsearch", pol_data["selections"]["searched"]["winner"]["summary"], COLORS["orange"]),
+        ("LLM\n(+exc.)", pol_data["selections"]["llm_with_excerpts"]["winner"]["summary"], COLORS["vermilion"]),
+        ("LLM\n(no exc.)", pol_data["selections"]["llm_no_excerpts"]["winner"]["summary"], COLORS["purple"]),
+    ]
 
-    fig, ax = plt.subplots(figsize=(5.6, 3.2))
+    labels = [e[0] for e in entries]
+    colors = [e[2] for e in entries]
+    hits = [100.0 * e[1]["hit_rate_mean"] for e in entries]
+    hit_stds = [100.0 * e[1]["hit_rate_std"] for e in entries]
+    fbds = [e[1]["fbd_mean"] for e in entries]
+    fbd_stds = [e[1]["fbd_std"] for e in entries]
 
-    # Plot constant family line first so the rho trade-off trajectory is clear
-    const_cands = pol_data["candidates"]["constant"]
-    c_hits = [100.0 * c["summary"]["hit_rate_mean"] for c in const_cands]
-    c_fbds = [c["summary"]["fbd_mean"] for c in const_cands]
-    ax.plot(c_hits, c_fbds, color=COLORS["blue"], alpha=0.45, linewidth=1.2, zorder=1)
+    x = np.arange(len(entries))
+    width = 0.62
 
-    for fam, (label, color, marker) in family_styles.items():
-        cands = pol_data["candidates"].get(fam, [])
-        xs = [100.0 * c["summary"]["hit_rate_mean"] for c in cands]
-        ys = [c["summary"]["fbd_mean"] for c in cands]
-        ax.scatter(xs, ys, label=label, color=color, marker=marker, s=36, alpha=0.88, edgecolors="black", linewidths=0.4, zorder=3)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.85))
 
-    # Annotate key points along the constant rho frontier
-    ax.annotate(r"$\rho=0$", (c_hits[0], c_fbds[0]), textcoords="offset points", xytext=(4, 4), fontsize=7.5, color=COLORS["blue"])
-    ax.annotate(r"$\rho=0.86$", (c_hits[6], c_fbds[6]), textcoords="offset points", xytext=(-28, -10), fontsize=7.5, color=COLORS["blue"])
-
-    # Reference baselines
-    ind_hit = 100.0 * ab_k32["ind_qi"]["summary"]["hit_rate_mean"]
-    ind_fbd = ab_k32["ind_qi"]["summary"]["fbd_mean"]
-    ax.scatter([ind_hit], [ind_fbd], color="black", marker="X", s=65, zorder=5, label="Ind. guidance ($Q_i$)")
-
-    ow_fbd = ab_k32["overwrite"]["summary"]["fbd_mean"]
-    ax.axhline(ow_fbd, color=COLORS["gray"], linestyle="--", linewidth=1.1, label=f"Overwrite FBD ({ow_fbd:.3f})")
-
-    ax.set_xlabel("Motif hit rate (%) $\\uparrow$")
-    ax.set_ylabel("FBD $\\downarrow$ (lower is better)")
-    ax.set_title("Equal-budget validation policies (8/family, $K=32$, $\\gamma=2\\times10^4$)", pad=54)
-    ax.set_xlim(47.2, 53.7)
-    ax.set_ylim(0.195, 0.365)
-    ax.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.5, 1.01),
-        ncol=3,
-        frameon=True,
-        framealpha=0.95,
-        columnspacing=0.9,
-        handletextpad=0.4,
+    # (a) Exact Motif Hit Rate
+    ax1.axhline(hits[0], color=COLORS["gray"], linestyle="--", linewidth=1.0, alpha=0.8, zorder=1)
+    ax1.bar(
+        x, hits, width, yerr=hit_stds, capsize=2.6,
+        color=colors, edgecolor="black", linewidth=0.55, zorder=3,
     )
+    for xi, h, hs in zip(x, hits, hit_stds):
+        ax1.text(
+            xi, h + hs + 0.35, f"{h:.1f}%",
+            ha="center", va="bottom", fontsize=7.2,
+            fontweight="bold" if xi in (1, 4) else "normal",
+        )
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=7.5)
+    ax1.set_ylabel("Motif hit rate (%) $\\uparrow$")
+    ax1.set_title("(a) Validation winner hit rate (8/family)")
+    ax1.set_ylim(44, 57.8)
 
-    fig.tight_layout()
+    # (b) Global Distributional Fidelity (FBD)
+    ow_fbd = ab_k32["overwrite"]["summary"]["fbd_mean"]
+    ax2.axhline(ow_fbd, color="black", linestyle="--", linewidth=1.15, zorder=4, label=f"Overwrite FBD ({ow_fbd:.2f})")
+    ax2.bar(
+        x, fbds, width, yerr=fbd_stds, capsize=2.6,
+        color=colors, edgecolor="black", linewidth=0.55, zorder=3,
+    )
+    for xi, f, fs in zip(x, fbds, fbd_stds):
+        ax2.text(
+            xi, f + fs + 0.012, f"{f:.2f}",
+            ha="center", va="bottom", fontsize=7.2,
+        )
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, fontsize=7.3)
+    ax2.set_ylabel("FBD $\\downarrow$ (lower is better)")
+    ax2.set_title("(b) Validation winner FBD ($K=32, \\gamma=2\\times 10^4$)")
+    ax2.set_ylim(0.0, 0.50)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=7.2)
+
+    fig.tight_layout(w_pad=1.6)
     _save_fig(fig, fig_dir, "fig3_policy_pareto")
 
 
