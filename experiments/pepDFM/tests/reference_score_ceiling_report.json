@@ -1,0 +1,492 @@
+{
+  "scope": "Aggregate likelihood scores of observed reference pairs",
+  "inputs_sha256": {
+    "MOG-DFM/ckpt/peptide/cnn_epoch200_lr0.0001_embed512_hidden256_loss3.1051.ckpt": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+    "MOG-DFM/models/peptide_models.py": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685",
+    "tests/matched_reference_report.json": "bc521125e9eda3c2e649c35b1c188281254d71c539135a660c69ea95c08b7a46",
+    "tests/matched_reference_context.py": "a81e753ffc071b36094c982d836f666c674189c89d742281129bcd78fd4a93c6",
+    "tests/check_reference_background.py": "64c95a54c3681f9cb0dea9715c6a42425c9370915529b78289b42d0117d1509b",
+    "tests/check_reference_calibration.py": "078e05256a6054fc373c2cf7673fe1990c2b34b19751275a40908f374f98ac04",
+    "tests/evaluate_reference_pairs.py": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+  },
+  "runner_sha256": "08072f7649b05a3c1bc1f3b36874d1883e5dd709a23553e23b6f2cf768bb77ae",
+  "validation_peptides": 1549,
+  "holdout_peptides": 1535,
+  "validation_seed": 8860,
+  "matched_seeds": [
+    8861,
+    8862
+  ],
+  "confirmation_seeds": [
+    8871,
+    8872
+  ],
+  "configuration": {
+    "temperatures": [
+      0.7,
+      0.85,
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "statistic_weights": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "model_weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "bank_weights": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "bank_scales": [
+      0.35,
+      0.7,
+      1.0
+    ]
+  },
+  "validation_settings": {
+    "0.35": {
+      "position_weight": 1.0,
+      "composition_weight": 0.5,
+      "temperature": 1.2,
+      "checkpoint_weight": 0.5,
+      "bank_scale": 0.35,
+      "bank_weight": 0.0,
+      "validation_nll": 5.649394138276533,
+      "without_bank": {
+        "temperature": 1.2,
+        "checkpoint_weight": 0.5,
+        "validation_nll": 5.649394138276533
+      }
+    },
+    "0.6": {
+      "position_weight": 1.0,
+      "composition_weight": 0.5,
+      "temperature": 1.0,
+      "checkpoint_weight": 0.5,
+      "bank_scale": 0.35,
+      "bank_weight": 0.0,
+      "validation_nll": 5.6259751474932225,
+      "without_bank": {
+        "temperature": 1.0,
+        "checkpoint_weight": 0.5,
+        "validation_nll": 5.6259751474932225
+      }
+    },
+    "0.85": {
+      "position_weight": 1.0,
+      "composition_weight": 0.5,
+      "temperature": 1.0,
+      "checkpoint_weight": 0.5,
+      "bank_scale": 0.35,
+      "bank_weight": 0.0,
+      "validation_nll": 5.597627813487538,
+      "without_bank": {
+        "temperature": 1.0,
+        "checkpoint_weight": 0.5,
+        "validation_nll": 5.597627813487538
+      }
+    }
+  },
+  "validation_scores": {
+    "previous": {
+      "pair_nll": 5.795973797324759,
+      "gain_vs_previous": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "gain_vs_known_support": -0.09032072435835801,
+      "paired_ci95_vs_known_support": [
+        -0.09121552458226345,
+        -0.08943857772642337
+      ]
+    },
+    "same_score_with_known_support": {
+      "pair_nll": 5.705653072966402,
+      "gain_vs_previous": 0.09032072435835801,
+      "paired_ci95": [
+        0.08943857772642337,
+        0.09121552458226345
+      ],
+      "gain_vs_known_support": 0.0,
+      "paired_ci95_vs_known_support": [
+        0.0,
+        0.0
+      ]
+    },
+    "calibrated_reference_score": {
+      "pair_nll": 5.624332366419098,
+      "gain_vs_previous": 0.17164143090566167,
+      "paired_ci95": [
+        0.15688132047004383,
+        0.18709416671375217
+      ],
+      "gain_vs_known_support": 0.08132070654730365,
+      "paired_ci95_vs_known_support": [
+        0.06665534151883455,
+        0.0968679675037364
+      ]
+    },
+    "calibrated_reference_score_with_bank": {
+      "pair_nll": 5.624332366419098,
+      "gain_vs_previous": 0.17164143090566167,
+      "paired_ci95": [
+        0.15688132047004383,
+        0.18709416671375217
+      ],
+      "gain_vs_known_support": 0.08132070654730365,
+      "paired_ci95_vs_known_support": [
+        0.06665534151883455,
+        0.0968679675037364
+      ]
+    }
+  },
+  "scores": {
+    "matched": {
+      "previous": {
+        "pair_nll": 5.7933909714851195,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.0903844711649002,
+        "paired_ci95_vs_known_support": [
+          -0.09098090518743386,
+          -0.08976750044397985
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.703006500320219,
+        "gain_vs_previous": 0.0903844711649002,
+        "paired_ci95": [
+          0.08976750044397985,
+          0.09098090518743386
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.621846762024391,
+        "gain_vs_previous": 0.17154420946072826,
+        "paired_ci95": [
+          0.16105241477292428,
+          0.18196195111818173
+        ],
+        "gain_vs_known_support": 0.08115973829582808,
+        "paired_ci95_vs_known_support": [
+          0.07078005454535029,
+          0.09182731756749209
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.621846762024391,
+        "gain_vs_previous": 0.17154420946072826,
+        "paired_ci95": [
+          0.16105241477292428,
+          0.18196195111818173
+        ],
+        "gain_vs_known_support": 0.08115973829582808,
+        "paired_ci95_vs_known_support": [
+          0.07078005454535029,
+          0.09182731756749209
+        ]
+      }
+    },
+    "confirmation": {
+      "previous": {
+        "pair_nll": 5.794721981350951,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.09110181622472237,
+        "paired_ci95_vs_known_support": [
+          -0.09173768119908235,
+          -0.0904745306645898
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.703620165126228,
+        "gain_vs_previous": 0.09110181622472237,
+        "paired_ci95": [
+          0.0904745306645898,
+          0.09173768119908235
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.615778778912386,
+        "gain_vs_previous": 0.17894320243856432,
+        "paired_ci95": [
+          0.1666285270896814,
+          0.19090095953248007
+        ],
+        "gain_vs_known_support": 0.08784138621384194,
+        "paired_ci95_vs_known_support": [
+          0.07554142735110564,
+          0.0996002406570709
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.615778778912386,
+        "gain_vs_previous": 0.17894320243856432,
+        "paired_ci95": [
+          0.1666285270896814,
+          0.19090095953248007
+        ],
+        "gain_vs_known_support": 0.08784138621384194,
+        "paired_ci95_vs_known_support": [
+          0.07554142735110564,
+          0.0996002406570709
+        ]
+      }
+    }
+  },
+  "by_seed": {
+    "8861": {
+      "previous": {
+        "pair_nll": 5.796069967852196,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.09035163003043051,
+        "paired_ci95_vs_known_support": [
+          -0.09120813281060101,
+          -0.08945096933728904
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.705718337821765,
+        "gain_vs_previous": 0.09035163003043051,
+        "paired_ci95": [
+          0.08945096933728904,
+          0.09120813281060101
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.62564782375665,
+        "gain_vs_previous": 0.17042214409554576,
+        "paired_ci95": [
+          0.1553736372912605,
+          0.1856935844953407
+        ],
+        "gain_vs_known_support": 0.08007051406511521,
+        "paired_ci95_vs_known_support": [
+          0.06500844561936947,
+          0.09545051089408933
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.62564782375665,
+        "gain_vs_previous": 0.17042214409554576,
+        "paired_ci95": [
+          0.1553736372912605,
+          0.1856935844953407
+        ],
+        "gain_vs_known_support": 0.08007051406511521,
+        "paired_ci95_vs_known_support": [
+          0.06500844561936947,
+          0.09545051089408933
+        ]
+      }
+    },
+    "8862": {
+      "previous": {
+        "pair_nll": 5.790711975118043,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.09041731229936988,
+        "paired_ci95_vs_known_support": [
+          -0.09129585347968942,
+          -0.0895359641313018
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.700294662818673,
+        "gain_vs_previous": 0.09041731229936988,
+        "paired_ci95": [
+          0.0895359641313018,
+          0.09129585347968942
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.618045700292132,
+        "gain_vs_previous": 0.1726662748259108,
+        "paired_ci95": [
+          0.15887639429312428,
+          0.1868678644023744
+        ],
+        "gain_vs_known_support": 0.0822489625265409,
+        "paired_ci95_vs_known_support": [
+          0.06836948958318578,
+          0.09644859138562331
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.618045700292132,
+        "gain_vs_previous": 0.1726662748259108,
+        "paired_ci95": [
+          0.15887639429312428,
+          0.1868678644023744
+        ],
+        "gain_vs_known_support": 0.0822489625265409,
+        "paired_ci95_vs_known_support": [
+          0.06836948958318578,
+          0.09644859138562331
+        ]
+      }
+    },
+    "8871": {
+      "previous": {
+        "pair_nll": 5.791052736559977,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.09108583456044449,
+        "paired_ci95_vs_known_support": [
+          -0.09197727404856111,
+          -0.09025953034480684
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.699966901999532,
+        "gain_vs_previous": 0.09108583456044449,
+        "paired_ci95": [
+          0.09025953034480684,
+          0.09197727404856111
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.605277408246646,
+        "gain_vs_previous": 0.18577532831333005,
+        "paired_ci95": [
+          0.16940471255755887,
+          0.2012568679844068
+        ],
+        "gain_vs_known_support": 0.09468949375288557,
+        "paired_ci95_vs_known_support": [
+          0.07849610859111911,
+          0.1102015985329631
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.605277408246646,
+        "gain_vs_previous": 0.18577532831333005,
+        "paired_ci95": [
+          0.16940471255755887,
+          0.2012568679844068
+        ],
+        "gain_vs_known_support": 0.09468949375288557,
+        "paired_ci95_vs_known_support": [
+          0.07849610859111911,
+          0.1102015985329631
+        ]
+      }
+    },
+    "8872": {
+      "previous": {
+        "pair_nll": 5.798391226141925,
+        "gain_vs_previous": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "gain_vs_known_support": -0.09111779788900025,
+        "paired_ci95_vs_known_support": [
+          -0.09196662235272308,
+          -0.09022658098350635
+        ]
+      },
+      "same_score_with_known_support": {
+        "pair_nll": 5.7072734282529245,
+        "gain_vs_previous": 0.09111779788900025,
+        "paired_ci95": [
+          0.09022658098350635,
+          0.09196662235272308
+        ],
+        "gain_vs_known_support": 0.0,
+        "paired_ci95_vs_known_support": [
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_reference_score": {
+        "pair_nll": 5.626280149578125,
+        "gain_vs_previous": 0.17211107656379857,
+        "paired_ci95": [
+          0.1560523616807097,
+          0.1881985295669412
+        ],
+        "gain_vs_known_support": 0.08099327867479834,
+        "paired_ci95_vs_known_support": [
+          0.06512363679141396,
+          0.09712189883079765
+        ]
+      },
+      "calibrated_reference_score_with_bank": {
+        "pair_nll": 5.626280149578125,
+        "gain_vs_previous": 0.17211107656379857,
+        "paired_ci95": [
+          0.1560523616807097,
+          0.1881985295669412
+        ],
+        "gain_vs_known_support": 0.08099327867479834,
+        "paired_ci95_vs_known_support": [
+          0.06512363679141396,
+          0.09712189883079765
+        ]
+      }
+    }
+  }
+}

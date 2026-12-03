@@ -1,0 +1,2060 @@
+{
+  "scope": "Budget-matched conditional reveal and repair for the synthetic six-bit sampler",
+  "configuration": {
+    "budgets": [
+      2,
+      4,
+      8
+    ],
+    "validation_seed": 106001,
+    "validation_per_family": 48,
+    "repair_budget": "One final conditional refresh replaces one reveal update",
+    "plans": [
+      "bernoulli_independent",
+      "balanced_independent",
+      "greedy_dependency",
+      "lookahead_dependency",
+      "one_pair_repair",
+      "one_triple_repair",
+      "exact_joint"
+    ]
+  },
+  "runner_sha256": "26474f5b8a88054d1a230e1aa43bfba70cee13fe6cc9b2fdb20f6a262e571c4e",
+  "calibration_report_sha256": "1b3f98ff90de90e232ff523baa8a97d1dd5a29cceca319d420dc157d46f09b5f",
+  "kernel_sha256": "e7e2e77b561b034d0ba7fe638c892f12bd6ed63ff5b7c575d289ea6cd50e5ebd",
+  "validation": {
+    "raw_2_bernoulli_independent": {
+      "tv": 0.2064601560620687,
+      "forward_kl": 0.16532566347809768,
+      "pair_tv": 0.02650765144757873,
+      "tv_to_predictor": 0.21532184402270593
+    },
+    "raw_2_balanced_independent": {
+      "tv": 0.1799226720839616,
+      "forward_kl": 0.12700794742194488,
+      "pair_tv": 0.02392835498622528,
+      "tv_to_predictor": 0.18728188997328765
+    },
+    "raw_2_greedy_dependency": {
+      "tv": 0.13825560359016092,
+      "forward_kl": 0.1073008949587188,
+      "pair_tv": 0.01860984721775201,
+      "tv_to_predictor": 0.11018294793647683
+    },
+    "raw_2_lookahead_dependency": {
+      "tv": 0.1322425747502502,
+      "forward_kl": 0.10063995897142454,
+      "pair_tv": 0.019469161795555415,
+      "tv_to_predictor": 0.09510020558233306
+    },
+    "raw_2_one_pair_repair": {
+      "tv": 0.13330278487870756,
+      "forward_kl": 0.08146934455836957,
+      "pair_tv": 0.024371197148177613,
+      "tv_to_predictor": 0.14037438650472478
+    },
+    "raw_2_one_triple_repair": {
+      "tv": 0.0747226424508764,
+      "forward_kl": 0.030088672179297535,
+      "pair_tv": 0.019198217927053778,
+      "tv_to_predictor": 0.06537927832347767
+    },
+    "raw_2_exact_joint": {
+      "tv": 0.057782234262430884,
+      "forward_kl": 0.02466397140682957,
+      "pair_tv": 0.017582280071200315,
+      "tv_to_predictor": 0.0
+    },
+    "raw_4_bernoulli_independent": {
+      "tv": 0.11546564821512822,
+      "forward_kl": 0.058810883852393574,
+      "pair_tv": 0.019883680573445275,
+      "tv_to_predictor": 0.12084425773817505
+    },
+    "raw_4_balanced_independent": {
+      "tv": 0.06263877254368641,
+      "forward_kl": 0.02241843425652584,
+      "pair_tv": 0.017847297828615875,
+      "tv_to_predictor": 0.05217497597775288
+    },
+    "raw_4_greedy_dependency": {
+      "tv": 0.057782234262430926,
+      "forward_kl": 0.024663971406829615,
+      "pair_tv": 0.017582280071200336,
+      "tv_to_predictor": 8.4696230235363e-17
+    },
+    "raw_4_lookahead_dependency": {
+      "tv": 0.057782234262430926,
+      "forward_kl": 0.024663971406829615,
+      "pair_tv": 0.017582280071200336,
+      "tv_to_predictor": 8.4696230235363e-17
+    },
+    "raw_4_one_pair_repair": {
+      "tv": 0.05778223426243091,
+      "forward_kl": 0.024663971406829625,
+      "pair_tv": 0.017582280071200336,
+      "tv_to_predictor": 8.215780337079656e-17
+    },
+    "raw_4_one_triple_repair": {
+      "tv": 0.05778223426243091,
+      "forward_kl": 0.02466397140682963,
+      "pair_tv": 0.017582280071200333,
+      "tv_to_predictor": 7.322916731096991e-17
+    },
+    "raw_4_exact_joint": {
+      "tv": 0.057782234262430884,
+      "forward_kl": 0.02466397140682957,
+      "pair_tv": 0.017582280071200315,
+      "tv_to_predictor": 0.0
+    },
+    "raw_8_bernoulli_independent": {
+      "tv": 0.06936134197371774,
+      "forward_kl": 0.026011740470467216,
+      "pair_tv": 0.01761948028731838,
+      "tv_to_predictor": 0.06407538560466962
+    },
+    "raw_8_balanced_independent": {
+      "tv": 0.0577822342624309,
+      "forward_kl": 0.02466397140682962,
+      "pair_tv": 0.01758228007120033,
+      "tv_to_predictor": 6.475477472725804e-17
+    },
+    "raw_8_greedy_dependency": {
+      "tv": 0.0577822342624309,
+      "forward_kl": 0.02466397140682962,
+      "pair_tv": 0.01758228007120033,
+      "tv_to_predictor": 6.475477472725804e-17
+    },
+    "raw_8_lookahead_dependency": {
+      "tv": 0.0577822342624309,
+      "forward_kl": 0.02466397140682962,
+      "pair_tv": 0.01758228007120033,
+      "tv_to_predictor": 6.475477472725804e-17
+    },
+    "raw_8_one_pair_repair": {
+      "tv": 0.05778223426243091,
+      "forward_kl": 0.02466397140682962,
+      "pair_tv": 0.01758228007120033,
+      "tv_to_predictor": 6.676396775955479e-17
+    },
+    "raw_8_one_triple_repair": {
+      "tv": 0.05778223426243091,
+      "forward_kl": 0.02466397140682962,
+      "pair_tv": 0.01758228007120033,
+      "tv_to_predictor": 6.157666299286058e-17
+    },
+    "raw_8_exact_joint": {
+      "tv": 0.057782234262430884,
+      "forward_kl": 0.02466397140682957,
+      "pair_tv": 0.017582280071200315,
+      "tv_to_predictor": 0.0
+    },
+    "calibrated_2_bernoulli_independent": {
+      "tv": 0.21151654825154825,
+      "forward_kl": 0.17341874739026467,
+      "pair_tv": 0.02702860080307985,
+      "tv_to_predictor": 0.2061484092227654
+    },
+    "calibrated_2_balanced_independent": {
+      "tv": 0.1858150033453174,
+      "forward_kl": 0.1348486653370833,
+      "pair_tv": 0.024478133466026498,
+      "tv_to_predictor": 0.17949245267909372
+    },
+    "calibrated_2_greedy_dependency": {
+      "tv": 0.13236066781684463,
+      "forward_kl": 0.09926916173049882,
+      "pair_tv": 0.017702653356478148,
+      "tv_to_predictor": 0.10691778635731591
+    },
+    "calibrated_2_lookahead_dependency": {
+      "tv": 0.12462913114492391,
+      "forward_kl": 0.08922714981355934,
+      "pair_tv": 0.018025263683098768,
+      "tv_to_predictor": 0.0976272508255743
+    },
+    "calibrated_2_one_pair_repair": {
+      "tv": 0.13987518568738574,
+      "forward_kl": 0.08885632589413393,
+      "pair_tv": 0.02489479171053814,
+      "tv_to_predictor": 0.13374698625464293
+    },
+    "calibrated_2_one_triple_repair": {
+      "tv": 0.07777481306357875,
+      "forward_kl": 0.03217825355162192,
+      "pair_tv": 0.019544756683838538,
+      "tv_to_predictor": 0.06209246089258085
+    },
+    "calibrated_2_exact_joint": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.012750267384375513,
+      "pair_tv": 0.016367046581567842,
+      "tv_to_predictor": 0.0
+    },
+    "calibrated_4_bernoulli_independent": {
+      "tv": 0.12279947091916549,
+      "forward_kl": 0.06581493680275477,
+      "pair_tv": 0.020299807672829167,
+      "tv_to_predictor": 0.1159751671104096
+    },
+    "calibrated_4_balanced_independent": {
+      "tv": 0.06583971259262118,
+      "forward_kl": 0.024229139925212348,
+      "pair_tv": 0.017887945983130135,
+      "tv_to_predictor": 0.049920145924854394
+    },
+    "calibrated_4_greedy_dependency": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.012750267384375553,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 1.0010847116668783e-16
+    },
+    "calibrated_4_lookahead_dependency": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.012750267384375553,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 1.0010847116668783e-16
+    },
+    "calibrated_4_one_pair_repair": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.012750267384375564,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 8.819245872210029e-17
+    },
+    "calibrated_4_one_triple_repair": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.012750267384375567,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 7.33111486300263e-17
+    },
+    "calibrated_4_exact_joint": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.012750267384375513,
+      "pair_tv": 0.016367046581567842,
+      "tv_to_predictor": 0.0
+    },
+    "calibrated_8_bernoulli_independent": {
+      "tv": 0.07397846981010538,
+      "forward_kl": 0.02907645975752791,
+      "pair_tv": 0.017543507415019397,
+      "tv_to_predictor": 0.061556469680248006
+    },
+    "calibrated_8_balanced_independent": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.012750267384375557,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 6.603901784745344e-17
+    },
+    "calibrated_8_greedy_dependency": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.012750267384375557,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 6.603901784745344e-17
+    },
+    "calibrated_8_lookahead_dependency": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.012750267384375557,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 6.603901784745344e-17
+    },
+    "calibrated_8_one_pair_repair": {
+      "tv": 0.04580235729517094,
+      "forward_kl": 0.01275026738437556,
+      "pair_tv": 0.016367046581567846,
+      "tv_to_predictor": 6.865642024054816e-17
+    },
+    "calibrated_8_one_triple_repair": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.01275026738437556,
+      "pair_tv": 0.016367046581567842,
+      "tv_to_predictor": 6.18498987633424e-17
+    },
+    "calibrated_8_exact_joint": {
+      "tv": 0.045802357295170945,
+      "forward_kl": 0.012750267384375513,
+      "pair_tv": 0.016367046581567842,
+      "tv_to_predictor": 0.0
+    }
+  },
+  "selected_by_validation": {
+    "raw_2": "raw_2_one_triple_repair",
+    "raw_4": "raw_4_one_pair_repair",
+    "raw_8": "raw_8_balanced_independent",
+    "calibrated_2": "calibrated_2_one_triple_repair",
+    "calibrated_4": "calibrated_4_greedy_dependency",
+    "calibrated_8": "calibrated_8_balanced_independent"
+  },
+  "selected_marginal_only_by_validation": {
+    "raw_2": "raw_2_lookahead_dependency",
+    "raw_4": "raw_4_greedy_dependency",
+    "raw_8": "raw_8_balanced_independent",
+    "calibrated_2": "calibrated_2_lookahead_dependency",
+    "calibrated_4": "calibrated_4_greedy_dependency",
+    "calibrated_8": "calibrated_8_balanced_independent"
+  },
+  "results_by_panel": {
+    "matched_101267": {
+      "raw_2_bernoulli_independent": {
+        "tv": 0.20371709587740794,
+        "forward_kl": 0.16273039792493046,
+        "pair_tv": 0.026399203466645035,
+        "tv_to_predictor": 0.21781619549335993
+      },
+      "raw_2_balanced_independent": {
+        "tv": 0.17701226734250905,
+        "forward_kl": 0.12442098158864323,
+        "pair_tv": 0.023794207488697473,
+        "tv_to_predictor": 0.1893472901264797
+      },
+      "raw_2_greedy_dependency": {
+        "tv": 0.138300970571065,
+        "forward_kl": 0.10607080212293547,
+        "pair_tv": 0.018682702741767598,
+        "tv_to_predictor": 0.1137077300213936
+      },
+      "raw_2_lookahead_dependency": {
+        "tv": 0.1286596468059124,
+        "forward_kl": 0.09595820336113532,
+        "pair_tv": 0.019736475404892536,
+        "tv_to_predictor": 0.09269999999980742
+      },
+      "raw_2_one_pair_repair": {
+        "tv": 0.1300571783663436,
+        "forward_kl": 0.07874703125652001,
+        "pair_tv": 0.02427187231626947,
+        "tv_to_predictor": 0.14207307141546785
+      },
+      "raw_2_one_triple_repair": {
+        "tv": 0.07284626961511084,
+        "forward_kl": 0.029100099778815596,
+        "pair_tv": 0.01912320055554682,
+        "tv_to_predictor": 0.06638340567335449
+      },
+      "raw_2_exact_joint": {
+        "tv": 0.059763648803870965,
+        "forward_kl": 0.0252323259822536,
+        "pair_tv": 0.01763662935045976,
+        "tv_to_predictor": 0.0
+      },
+      "raw_4_bernoulli_independent": {
+        "tv": 0.11205045403924631,
+        "forward_kl": 0.056409579021532485,
+        "pair_tv": 0.01969895530819371,
+        "tv_to_predictor": 0.12234762869462888
+      },
+      "raw_4_balanced_independent": {
+        "tv": 0.061231096082333576,
+        "forward_kl": 0.0212090736571931,
+        "pair_tv": 0.017847922950221622,
+        "tv_to_predictor": 0.05277315372507806
+      },
+      "raw_4_greedy_dependency": {
+        "tv": 0.05976364880387099,
+        "forward_kl": 0.02523232598225363,
+        "pair_tv": 0.017636629350459777,
+        "tv_to_predictor": 9.035921605856274e-17
+      },
+      "raw_4_lookahead_dependency": {
+        "tv": 0.05976364880387099,
+        "forward_kl": 0.02523232598225363,
+        "pair_tv": 0.017636629350459777,
+        "tv_to_predictor": 9.035921605856274e-17
+      },
+      "raw_4_one_pair_repair": {
+        "tv": 0.05976364880387099,
+        "forward_kl": 0.025232325982253657,
+        "pair_tv": 0.017636629350459777,
+        "tv_to_predictor": 8.740540923651006e-17
+      },
+      "raw_4_one_triple_repair": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.025232325982253657,
+        "pair_tv": 0.017636629350459777,
+        "tv_to_predictor": 7.504542947246643e-17
+      },
+      "raw_4_exact_joint": {
+        "tv": 0.059763648803870965,
+        "forward_kl": 0.0252323259822536,
+        "pair_tv": 0.01763662935045976,
+        "tv_to_predictor": 0.0
+      },
+      "raw_8_bernoulli_independent": {
+        "tv": 0.0674534500164044,
+        "forward_kl": 0.02438946728577425,
+        "pair_tv": 0.01761686501936971,
+        "tv_to_predictor": 0.06489133025206728
+      },
+      "raw_8_balanced_independent": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.02523232598225364,
+        "pair_tv": 0.017636629350459773,
+        "tv_to_predictor": 6.852318975182461e-17
+      },
+      "raw_8_greedy_dependency": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.02523232598225364,
+        "pair_tv": 0.017636629350459773,
+        "tv_to_predictor": 6.852318975182461e-17
+      },
+      "raw_8_lookahead_dependency": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.02523232598225364,
+        "pair_tv": 0.017636629350459773,
+        "tv_to_predictor": 6.852318975182461e-17
+      },
+      "raw_8_one_pair_repair": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.02523232598225364,
+        "pair_tv": 0.017636629350459773,
+        "tv_to_predictor": 7.247076253853865e-17
+      },
+      "raw_8_one_triple_repair": {
+        "tv": 0.05976364880387098,
+        "forward_kl": 0.02523232598225364,
+        "pair_tv": 0.017636629350459773,
+        "tv_to_predictor": 6.423512295520416e-17
+      },
+      "raw_8_exact_joint": {
+        "tv": 0.059763648803870965,
+        "forward_kl": 0.0252323259822536,
+        "pair_tv": 0.01763662935045976,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_2_bernoulli_independent": {
+        "tv": 0.209882764021566,
+        "forward_kl": 0.17232403897492324,
+        "pair_tv": 0.02666848415419328,
+        "tv_to_predictor": 0.20728371933923104
+      },
+      "calibrated_2_balanced_independent": {
+        "tv": 0.18422109447311522,
+        "forward_kl": 0.13383371145383124,
+        "pair_tv": 0.024115464800686066,
+        "tv_to_predictor": 0.1803907876396308
+      },
+      "calibrated_2_greedy_dependency": {
+        "tv": 0.13225639994104474,
+        "forward_kl": 0.0978068233396137,
+        "pair_tv": 0.017315719819078923,
+        "tv_to_predictor": 0.10865748076670771
+      },
+      "calibrated_2_lookahead_dependency": {
+        "tv": 0.12146741485764267,
+        "forward_kl": 0.08472327915196576,
+        "pair_tv": 0.01806263442349443,
+        "tv_to_predictor": 0.09526145777647123
+      },
+      "calibrated_2_one_pair_repair": {
+        "tv": 0.13838394480998503,
+        "forward_kl": 0.0874251951439231,
+        "pair_tv": 0.024559956428292635,
+        "tv_to_predictor": 0.13470525587000245
+      },
+      "calibrated_2_one_triple_repair": {
+        "tv": 0.07655235518034201,
+        "forward_kl": 0.03161289832389603,
+        "pair_tv": 0.019224836935612003,
+        "tv_to_predictor": 0.06271460967298054
+      },
+      "calibrated_2_exact_joint": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435745,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_4_bernoulli_independent": {
+        "tv": 0.12143438917099157,
+        "forward_kl": 0.06501884909568421,
+        "pair_tv": 0.01988641385332134,
+        "tv_to_predictor": 0.11670471871155935
+      },
+      "calibrated_4_balanced_independent": {
+        "tv": 0.06544766557822562,
+        "forward_kl": 0.023899478991839546,
+        "pair_tv": 0.017620165447168778,
+        "tv_to_predictor": 0.050241417362370346
+      },
+      "calibrated_4_greedy_dependency": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435793,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 1.0309332409912668e-16
+      },
+      "calibrated_4_lookahead_dependency": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435793,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 1.0309332409912668e-16
+      },
+      "calibrated_4_one_pair_repair": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435818,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 8.960133332900696e-17
+      },
+      "calibrated_4_one_triple_repair": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.01325520997543582,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 7.816026519872605e-17
+      },
+      "calibrated_4_exact_joint": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435745,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_8_bernoulli_independent": {
+        "tv": 0.07362492632394589,
+        "forward_kl": 0.028724053528116456,
+        "pair_tv": 0.017255569948195895,
+        "tv_to_predictor": 0.06196182101794675
+      },
+      "calibrated_8_balanced_independent": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435799,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 6.71429782398683e-17
+      },
+      "calibrated_8_greedy_dependency": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435799,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 6.71429782398683e-17
+      },
+      "calibrated_8_lookahead_dependency": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435799,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 6.71429782398683e-17
+      },
+      "calibrated_8_one_pair_repair": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435805,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 6.969844134869505e-17
+      },
+      "calibrated_8_one_triple_repair": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435807,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 6.321024838206592e-17
+      },
+      "calibrated_8_exact_joint": {
+        "tv": 0.04674442742839555,
+        "forward_kl": 0.013255209975435745,
+        "pair_tv": 0.016143047700288512,
+        "tv_to_predictor": 0.0
+      }
+    },
+    "matched_101501": {
+      "raw_2_bernoulli_independent": {
+        "tv": 0.20278615784111673,
+        "forward_kl": 0.16076248667451457,
+        "pair_tv": 0.026404332901402972,
+        "tv_to_predictor": 0.2232928981991762
+      },
+      "raw_2_balanced_independent": {
+        "tv": 0.1751837114909172,
+        "forward_kl": 0.12192532826911846,
+        "pair_tv": 0.023813640670236825,
+        "tv_to_predictor": 0.19429999598888523
+      },
+      "raw_2_greedy_dependency": {
+        "tv": 0.13879412254752227,
+        "forward_kl": 0.1093350330951172,
+        "pair_tv": 0.018303254656441826,
+        "tv_to_predictor": 0.11304763885948937
+      },
+      "raw_2_lookahead_dependency": {
+        "tv": 0.1299931942180068,
+        "forward_kl": 0.0996123462826003,
+        "pair_tv": 0.019082870991578068,
+        "tv_to_predictor": 0.09673027000072472
+      },
+      "raw_2_one_pair_repair": {
+        "tv": 0.12913670935212665,
+        "forward_kl": 0.07818580778730173,
+        "pair_tv": 0.02425485854881973,
+        "tv_to_predictor": 0.14569445048584959
+      },
+      "raw_2_one_triple_repair": {
+        "tv": 0.072233389498655,
+        "forward_kl": 0.02806491534420542,
+        "pair_tv": 0.01906134144659931,
+        "tv_to_predictor": 0.06800997000168826
+      },
+      "raw_2_exact_joint": {
+        "tv": 0.060271171093423594,
+        "forward_kl": 0.025828763248175225,
+        "pair_tv": 0.017577655793893008,
+        "tv_to_predictor": 0.0
+      },
+      "raw_4_bernoulli_independent": {
+        "tv": 0.10880736475906082,
+        "forward_kl": 0.053625908312750714,
+        "pair_tv": 0.019677906384475367,
+        "tv_to_predictor": 0.1253876318608571
+      },
+      "raw_4_balanced_independent": {
+        "tv": 0.058458048814860164,
+        "forward_kl": 0.019656316819576632,
+        "pair_tv": 0.017732782863877212,
+        "tv_to_predictor": 0.05411509381434226
+      },
+      "raw_4_greedy_dependency": {
+        "tv": 0.060271171093423635,
+        "forward_kl": 0.025828763248175263,
+        "pair_tv": 0.017577655793893025,
+        "tv_to_predictor": 8.726519743532551e-17
+      },
+      "raw_4_lookahead_dependency": {
+        "tv": 0.060271171093423635,
+        "forward_kl": 0.025828763248175263,
+        "pair_tv": 0.017577655793893025,
+        "tv_to_predictor": 8.726519743532551e-17
+      },
+      "raw_4_one_pair_repair": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.02582876324817528,
+        "pair_tv": 0.017577655793893022,
+        "tv_to_predictor": 8.39180535485678e-17
+      },
+      "raw_4_one_triple_repair": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.02582876324817528,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 7.140024992946403e-17
+      },
+      "raw_4_exact_joint": {
+        "tv": 0.060271171093423594,
+        "forward_kl": 0.025828763248175225,
+        "pair_tv": 0.017577655793893008,
+        "tv_to_predictor": 0.0
+      },
+      "raw_8_bernoulli_independent": {
+        "tv": 0.06325094119679571,
+        "forward_kl": 0.022248817954533467,
+        "pair_tv": 0.01748826108894147,
+        "tv_to_predictor": 0.06650054483230354
+      },
+      "raw_8_balanced_independent": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.025828763248175266,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 6.857812860656855e-17
+      },
+      "raw_8_greedy_dependency": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.025828763248175266,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 6.857812860656855e-17
+      },
+      "raw_8_lookahead_dependency": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.025828763248175266,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 6.857812860656855e-17
+      },
+      "raw_8_one_pair_repair": {
+        "tv": 0.060271171093423614,
+        "forward_kl": 0.025828763248175273,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 7.10775959995554e-17
+      },
+      "raw_8_one_triple_repair": {
+        "tv": 0.06027117109342361,
+        "forward_kl": 0.025828763248175273,
+        "pair_tv": 0.01757765579389302,
+        "tv_to_predictor": 6.196701825527526e-17
+      },
+      "raw_8_exact_joint": {
+        "tv": 0.060271171093423594,
+        "forward_kl": 0.025828763248175225,
+        "pair_tv": 0.017577655793893008,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_2_bernoulli_independent": {
+        "tv": 0.21012496583910298,
+        "forward_kl": 0.1719779091190866,
+        "pair_tv": 0.026745193435146527,
+        "tv_to_predictor": 0.21010688452381301
+      },
+      "calibrated_2_balanced_independent": {
+        "tv": 0.18375025556857041,
+        "forward_kl": 0.1328215062991183,
+        "pair_tv": 0.024194078369846727,
+        "tv_to_predictor": 0.18295934015681992
+      },
+      "calibrated_2_greedy_dependency": {
+        "tv": 0.13103675714861127,
+        "forward_kl": 0.09892576908505953,
+        "pair_tv": 0.01697104966546797,
+        "tv_to_predictor": 0.10833984063850462
+      },
+      "calibrated_2_lookahead_dependency": {
+        "tv": 0.12154915977043151,
+        "forward_kl": 0.08910204888695562,
+        "pair_tv": 0.017352166413406114,
+        "tv_to_predictor": 0.09689366904044898
+      },
+      "calibrated_2_one_pair_repair": {
+        "tv": 0.13873633950608213,
+        "forward_kl": 0.08828803454445035,
+        "pair_tv": 0.024607543595870668,
+        "tv_to_predictor": 0.13636013253325327
+      },
+      "calibrated_2_one_triple_repair": {
+        "tv": 0.07748045171642097,
+        "forward_kl": 0.031644340324493946,
+        "pair_tv": 0.01923701142770939,
+        "tv_to_predictor": 0.06339566835180727
+      },
+      "calibrated_2_exact_joint": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912673,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_4_bernoulli_independent": {
+        "tv": 0.11993845305973738,
+        "forward_kl": 0.0635605736025104,
+        "pair_tv": 0.01999295829965136,
+        "tv_to_predictor": 0.11820679307595983
+      },
+      "calibrated_4_balanced_independent": {
+        "tv": 0.06448393798708828,
+        "forward_kl": 0.022917076688547394,
+        "pair_tv": 0.017594034506713773,
+        "tv_to_predictor": 0.050851371114934533
+      },
+      "calibrated_4_greedy_dependency": {
+        "tv": 0.04497059759103888,
+        "forward_kl": 0.012341064723912715,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 1.0398116903489687e-16
+      },
+      "calibrated_4_lookahead_dependency": {
+        "tv": 0.04497059759103888,
+        "forward_kl": 0.012341064723912715,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 1.0398116903489687e-16
+      },
+      "calibrated_4_one_pair_repair": {
+        "tv": 0.04497059759103888,
+        "forward_kl": 0.012341064723912743,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 9.122453962352182e-17
+      },
+      "calibrated_4_one_triple_repair": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912732,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 7.230041627191193e-17
+      },
+      "calibrated_4_exact_joint": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912673,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_8_bernoulli_independent": {
+        "tv": 0.07162104451249954,
+        "forward_kl": 0.02713293616926567,
+        "pair_tv": 0.017242991547469957,
+        "tv_to_predictor": 0.06274480871626616
+      },
+      "calibrated_8_balanced_independent": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912725,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 6.578066691636764e-17
+      },
+      "calibrated_8_greedy_dependency": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912725,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 6.578066691636764e-17
+      },
+      "calibrated_8_lookahead_dependency": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912725,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 6.578066691636764e-17
+      },
+      "calibrated_8_one_pair_repair": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912729,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 7.019961133241372e-17
+      },
+      "calibrated_8_one_triple_repair": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912725,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 5.977568418799741e-17
+      },
+      "calibrated_8_exact_joint": {
+        "tv": 0.044970597591038886,
+        "forward_kl": 0.012341064723912673,
+        "pair_tv": 0.016022890612050148,
+        "tv_to_predictor": 0.0
+      }
+    },
+    "overlap": {
+      "raw_2_bernoulli_independent": {
+        "tv": 0.32118551332982886,
+        "forward_kl": 0.3071986323706961,
+        "pair_tv": 0.07149013963175703,
+        "tv_to_predictor": 0.3530711368183019
+      },
+      "raw_2_balanced_independent": {
+        "tv": 0.24437111263789538,
+        "forward_kl": 0.20171712659323343,
+        "pair_tv": 0.06938935730628602,
+        "tv_to_predictor": 0.2675085838319868
+      },
+      "raw_2_greedy_dependency": {
+        "tv": 0.26374028752147216,
+        "forward_kl": 0.3232141854869411,
+        "pair_tv": 0.06332508849472653,
+        "tv_to_predictor": 0.262667924311616
+      },
+      "raw_2_lookahead_dependency": {
+        "tv": 0.21654679262207707,
+        "forward_kl": 0.18611078459261726,
+        "pair_tv": 0.07261422517854596,
+        "tv_to_predictor": 0.18934337008984617
+      },
+      "raw_2_one_pair_repair": {
+        "tv": 0.31664995822967135,
+        "forward_kl": 0.3144918436418479,
+        "pair_tv": 0.0842153378811403,
+        "tv_to_predictor": 0.35046309050367636
+      },
+      "raw_2_one_triple_repair": {
+        "tv": 0.1820972894672459,
+        "forward_kl": 0.11626976294819184,
+        "pair_tv": 0.06408478094031873,
+        "tv_to_predictor": 0.18750715394515627
+      },
+      "raw_2_exact_joint": {
+        "tv": 0.11180498054024574,
+        "forward_kl": 0.05459367068928846,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 0.0
+      },
+      "raw_4_bernoulli_independent": {
+        "tv": 0.178463703235613,
+        "forward_kl": 0.10377000412509968,
+        "pair_tv": 0.04556812716352013,
+        "tv_to_predictor": 0.19347599665573567
+      },
+      "raw_4_balanced_independent": {
+        "tv": 0.13666432825673314,
+        "forward_kl": 0.06274885861506711,
+        "pair_tv": 0.0447072500040835,
+        "tv_to_predictor": 0.13776809269400309
+      },
+      "raw_4_greedy_dependency": {
+        "tv": 0.14293131192338615,
+        "forward_kl": 0.08378281668737463,
+        "pair_tv": 0.03987466153124726,
+        "tv_to_predictor": 0.09748290107982518
+      },
+      "raw_4_lookahead_dependency": {
+        "tv": 0.12038518439902661,
+        "forward_kl": 0.061352410495919635,
+        "pair_tv": 0.039864185541480794,
+        "tv_to_predictor": 0.04201967722876601
+      },
+      "raw_4_one_pair_repair": {
+        "tv": 0.11726622092568505,
+        "forward_kl": 0.05717843989754371,
+        "pair_tv": 0.03908120521195756,
+        "tv_to_predictor": 0.03334487973263443
+      },
+      "raw_4_one_triple_repair": {
+        "tv": 0.1145928824983056,
+        "forward_kl": 0.055301308379264155,
+        "pair_tv": 0.03781083351711775,
+        "tv_to_predictor": 0.025070080832726313
+      },
+      "raw_4_exact_joint": {
+        "tv": 0.11180498054024574,
+        "forward_kl": 0.05459367068928846,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 0.0
+      },
+      "raw_8_bernoulli_independent": {
+        "tv": 0.11583661216310147,
+        "forward_kl": 0.04865307352642505,
+        "pair_tv": 0.03639320646867752,
+        "tv_to_predictor": 0.10171341833245871
+      },
+      "raw_8_balanced_independent": {
+        "tv": 0.11180498054024568,
+        "forward_kl": 0.05459367068928851,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 8.075486856405072e-17
+      },
+      "raw_8_greedy_dependency": {
+        "tv": 0.11180498054024568,
+        "forward_kl": 0.05459367068928851,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 8.075486856405072e-17
+      },
+      "raw_8_lookahead_dependency": {
+        "tv": 0.11180498054024568,
+        "forward_kl": 0.05459367068928851,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 8.075486856405072e-17
+      },
+      "raw_8_one_pair_repair": {
+        "tv": 0.11180498054024571,
+        "forward_kl": 0.05459367068928851,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 9.006786944429595e-17
+      },
+      "raw_8_one_triple_repair": {
+        "tv": 0.11180498054024571,
+        "forward_kl": 0.05459367068928852,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 8.353822241317767e-17
+      },
+      "raw_8_exact_joint": {
+        "tv": 0.11180498054024574,
+        "forward_kl": 0.05459367068928846,
+        "pair_tv": 0.03631186733869697,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_2_bernoulli_independent": {
+        "tv": 0.34157598021041236,
+        "forward_kl": 0.33745177255876374,
+        "pair_tv": 0.07462889826501817,
+        "tv_to_predictor": 0.32742390610120403
+      },
+      "calibrated_2_balanced_independent": {
+        "tv": 0.2676504255716854,
+        "forward_kl": 0.22682656925492373,
+        "pair_tv": 0.07204126093079492,
+        "tv_to_predictor": 0.24840940228523106
+      },
+      "calibrated_2_greedy_dependency": {
+        "tv": 0.26978266509588134,
+        "forward_kl": 0.2916334956855305,
+        "pair_tv": 0.06267166157043919,
+        "tv_to_predictor": 0.259900286551584
+      },
+      "calibrated_2_lookahead_dependency": {
+        "tv": 0.20555049086092053,
+        "forward_kl": 0.15473227418509897,
+        "pair_tv": 0.07391061358221807,
+        "tv_to_predictor": 0.18844202041751373
+      },
+      "calibrated_2_one_pair_repair": {
+        "tv": 0.3283035508047687,
+        "forward_kl": 0.32895013891533526,
+        "pair_tv": 0.08614874549125301,
+        "tv_to_predictor": 0.32008369761132527
+      },
+      "calibrated_2_one_triple_repair": {
+        "tv": 0.19016228431420656,
+        "forward_kl": 0.12228622264873312,
+        "pair_tv": 0.06593429367983851,
+        "tv_to_predictor": 0.1698882815681044
+      },
+      "calibrated_2_exact_joint": {
+        "tv": 0.0810059317014234,
+        "forward_kl": 0.02543883018576944,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_4_bernoulli_independent": {
+        "tv": 0.20050542848320616,
+        "forward_kl": 0.12408779849018717,
+        "pair_tv": 0.04789014321022624,
+        "tv_to_predictor": 0.17961235938743064
+      },
+      "calibrated_4_balanced_independent": {
+        "tv": 0.14821995242241046,
+        "forward_kl": 0.07056926465693139,
+        "pair_tv": 0.04628762319450684,
+        "tv_to_predictor": 0.12629966899833
+      },
+      "calibrated_4_greedy_dependency": {
+        "tv": 0.12018838977415412,
+        "forward_kl": 0.055966416970569415,
+        "pair_tv": 0.035490231588550566,
+        "tv_to_predictor": 0.08374872733634661
+      },
+      "calibrated_4_lookahead_dependency": {
+        "tv": 0.09212679159724206,
+        "forward_kl": 0.03255854540985547,
+        "pair_tv": 0.035380350940836976,
+        "tv_to_predictor": 0.040329557846637956
+      },
+      "calibrated_4_one_pair_repair": {
+        "tv": 0.08813614872651324,
+        "forward_kl": 0.02907087329632638,
+        "pair_tv": 0.03463211425173491,
+        "tv_to_predictor": 0.030830526697281074
+      },
+      "calibrated_4_one_triple_repair": {
+        "tv": 0.08501980800174318,
+        "forward_kl": 0.02730373372294861,
+        "pair_tv": 0.0332105878443094,
+        "tv_to_predictor": 0.02256595233083264
+      },
+      "calibrated_4_exact_joint": {
+        "tv": 0.0810059317014234,
+        "forward_kl": 0.02543883018576944,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_8_bernoulli_independent": {
+        "tv": 0.12584036744843644,
+        "forward_kl": 0.055121167350305394,
+        "pair_tv": 0.03619044892681675,
+        "tv_to_predictor": 0.09461027941788441
+      },
+      "calibrated_8_balanced_independent": {
+        "tv": 0.08100593170142338,
+        "forward_kl": 0.025438830185769486,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 7.982424818871733e-17
+      },
+      "calibrated_8_greedy_dependency": {
+        "tv": 0.08100593170142338,
+        "forward_kl": 0.025438830185769486,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 7.982424818871733e-17
+      },
+      "calibrated_8_lookahead_dependency": {
+        "tv": 0.08100593170142338,
+        "forward_kl": 0.025438830185769486,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 7.982424818871733e-17
+      },
+      "calibrated_8_one_pair_repair": {
+        "tv": 0.08100593170142338,
+        "forward_kl": 0.025438830185769486,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 8.439923489660203e-17
+      },
+      "calibrated_8_one_triple_repair": {
+        "tv": 0.0810059317014234,
+        "forward_kl": 0.02543883018576949,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 7.708965231697939e-17
+      },
+      "calibrated_8_exact_joint": {
+        "tv": 0.0810059317014234,
+        "forward_kl": 0.02543883018576944,
+        "pair_tv": 0.031084155971223604,
+        "tv_to_predictor": 0.0
+      }
+    },
+    "scale_shift": {
+      "raw_2_bernoulli_independent": {
+        "tv": 0.20854816392191491,
+        "forward_kl": 0.17027406870972195,
+        "pair_tv": 0.028131838310880626,
+        "tv_to_predictor": 0.2158897098056357
+      },
+      "raw_2_balanced_independent": {
+        "tv": 0.18112145714792743,
+        "forward_kl": 0.13095585805148238,
+        "pair_tv": 0.02559494253318194,
+        "tv_to_predictor": 0.18603204943035323
+      },
+      "raw_2_greedy_dependency": {
+        "tv": 0.1479930648034202,
+        "forward_kl": 0.12238168742308053,
+        "pair_tv": 0.019849341657423452,
+        "tv_to_predictor": 0.10286939866150004
+      },
+      "raw_2_lookahead_dependency": {
+        "tv": 0.13894900073022606,
+        "forward_kl": 0.11454736762663965,
+        "pair_tv": 0.02024617592566733,
+        "tv_to_predictor": 0.08449823838020216
+      },
+      "raw_2_one_pair_repair": {
+        "tv": 0.14181329017190036,
+        "forward_kl": 0.09208288515380628,
+        "pair_tv": 0.026038160677563368,
+        "tv_to_predictor": 0.14471077952442665
+      },
+      "raw_2_one_triple_repair": {
+        "tv": 0.08901105713424329,
+        "forward_kl": 0.04191269790505397,
+        "pair_tv": 0.02104885765007325,
+        "tv_to_predictor": 0.06864381826211663
+      },
+      "raw_2_exact_joint": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.047435170887612364,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 0.0
+      },
+      "raw_4_bernoulli_independent": {
+        "tv": 0.1195969509048395,
+        "forward_kl": 0.065438705247199,
+        "pair_tv": 0.02160580081976962,
+        "tv_to_predictor": 0.12110619781853067
+      },
+      "raw_4_balanced_independent": {
+        "tv": 0.07844875364577036,
+        "forward_kl": 0.03332705154014496,
+        "pair_tv": 0.019689454042571213,
+        "tv_to_predictor": 0.05321866781703129
+      },
+      "raw_4_greedy_dependency": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761239,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 1.025836946311924e-16
+      },
+      "raw_4_lookahead_dependency": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761239,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 1.025836946311924e-16
+      },
+      "raw_4_one_pair_repair": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761241,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 9.268838608048797e-17
+      },
+      "raw_4_one_triple_repair": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761241,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 7.636350244153611e-17
+      },
+      "raw_4_exact_joint": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.047435170887612364,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 0.0
+      },
+      "raw_8_bernoulli_independent": {
+        "tv": 0.08208742634311943,
+        "forward_kl": 0.03563791202992766,
+        "pair_tv": 0.019409527757476886,
+        "tv_to_predictor": 0.0641797921675184
+      },
+      "raw_8_balanced_independent": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761239,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 6.517164232312149e-17
+      },
+      "raw_8_greedy_dependency": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761239,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 6.517164232312149e-17
+      },
+      "raw_8_lookahead_dependency": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.04743517088761239,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 6.517164232312149e-17
+      },
+      "raw_8_one_pair_repair": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.0474351708876124,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 6.77712083125767e-17
+      },
+      "raw_8_one_triple_repair": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.047435170887612406,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 6.172218759130164e-17
+      },
+      "raw_8_exact_joint": {
+        "tv": 0.07840046690188696,
+        "forward_kl": 0.047435170887612364,
+        "pair_tv": 0.019145116378655284,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_2_bernoulli_independent": {
+        "tv": 0.21339060764434375,
+        "forward_kl": 0.1762387447349033,
+        "pair_tv": 0.027967703014233014,
+        "tv_to_predictor": 0.206748905963808
+      },
+      "calibrated_2_balanced_independent": {
+        "tv": 0.18670812053795613,
+        "forward_kl": 0.13596088233909448,
+        "pair_tv": 0.0254159575425736,
+        "tv_to_predictor": 0.1789123325611509
+      },
+      "calibrated_2_greedy_dependency": {
+        "tv": 0.1351648110089979,
+        "forward_kl": 0.0987654456650947,
+        "pair_tv": 0.017921053576618547,
+        "tv_to_predictor": 0.10220936068364275
+      },
+      "calibrated_2_lookahead_dependency": {
+        "tv": 0.12396078555496931,
+        "forward_kl": 0.08689707676355009,
+        "pair_tv": 0.018043961414300216,
+        "tv_to_predictor": 0.0885734524611931
+      },
+      "calibrated_2_one_pair_repair": {
+        "tv": 0.1449612750486603,
+        "forward_kl": 0.09517791642803385,
+        "pair_tv": 0.02585777499026392,
+        "tv_to_predictor": 0.13687340158589506
+      },
+      "calibrated_2_one_triple_repair": {
+        "tv": 0.0837882981954815,
+        "forward_kl": 0.03691489923404105,
+        "pair_tv": 0.02049691947926073,
+        "tv_to_predictor": 0.06438817294237228
+      },
+      "calibrated_2_exact_joint": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941468,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_4_bernoulli_independent": {
+        "tv": 0.12476804799297803,
+        "forward_kl": 0.06797511719529677,
+        "pair_tv": 0.021191954621122847,
+        "tv_to_predictor": 0.11629386189182912
+      },
+      "calibrated_4_balanced_independent": {
+        "tv": 0.07104318971955409,
+        "forward_kl": 0.02766617631170959,
+        "pair_tv": 0.018775515965462907,
+        "tv_to_predictor": 0.05068207683952409
+      },
+      "calibrated_4_greedy_dependency": {
+        "tv": 0.05431571022988192,
+        "forward_kl": 0.017667451023941513,
+        "pair_tv": 0.01703448178180971,
+        "tv_to_predictor": 1.2026686710623505e-16
+      },
+      "calibrated_4_lookahead_dependency": {
+        "tv": 0.05431571022988192,
+        "forward_kl": 0.017667451023941513,
+        "pair_tv": 0.01703448178180971,
+        "tv_to_predictor": 1.2026686710623505e-16
+      },
+      "calibrated_4_one_pair_repair": {
+        "tv": 0.05431571022988191,
+        "forward_kl": 0.01766745102394153,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 9.89551181655362e-17
+      },
+      "calibrated_4_one_triple_repair": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.01766745102394153,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 7.702341169352614e-17
+      },
+      "calibrated_4_exact_joint": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941468,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_8_bernoulli_independent": {
+        "tv": 0.07770351246153231,
+        "forward_kl": 0.031652587442145746,
+        "pair_tv": 0.01836525894036279,
+        "tv_to_predictor": 0.06170364499977447
+      },
+      "calibrated_8_balanced_independent": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941516,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 6.680834140397041e-17
+      },
+      "calibrated_8_greedy_dependency": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941516,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 6.680834140397041e-17
+      },
+      "calibrated_8_lookahead_dependency": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941516,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 6.680834140397041e-17
+      },
+      "calibrated_8_one_pair_repair": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941516,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 6.673542010225436e-17
+      },
+      "calibrated_8_one_triple_repair": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941516,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 6.017071476714321e-17
+      },
+      "calibrated_8_exact_joint": {
+        "tv": 0.054315710229881915,
+        "forward_kl": 0.017667451023941468,
+        "pair_tv": 0.017034481781809704,
+        "tv_to_predictor": 0.0
+      }
+    },
+    "matched_combined": {
+      "raw_2_bernoulli_independent": {
+        "tv": 0.20325162685926235,
+        "forward_kl": 0.1617464422997225,
+        "pair_tv": 0.026401768184024,
+        "tv_to_predictor": 0.22055454684626805
+      },
+      "raw_2_balanced_independent": {
+        "tv": 0.1760979894167131,
+        "forward_kl": 0.12317315492888085,
+        "pair_tv": 0.02380392407946715,
+        "tv_to_predictor": 0.19182364305768243
+      },
+      "raw_2_greedy_dependency": {
+        "tv": 0.13854754655929363,
+        "forward_kl": 0.10770291760902634,
+        "pair_tv": 0.018492978699104712,
+        "tv_to_predictor": 0.1133776844404415
+      },
+      "raw_2_lookahead_dependency": {
+        "tv": 0.1293264205119596,
+        "forward_kl": 0.09778527482186782,
+        "pair_tv": 0.019409673198235302,
+        "tv_to_predictor": 0.09471513500026607
+      },
+      "raw_2_one_pair_repair": {
+        "tv": 0.12959694385923512,
+        "forward_kl": 0.07846641952191087,
+        "pair_tv": 0.024263365432544603,
+        "tv_to_predictor": 0.14388376095065872
+      },
+      "raw_2_one_triple_repair": {
+        "tv": 0.07253982955688293,
+        "forward_kl": 0.02858250756151051,
+        "pair_tv": 0.019092271001073066,
+        "tv_to_predictor": 0.06719668783752138
+      },
+      "raw_2_exact_joint": {
+        "tv": 0.06001740994864727,
+        "forward_kl": 0.025530544615214413,
+        "pair_tv": 0.017607142572176382,
+        "tv_to_predictor": 0.0
+      },
+      "raw_4_bernoulli_independent": {
+        "tv": 0.11042890939915356,
+        "forward_kl": 0.0550177436671416,
+        "pair_tv": 0.019688430846334537,
+        "tv_to_predictor": 0.12386763027774299
+      },
+      "raw_4_balanced_independent": {
+        "tv": 0.05984457244859687,
+        "forward_kl": 0.020432695238384865,
+        "pair_tv": 0.017790352907049417,
+        "tv_to_predictor": 0.05344412376971016
+      },
+      "raw_4_greedy_dependency": {
+        "tv": 0.060017409948647314,
+        "forward_kl": 0.025530544615214448,
+        "pair_tv": 0.0176071425721764,
+        "tv_to_predictor": 8.881220674694413e-17
+      },
+      "raw_4_lookahead_dependency": {
+        "tv": 0.060017409948647314,
+        "forward_kl": 0.025530544615214448,
+        "pair_tv": 0.0176071425721764,
+        "tv_to_predictor": 8.881220674694413e-17
+      },
+      "raw_4_one_pair_repair": {
+        "tv": 0.0600174099486473,
+        "forward_kl": 0.02553054461521447,
+        "pair_tv": 0.0176071425721764,
+        "tv_to_predictor": 8.566173139253892e-17
+      },
+      "raw_4_one_triple_repair": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.02553054461521447,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 7.322283970096523e-17
+      },
+      "raw_4_exact_joint": {
+        "tv": 0.06001740994864727,
+        "forward_kl": 0.025530544615214413,
+        "pair_tv": 0.017607142572176382,
+        "tv_to_predictor": 0.0
+      },
+      "raw_8_bernoulli_independent": {
+        "tv": 0.06535219560660006,
+        "forward_kl": 0.02331914262015386,
+        "pair_tv": 0.01755256305415559,
+        "tv_to_predictor": 0.0656959375421854
+      },
+      "raw_8_balanced_independent": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.02553054461521445,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 6.855065917919658e-17
+      },
+      "raw_8_greedy_dependency": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.02553054461521445,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 6.855065917919658e-17
+      },
+      "raw_8_lookahead_dependency": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.02553054461521445,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 6.855065917919658e-17
+      },
+      "raw_8_one_pair_repair": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.025530544615214455,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 7.177417926904702e-17
+      },
+      "raw_8_one_triple_repair": {
+        "tv": 0.06001740994864729,
+        "forward_kl": 0.025530544615214455,
+        "pair_tv": 0.017607142572176396,
+        "tv_to_predictor": 6.310107060523971e-17
+      },
+      "raw_8_exact_joint": {
+        "tv": 0.06001740994864727,
+        "forward_kl": 0.025530544615214413,
+        "pair_tv": 0.017607142572176382,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_2_bernoulli_independent": {
+        "tv": 0.2100038649303345,
+        "forward_kl": 0.17215097404700494,
+        "pair_tv": 0.026706838794669906,
+        "tv_to_predictor": 0.208695301931522
+      },
+      "calibrated_2_balanced_independent": {
+        "tv": 0.18398567502084284,
+        "forward_kl": 0.13332760887647477,
+        "pair_tv": 0.024154771585266396,
+        "tv_to_predictor": 0.18167506389822533
+      },
+      "calibrated_2_greedy_dependency": {
+        "tv": 0.131646578544828,
+        "forward_kl": 0.09836629621233661,
+        "pair_tv": 0.017143384742273445,
+        "tv_to_predictor": 0.10849866070260616
+      },
+      "calibrated_2_lookahead_dependency": {
+        "tv": 0.12150828731403711,
+        "forward_kl": 0.0869126640194607,
+        "pair_tv": 0.017707400418450273,
+        "tv_to_predictor": 0.09607756340846012
+      },
+      "calibrated_2_one_pair_repair": {
+        "tv": 0.13856014215803358,
+        "forward_kl": 0.08785661484418672,
+        "pair_tv": 0.024583750012081653,
+        "tv_to_predictor": 0.13553269420162786
+      },
+      "calibrated_2_one_triple_repair": {
+        "tv": 0.0770164034483815,
+        "forward_kl": 0.031628619324194994,
+        "pair_tv": 0.019230924181660697,
+        "tv_to_predictor": 0.0630551390123939
+      },
+      "calibrated_2_exact_joint": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674209,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_4_bernoulli_independent": {
+        "tv": 0.12068642111536447,
+        "forward_kl": 0.06428971134909729,
+        "pair_tv": 0.019939686076486347,
+        "tv_to_predictor": 0.1174557558937596
+      },
+      "calibrated_4_balanced_independent": {
+        "tv": 0.06496580178265694,
+        "forward_kl": 0.023408277840193472,
+        "pair_tv": 0.017607099976941275,
+        "tv_to_predictor": 0.050546394238652446
+      },
+      "calibrated_4_greedy_dependency": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674254,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 1.0353724656701178e-16
+      },
+      "calibrated_4_lookahead_dependency": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674254,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 1.0353724656701178e-16
+      },
+      "calibrated_4_one_pair_repair": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674282,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 9.041293647626439e-17
+      },
+      "calibrated_4_one_triple_repair": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674277,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 7.523034073531898e-17
+      },
+      "calibrated_4_exact_joint": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674209,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 0.0
+      },
+      "calibrated_8_bernoulli_independent": {
+        "tv": 0.07262298541822271,
+        "forward_kl": 0.027928494848691063,
+        "pair_tv": 0.017249280747832926,
+        "tv_to_predictor": 0.062353314867106456
+      },
+      "calibrated_8_balanced_independent": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674263,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 6.646182257811797e-17
+      },
+      "calibrated_8_greedy_dependency": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674263,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 6.646182257811797e-17
+      },
+      "calibrated_8_lookahead_dependency": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674263,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 6.646182257811797e-17
+      },
+      "calibrated_8_one_pair_repair": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674268,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 6.994902634055439e-17
+      },
+      "calibrated_8_one_triple_repair": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674268,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 6.149296628503167e-17
+      },
+      "calibrated_8_exact_joint": {
+        "tv": 0.04585751250971722,
+        "forward_kl": 0.012798137349674209,
+        "pair_tv": 0.01608296915616933,
+        "tv_to_predictor": 0.0
+      }
+    }
+  },
+  "paired_tv_comparisons": {
+    "matched_101267": {
+      "raw_2": {
+        "best_vs_independent": {
+          "gain": 0.13087082626229715,
+          "paired_ci95": [
+            0.12564932947703616,
+            0.13584077239025205
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07505744907149554,
+          "paired_ci95": [
+            0.06884543026086587,
+            0.0810322378015817
+          ]
+        }
+      },
+      "raw_4": {
+        "best_vs_independent": {
+          "gain": 0.05228680523537534,
+          "paired_ci95": [
+            0.044966579116054915,
+            0.0591598430973761
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.05228680523537534,
+          "paired_ci95": [
+            0.0449665791160549,
+            0.0591598430973761
+          ]
+        }
+      },
+      "raw_8": {
+        "best_vs_independent": {
+          "gain": 0.007689801212533417,
+          "paired_ci95": [
+            0.002067126998405218,
+            0.013117359764767847
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.007689801212533417,
+          "paired_ci95": [
+            0.002067126998405218,
+            0.013117359764767847
+          ]
+        }
+      },
+      "calibrated_2": {
+        "best_vs_independent": {
+          "gain": 0.13333040884122402,
+          "paired_ci95": [
+            0.12872421422723215,
+            0.1375416724233412
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.08841534916392334,
+          "paired_ci95": [
+            0.08237008547511686,
+            0.09431861125871245
+          ]
+        }
+      },
+      "calibrated_4": {
+        "best_vs_independent": {
+          "gain": 0.07468996174259601,
+          "paired_ci95": [
+            0.06819431625095981,
+            0.08060300653454171
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07468996174259601,
+          "paired_ci95": [
+            0.06819431625095981,
+            0.08060300653454171
+          ]
+        }
+      },
+      "calibrated_8": {
+        "best_vs_independent": {
+          "gain": 0.026880498895550334,
+          "paired_ci95": [
+            0.02201324506831348,
+            0.031387326708678824
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.026880498895550334,
+          "paired_ci95": [
+            0.02201324506831348,
+            0.031387326708678824
+          ]
+        }
+      }
+    },
+    "matched_101501": {
+      "raw_2": {
+        "best_vs_independent": {
+          "gain": 0.1305527683424617,
+          "paired_ci95": [
+            0.12476606561010294,
+            0.1360039274376724
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.0727929636231099,
+          "paired_ci95": [
+            0.06753044483146808,
+            0.07776146872817781
+          ]
+        }
+      },
+      "raw_4": {
+        "best_vs_independent": {
+          "gain": 0.048536193665637196,
+          "paired_ci95": [
+            0.041642632483204566,
+            0.05492479006910275
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.04853619366563719,
+          "paired_ci95": [
+            0.04164263248320455,
+            0.05492479006910273
+          ]
+        }
+      },
+      "raw_8": {
+        "best_vs_independent": {
+          "gain": 0.002979770103372106,
+          "paired_ci95": [
+            -0.0024290694717693704,
+            0.008131351589794299
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.002979770103372106,
+          "paired_ci95": [
+            -0.0024290694717693704,
+            0.008131351589794299
+          ]
+        }
+      },
+      "calibrated_2": {
+        "best_vs_independent": {
+          "gain": 0.132644514122682,
+          "paired_ci95": [
+            0.1274131102532051,
+            0.13758581616645768
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.08857580606867145,
+          "paired_ci95": [
+            0.08322085138996872,
+            0.0935518969944357
+          ]
+        }
+      },
+      "calibrated_4": {
+        "best_vs_independent": {
+          "gain": 0.07496785546869851,
+          "paired_ci95": [
+            0.06821938820001909,
+            0.08101117896380837
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07496785546869851,
+          "paired_ci95": [
+            0.06821938820001909,
+            0.08101117896380837
+          ]
+        }
+      },
+      "calibrated_8": {
+        "best_vs_independent": {
+          "gain": 0.026650446921460652,
+          "paired_ci95": [
+            0.021736717578027323,
+            0.03113916117494579
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.026650446921460652,
+          "paired_ci95": [
+            0.021736717578027323,
+            0.03113916117494579
+          ]
+        }
+      }
+    },
+    "overlap": {
+      "raw_2": {
+        "best_vs_independent": {
+          "gain": 0.13908822386258293,
+          "paired_ci95": [
+            0.13460886579320863,
+            0.14363001616539894
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.10463872070775175,
+          "paired_ci95": [
+            0.09753934871099969,
+            0.11135961769068377
+          ]
+        }
+      },
+      "raw_4": {
+        "best_vs_independent": {
+          "gain": 0.06119748230992793,
+          "paired_ci95": [
+            0.05197625646498087,
+            0.0697804826926683
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.03553239131222682,
+          "paired_ci95": [
+            0.026945898572035113,
+            0.044231962497060545
+          ]
+        }
+      },
+      "raw_8": {
+        "best_vs_independent": {
+          "gain": 0.00403163162285577,
+          "paired_ci95": [
+            -0.0038515515843022007,
+            0.011236185717200963
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.00403163162285577,
+          "paired_ci95": [
+            -0.0038515515843022007,
+            0.011236185717200963
+          ]
+        }
+      },
+      "calibrated_2": {
+        "best_vs_independent": {
+          "gain": 0.1514136958962058,
+          "paired_ci95": [
+            0.1468022277068513,
+            0.15621597637232465
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.13602548934949185,
+          "paired_ci95": [
+            0.12885734450501857,
+            0.1433517297512999
+          ]
+        }
+      },
+      "calibrated_4": {
+        "best_vs_independent": {
+          "gain": 0.08031703870905207,
+          "paired_ci95": [
+            0.07282092363779567,
+            0.0878655838600191
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.08031703870905207,
+          "paired_ci95": [
+            0.07282092363779567,
+            0.0878655838600191
+          ]
+        }
+      },
+      "calibrated_8": {
+        "best_vs_independent": {
+          "gain": 0.044834435747013054,
+          "paired_ci95": [
+            0.03853611038805407,
+            0.050854142814095324
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.044834435747013054,
+          "paired_ci95": [
+            0.03853611038805407,
+            0.050854142814095324
+          ]
+        }
+      }
+    },
+    "scale_shift": {
+      "raw_2": {
+        "best_vs_independent": {
+          "gain": 0.11953710678767163,
+          "paired_ci95": [
+            0.11303113444957306,
+            0.1255909620355066
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.06959916319168882,
+          "paired_ci95": [
+            0.05998069164946325,
+            0.07908771590427321
+          ]
+        }
+      },
+      "raw_4": {
+        "best_vs_independent": {
+          "gain": 0.04119648400295251,
+          "paired_ci95": [
+            0.02985686709772303,
+            0.05248398877095688
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.04119648400295252,
+          "paired_ci95": [
+            0.02985686709772303,
+            0.052483988770956884
+          ]
+        }
+      },
+      "raw_8": {
+        "best_vs_independent": {
+          "gain": 0.00368695944123245,
+          "paired_ci95": [
+            -0.0048345376959207905,
+            0.012345893097458926
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.00368695944123245,
+          "paired_ci95": [
+            -0.0048345376959207905,
+            0.012345893097458926
+          ]
+        }
+      },
+      "calibrated_2": {
+        "best_vs_independent": {
+          "gain": 0.12960230944886225,
+          "paired_ci95": [
+            0.12443284583156963,
+            0.13434950113265307
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.08942982208937443,
+          "paired_ci95": [
+            0.08201515269149151,
+            0.09636618800347371
+          ]
+        }
+      },
+      "calibrated_4": {
+        "best_vs_independent": {
+          "gain": 0.07045233776309613,
+          "paired_ci95": [
+            0.06261025007585982,
+            0.07786399462245919
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07045233776309613,
+          "paired_ci95": [
+            0.06261025007585982,
+            0.07786399462245919
+          ]
+        }
+      },
+      "calibrated_8": {
+        "best_vs_independent": {
+          "gain": 0.023387802231650396,
+          "paired_ci95": [
+            0.017038551364897868,
+            0.02947427123657455
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.023387802231650396,
+          "paired_ci95": [
+            0.017038551364897868,
+            0.02947427123657455
+          ]
+        }
+      }
+    },
+    "matched_combined": {
+      "raw_2": {
+        "best_vs_independent": {
+          "gain": 0.1307117973023794,
+          "paired_ci95": [
+            0.1270247664326925,
+            0.13447284933808729
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07392520634730272,
+          "paired_ci95": [
+            0.06993476310977377,
+            0.07822318441868466
+          ]
+        }
+      },
+      "raw_4": {
+        "best_vs_independent": {
+          "gain": 0.05041149945050626,
+          "paired_ci95": [
+            0.045688784850002044,
+            0.05520210964394006
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.05041149945050626,
+          "paired_ci95": [
+            0.04568878485000204,
+            0.05520210964394005
+          ]
+        }
+      },
+      "raw_8": {
+        "best_vs_independent": {
+          "gain": 0.005334785657952761,
+          "paired_ci95": [
+            0.001559905152609379,
+            0.009117039295598895
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.005334785657952761,
+          "paired_ci95": [
+            0.001559905152609379,
+            0.009117039295598895
+          ]
+        }
+      },
+      "calibrated_2": {
+        "best_vs_independent": {
+          "gain": 0.13298746148195298,
+          "paired_ci95": [
+            0.1296638168655188,
+            0.13639042108213384
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.0884955776162974,
+          "paired_ci95": [
+            0.08453549705871416,
+            0.09273034810818719
+          ]
+        }
+      },
+      "calibrated_4": {
+        "best_vs_independent": {
+          "gain": 0.07482890860564727,
+          "paired_ci95": [
+            0.07043113993000939,
+            0.07929604613210252
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.07482890860564727,
+          "paired_ci95": [
+            0.07043113993000939,
+            0.07929604613210252
+          ]
+        }
+      },
+      "calibrated_8": {
+        "best_vs_independent": {
+          "gain": 0.026765472908505495,
+          "paired_ci95": [
+            0.023570189959210636,
+            0.030022284530700997
+          ]
+        },
+        "best_marginal_vs_independent": {
+          "gain": 0.026765472908505495,
+          "paired_ci95": [
+            0.023570189959210636,
+            0.030022284530700997
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 8.889403459004825
+}

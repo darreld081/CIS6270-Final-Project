@@ -1,0 +1,107 @@
+{
+  "scope": "Aggregate evaluation of observed pairs",
+  "validation_peptides": 1748,
+  "holdout_peptides": 1748,
+  "validation_seed": 8801,
+  "holdout_seeds": [
+    8841,
+    8842
+  ],
+  "inputs_sha256": {
+    "MOG-DFM/ckpt/peptide/cnn_epoch200_lr0.0001_embed512_hidden256_loss3.1051.ckpt": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+    "MOG-DFM/models/peptide_models.py": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685",
+    "tests/reference_calibration_report.json": "c1256143ea8811a8f59b6ed2a83165d9cf2e64a5bbfc5059f006e9ce558ce7b4",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+  },
+  "runner_sha256": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+  "calibration_runner_sha256": "64c95a54c3681f9cb0dea9715c6a42425c9370915529b78289b42d0117d1509b",
+  "length_bounds": [
+    10,
+    20,
+    35
+  ],
+  "length_smoothing_candidates": [
+    64,
+    256,
+    1024
+  ],
+  "pair_smoothing_candidates": [
+    128,
+    512,
+    2048
+  ],
+  "selected_length_smoothing": 64,
+  "selected_pair_smoothing": 512,
+  "validation_mix": {
+    "0.35": {
+      "temperature": 1.2,
+      "checkpoint_weight": 0.5,
+      "validation_pair_nll": 5.744139126614834
+    },
+    "0.6": {
+      "temperature": 2.0,
+      "checkpoint_weight": 0.25,
+      "validation_pair_nll": 5.7805955749889515
+    },
+    "0.85": {
+      "temperature": 0.7,
+      "checkpoint_weight": 0.0,
+      "validation_pair_nll": 5.7894485417594685
+    }
+  },
+  "nll_by_seed": {
+    "8841": {
+      "global_frequency": 5.815156179852243,
+      "existing_calibrated_score": 5.788183079677678,
+      "length_frequency": 5.799284940195471,
+      "length_and_distance_prior": 5.776918241645964,
+      "calibrated_score_with_new_prior": 5.762482569911924
+    },
+    "8842": {
+      "global_frequency": 5.817043231983581,
+      "existing_calibrated_score": 5.788034624323496,
+      "length_frequency": 5.802500459080891,
+      "length_and_distance_prior": 5.778729648401046,
+      "calibrated_score_with_new_prior": 5.764998110707184
+    }
+  },
+  "mean_pair_nll": {
+    "global_frequency": 5.816099705917912,
+    "existing_calibrated_score": 5.788108852000587,
+    "length_frequency": 5.80089269963818,
+    "length_and_distance_prior": 5.777823945023505,
+    "calibrated_score_with_new_prior": 5.763740340309554
+  },
+  "paired_vs_existing_score": {
+    "global_frequency": {
+      "lower_nll_gain": -0.027990853917324858,
+      "ci95": [
+        -0.03259651055695155,
+        -0.023452227053712627
+      ]
+    },
+    "length_frequency": {
+      "lower_nll_gain": -0.012783847637594308,
+      "ci95": [
+        -0.0186270630817106,
+        -0.007113199283782017
+      ]
+    },
+    "length_and_distance_prior": {
+      "lower_nll_gain": 0.010284906977081705,
+      "ci95": [
+        0.0042429559971983045,
+        0.016371227216453926
+      ]
+    },
+    "calibrated_score_with_new_prior": {
+      "lower_nll_gain": 0.024368511691032244,
+      "ci95": [
+        0.01988575166084951,
+        0.02886383249490947
+      ]
+    }
+  }
+}

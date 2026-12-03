@@ -1,0 +1,3341 @@
+{
+  "scope": "Qwen action-output LoRA trained from exact six-bit paired feedback",
+  "configuration": {
+    "train_seeds": [
+      70423,
+      70507,
+      70619,
+      70717
+    ],
+    "validation_seed": 71563,
+    "holdout_seed": 72613,
+    "train_cases_per_family_per_round": 12,
+    "validation_cases_per_family": 8,
+    "holdout_cases_per_family": 18,
+    "steps": 8,
+    "draw_seeds": [
+      73133,
+      73141
+    ],
+    "draws_per_seed_and_case": 8192,
+    "lora_rank": 2,
+    "adapter_seed": 74377,
+    "optimizer_steps_per_round": 72,
+    "learning_rate": 0.006,
+    "feature_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "dependence_thresholds": [
+      0.02,
+      0.12,
+      0.28
+    ]
+  },
+  "runner_sha256": "e7e2e77b561b034d0ba7fe638c892f12bd6ed63ff5b7c575d289ea6cd50e5ebd",
+  "benchmark_sha256": "cddd9de6c717589149fe48ddcf1255ad5ce545c7ae4dd11610c7774dd7617a0e",
+  "qwen_file_sha256": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "qwen_setup": {
+    "action_token_ids": [
+      362,
+      425
+    ],
+    "prompts": 32,
+    "cpu_seconds": 4.646492125000805
+  },
+  "feature_prompts": [
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is negligible, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is negligible, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is small, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is small, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is moderate, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is moderate, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is strong, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal two bits at once. The predicted dependence among the chosen bits is strong, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is negligible, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is negligible, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is small, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is small, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is moderate, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is moderate, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is strong, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an early step. Reveal three or more bits at once. The predicted dependence among the chosen bits is strong, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is negligible, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is negligible, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is small, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is small, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is moderate, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is moderate, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is strong, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal two bits at once. The predicted dependence among the chosen bits is strong, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is negligible, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is negligible, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is small, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is small, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is moderate, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is moderate, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is strong, and more bits remain after this draw. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter.",
+    "Choose a value-sampling action for a synthetic six-bit string. The predicted distribution is imperfect. This is an late step. Reveal three or more bits at once. The predicted dependence among the chosen bits is strong, and this draw finishes the string. A means draw each bit independently from its predicted marginal. B means draw the block together from its predicted joint distribution. Answer with one letter."
+  ],
+  "trainable_parameters": 1796,
+  "adapter_checkpoints": [
+    {
+      "file": "symbol_online_checkpoints/round_0.safetensors",
+      "sha256": "ae4cf0a36b31ae2dc6cd723fdc60eb631ae5c8d2a17950188c8a55dd64cc26c6"
+    },
+    {
+      "file": "symbol_online_checkpoints/round_1.safetensors",
+      "sha256": "c17757003e87654e0d16cb1023479b6997b638433d4cb1e958a149fe0fd9eaa6"
+    },
+    {
+      "file": "symbol_online_checkpoints/round_2.safetensors",
+      "sha256": "caf31cc6e13c6e60279dccc641aea8b4ce6fb2417ecabf04a9fd5f112afa627d"
+    },
+    {
+      "file": "symbol_online_checkpoints/round_3.safetensors",
+      "sha256": "20baffb47c48154b61f97bab733a389aa3704f00b834008ff6a5eef2cf73e664"
+    },
+    {
+      "file": "symbol_online_checkpoints/round_4.safetensors",
+      "sha256": "db9a8f07a3d9a1220ff3f5fd0667942290db97e7a95dc6c0147eeeaf95d29d1a"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "train_seed": 70423,
+      "training_cases": 36,
+      "expected_decision_visits": 47.95861816406251,
+      "feedback_by_action": [
+        [
+          1.947874610816915e-05,
+          0.000991519878555706
+        ],
+        [
+          2.006172995640481e-18,
+          5.7791570444114895e-18
+        ],
+        [
+          0.0007405085112512835,
+          0.020189592427482573
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.150266957445839
+        ],
+        [
+          0.0,
+          0.0026456211023745922
+        ],
+        [
+          0.0,
+          0.3264980627198023
+        ],
+        [
+          0.0,
+          0.008355128322534745
+        ],
+        [
+          8.581667607348503e-06,
+          0.0003960834589234537
+        ],
+        [
+          3.88270547003797e-19,
+          4.535320918011139e-18
+        ],
+        [
+          0.00036455546857951007,
+          0.00921992498966008
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.09015501716718523
+        ],
+        [
+          0.0,
+          0.0038317645011228733
+        ],
+        [
+          0.0,
+          0.2400501341743734
+        ],
+        [
+          0.0,
+          0.016873467148377973
+        ],
+        [
+          5.936587153127606e-06,
+          0.0003219457516998257
+        ],
+        [
+          9.367656381330625e-17,
+          2.6992563145475824e-16
+        ],
+        [
+          0.00023153411847609727,
+          0.00616106191695297
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.10139980855380752
+        ],
+        [
+          0.0,
+          0.1235883000680703
+        ],
+        [
+          0.0,
+          0.2797619311046836
+        ],
+        [
+          0.0,
+          0.390303851638409
+        ],
+        [
+          3.137080884056414e-06,
+          0.0001225626118682321
+        ],
+        [
+          8.067399143301117e-18,
+          7.76028087249252e-17
+        ],
+        [
+          0.00011667256218580646,
+          0.0025528258182970155
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.04817388047003881
+        ],
+        [
+          0.0,
+          0.07183886666334006
+        ],
+        [
+          0.0,
+          0.14499942236431082
+        ],
+        [
+          0.0,
+          0.26575961632795064
+        ]
+      ],
+      "weighted_fit_loss": 0.019697871059179306,
+      "cpu_seconds": 2.4880243329971563
+    },
+    {
+      "round": 2,
+      "train_seed": 70507,
+      "training_cases": 36,
+      "expected_decision_visits": 47.95861816406251,
+      "feedback_by_action": [
+        [
+          0.00042184918064634144,
+          0.0008813459500248477
+        ],
+        [
+          1.856940168315813e-18,
+          6.057778028262569e-18
+        ],
+        [
+          0.000985774351438436,
+          0.03665891326960703
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0989296858503354
+        ],
+        [
+          0.0,
+          0.002259892867877099
+        ],
+        [
+          0.0,
+          0.35705766094585883
+        ],
+        [
+          0.0,
+          0.008396780836995198
+        ],
+        [
+          0.00017896266927813306,
+          0.00037285906324281134
+        ],
+        [
+          3.853158116539294e-19,
+          4.5989622067929175e-18
+        ],
+        [
+          0.00042317751887574733,
+          0.016899108136243582
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.05735311847681922
+        ],
+        [
+          0.0,
+          0.002956151857080315
+        ],
+        [
+          0.0,
+          0.262335070534278
+        ],
+        [
+          0.0,
+          0.017388555984719015
+        ],
+        [
+          0.00011773451208275011,
+          0.00027956883023049655
+        ],
+        [
+          8.674796939480107e-17,
+          2.829820088883867e-16
+        ],
+        [
+          0.00036985693016205535,
+          0.010848426967882992
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.07895546640933541
+        ],
+        [
+          0.0,
+          0.10556928111368744
+        ],
+        [
+          0.0,
+          0.29639989993953025
+        ],
+        [
+          0.0,
+          0.39224961909963296
+        ],
+        [
+          5.9192947317995124e-05,
+          0.00010857665119722131
+        ],
+        [
+          8.006006308809427e-18,
+          7.822523942214581e-17
+        ],
+        [
+          0.00013111441901762495,
+          0.004600017452752115
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.03508177805442354
+        ],
+        [
+          0.0,
+          0.05689478750738555
+        ],
+        [
+          0.0,
+          0.1547401724009173
+        ],
+        [
+          0.0,
+          0.2750372380671089
+        ]
+      ],
+      "weighted_fit_loss": 0.020493093878030777,
+      "cpu_seconds": 2.429431707976619
+    },
+    {
+      "round": 3,
+      "train_seed": 70619,
+      "training_cases": 36,
+      "expected_decision_visits": 47.95861816406251,
+      "feedback_by_action": [
+        [
+          0.0002325384146443749,
+          0.00039465329435439184
+        ],
+        [
+          2.1388415979909052e-18,
+          5.6280644780061086e-18
+        ],
+        [
+          0.00041541139301168274,
+          0.039356860781246304
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.09543109307294309
+        ],
+        [
+          0.0,
+          0.0018267508805795223
+        ],
+        [
+          0.0,
+          0.39102509351079817
+        ],
+        [
+          0.0,
+          0.009344954692836907
+        ],
+        [
+          9.683564263178171e-05,
+          0.00016888455011962613
+        ],
+        [
+          4.335362284804761e-19,
+          4.4744319364646585e-18
+        ],
+        [
+          0.00017972453834463485,
+          0.01798888001614252
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.05419363098382268
+        ],
+        [
+          0.0,
+          0.0023958525803444114
+        ],
+        [
+          0.0,
+          0.2863171356287526
+        ],
+        [
+          0.0,
+          0.018796616683189975
+        ],
+        [
+          7.520982243562648e-05,
+          0.00011153488787170626
+        ],
+        [
+          9.991638872122822e-17,
+          2.629073309502183e-16
+        ],
+        [
+          0.00012548602219581505,
+          0.01201792048187532
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.06797066218433714
+        ],
+        [
+          0.0,
+          0.08533536256421487
+        ],
+        [
+          0.0,
+          0.32293342794676344
+        ],
+        [
+          0.0,
+          0.4365428835082386
+        ],
+        [
+          3.323361837044899e-05,
+          4.5705505936596976e-05
+        ],
+        [
+          9.007919413983231e-18,
+          7.560844570437213e-17
+        ],
+        [
+          6.011243663012073e-05,
+          0.0048302076933528035
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.03024133146722021
+        ],
+        [
+          0.0,
+          0.04592983452579851
+        ],
+        [
+          0.0,
+          0.1685415740183333
+        ],
+        [
+          0.0,
+          0.2984944122122863
+        ]
+      ],
+      "weighted_fit_loss": 0.017466973513364792,
+      "cpu_seconds": 2.419851540995296
+    },
+    {
+      "round": 4,
+      "train_seed": 70717,
+      "training_cases": 36,
+      "expected_decision_visits": 47.95861816406251,
+      "feedback_by_action": [
+        [
+          0.00014033596627420258,
+          0.00014630427815852872
+        ],
+        [
+          1.826757251114992e-18,
+          5.613590674328297e-18
+        ],
+        [
+          0.0003648501771241512,
+          0.02667526280008324
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.12070872052800466
+        ],
+        [
+          0.0,
+          0.002341435230817301
+        ],
+        [
+          0.0,
+          0.3006514751354917
+        ],
+        [
+          0.0,
+          0.007991869637067925
+        ],
+        [
+          5.925884526685666e-05,
+          6.117313195342119e-05
+        ],
+        [
+          3.9985574993577016e-19,
+          4.340446011992377e-18
+        ],
+        [
+          0.0001531743613973406,
+          0.012302324065296891
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.07565315929454057
+        ],
+        [
+          0.0,
+          0.003407943108899624
+        ],
+        [
+          0.0,
+          0.2207914644445783
+        ],
+        [
+          0.0,
+          0.015649295223928397
+        ],
+        [
+          4.39574909095123e-05,
+          4.955097889706174e-05
+        ],
+        [
+          8.533481762047081e-17,
+          2.6223433837156423e-16
+        ],
+        [
+          0.00011050737844684274,
+          0.008495666703979065
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0854048895126531
+        ],
+        [
+          0.0,
+          0.10937847435389396
+        ],
+        [
+          0.0,
+          0.2626150884919785
+        ],
+        [
+          0.0,
+          0.373334481617316
+        ],
+        [
+          1.845546122524557e-05,
+          1.8215133590127697e-05
+        ],
+        [
+          8.308113915332119e-18,
+          7.262615671088863e-17
+        ],
+        [
+          5.189834982575801e-05,
+          0.003303058098980707
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.04133338290641051
+        ],
+        [
+          0.0,
+          0.06339388149862776
+        ],
+        [
+          0.0,
+          0.13475574858357364
+        ],
+        [
+          0.0,
+          0.24674845144138155
+        ]
+      ],
+      "weighted_fit_loss": 0.014376494102180004,
+      "cpu_seconds": 2.4746177089982666
+    }
+  ],
+  "validation_tv": {
+    "independent": 0.06926938893141348,
+    "fixed_joint": 0.062159932712639095,
+    "qwen_round_0": 0.058714761519792935,
+    "qwen_round_1": 0.06205981801265564,
+    "feedback_table_round_1": 0.062159932712639095,
+    "qwen_round_2": 0.06208214861923472,
+    "feedback_table_round_2": 0.062159932712639095,
+    "qwen_round_3": 0.06210453610281964,
+    "feedback_table_round_3": 0.062159932712639095,
+    "qwen_round_4": 0.062124657559597306,
+    "feedback_table_round_4": 0.062159932712639095
+  },
+  "validation_selected_qwen": "qwen_round_0",
+  "validation_selected_feedback_table": "feedback_table_round_1",
+  "qwen_joint_probabilities": {
+    "qwen_round_0": [
+      0.501887321472168,
+      0.5342100858688354,
+      0.50495845079422,
+      0.542800784111023,
+      0.6275188326835632,
+      0.6579038500785828,
+      0.5383153557777405,
+      0.5560648441314697,
+      0.5520152449607849,
+      0.5747975707054138,
+      0.5763939023017883,
+      0.5939391255378723,
+      0.6997339725494385,
+      0.7074382901191711,
+      0.61028653383255,
+      0.6153669357299805,
+      0.5141430497169495,
+      0.5443070530891418,
+      0.5223582983016968,
+      0.5525071620941162,
+      0.6473642587661743,
+      0.6731879115104675,
+      0.5561613440513611,
+      0.5673130750656128,
+      0.5537645220756531,
+      0.5821523666381836,
+      0.578870415687561,
+      0.5998945236206055,
+      0.702610194683075,
+      0.7114982604980469,
+      0.6132745742797852,
+      0.6195319890975952
+    ],
+    "qwen_round_1": [
+      0.9911942481994629,
+      0.9925864338874817,
+      0.9909822344779968,
+      0.992420494556427,
+      0.9945725798606873,
+      0.9952719807624817,
+      0.9931102991104126,
+      0.9936580061912537,
+      0.9894291758537292,
+      0.9908734560012817,
+      0.9899592995643616,
+      0.990969717502594,
+      0.9941378831863403,
+      0.99456387758255,
+      0.9925475716590881,
+      0.9928430318832397,
+      0.9919956922531128,
+      0.9931818842887878,
+      0.99201899766922,
+      0.9930076599121094,
+      0.9952216744422913,
+      0.9957122802734375,
+      0.9939338564872742,
+      0.9942341446876526,
+      0.9897827506065369,
+      0.9915565252304077,
+      0.990304172039032,
+      0.9915076494216919,
+      0.9943825006484985,
+      0.9948157668113708,
+      0.9928708672523499,
+      0.9932698607444763
+    ],
+    "qwen_round_2": [
+      0.9902751445770264,
+      0.9913591146469116,
+      0.9909104704856873,
+      0.9919163584709167,
+      0.9946728348731995,
+      0.9950628876686096,
+      0.9944512248039246,
+      0.9946277737617493,
+      0.9877362847328186,
+      0.9889335632324219,
+      0.9893603324890137,
+      0.9897475242614746,
+      0.9939507246017456,
+      0.993955671787262,
+      0.9939672946929932,
+      0.9937164187431335,
+      0.9911476373672485,
+      0.9922796487808228,
+      0.9920437932014465,
+      0.9928580522537231,
+      0.9954268932342529,
+      0.9957703948020935,
+      0.99527907371521,
+      0.9954440593719482,
+      0.9879239201545715,
+      0.9897035956382751,
+      0.9895938634872437,
+      0.9903952479362488,
+      0.9942343831062317,
+      0.9943379759788513,
+      0.9942400455474854,
+      0.9942172765731812
+    ],
+    "qwen_round_3": [
+      0.984601616859436,
+      0.9838467836380005,
+      0.9885451197624207,
+      0.987933337688446,
+      0.9937653541564941,
+      0.993091344833374,
+      0.9955701231956482,
+      0.995018720626831,
+      0.979955792427063,
+      0.9791591167449951,
+      0.9861286878585815,
+      0.9837754368782043,
+      0.9926727414131165,
+      0.9910095930099487,
+      0.9954553842544556,
+      0.9941384792327881,
+      0.9855766892433167,
+      0.9861598610877991,
+      0.9899511933326721,
+      0.9901049733161926,
+      0.9948078989982605,
+      0.9946765899658203,
+      0.9963986873626709,
+      0.9962867498397827,
+      0.9788188934326172,
+      0.9797849059104919,
+      0.9856533408164978,
+      0.9845460653305054,
+      0.9929080009460449,
+      0.9917104840278625,
+      0.9955392479896545,
+      0.9947066903114319
+    ],
+    "qwen_round_4": [
+      0.9529169797897339,
+      0.9265556931495667,
+      0.9784819483757019,
+      0.9656117558479309,
+      0.9941885471343994,
+      0.9900848865509033,
+      0.9966979026794434,
+      0.9945953488349915,
+      0.9401276707649231,
+      0.9159603118896484,
+      0.9745487570762634,
+      0.9547794461250305,
+      0.9938672184944153,
+      0.988014280796051,
+      0.9972297549247742,
+      0.9943200349807739,
+      0.9550832509994507,
+      0.9447119832038879,
+      0.9817166924476624,
+      0.976983368396759,
+      0.9957017302513123,
+      0.9943194389343262,
+      0.9976491332054138,
+      0.9970719814300537,
+      0.9286432266235352,
+      0.9144704937934875,
+      0.9709081053733826,
+      0.956951916217804,
+      0.9940033555030823,
+      0.9897426962852478,
+      0.9971700310707092,
+      0.9952357411384583
+    ]
+  },
+  "selected_table_joint_probabilities": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "holdout": {
+    "independent": {
+      "tv": 0.0670311748774164,
+      "paired_decision_regret": 0.04811428556438263,
+      "sampled_tv": 0.07553750232506082,
+      "tv_by_family": {
+        "independent bits": 6.500153424774761e-16,
+        "paired bits": 0.10529871366823969,
+        "three-bit interactions": 0.09579481096400887
+      }
+    },
+    "fixed_joint": {
+      "tv": 0.060012420777798337,
+      "paired_decision_regret": 1.7314608395091983e-05,
+      "sampled_tv": 0.06856147754249003,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.1009653279920263,
+        "three-bit interactions": 0.07907193434136807
+      }
+    },
+    "qwen_round_0": {
+      "tv": 0.053872407175105774,
+      "paired_decision_regret": 0.01928872559630074,
+      "sampled_tv": 0.062386490081031816,
+      "tv_by_family": {
+        "independent bits": 6.503887898924433e-16,
+        "paired bits": 0.09235106862603876,
+        "three-bit interactions": 0.0692661528992779
+      }
+    },
+    "qwen_round_1": {
+      "tv": 0.05985755674382478,
+      "paired_decision_regret": 0.00031903032089939515,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.10075795635196007,
+        "three-bit interactions": 0.07881471387951364
+      }
+    },
+    "qwen_round_2": {
+      "tv": 0.05989044964728712,
+      "paired_decision_regret": 0.0002749493888586307,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.100806818827194,
+        "three-bit interactions": 0.07886453011466667
+      }
+    },
+    "qwen_round_3": {
+      "tv": 0.059921119534360336,
+      "paired_decision_regret": 0.0002555694520468309,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.10085818329165254,
+        "three-bit interactions": 0.07890517531142784
+      }
+    },
+    "qwen_round_4": {
+      "tv": 0.05994812054002317,
+      "paired_decision_regret": 0.00022534933520225372,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.10090037786509669,
+        "three-bit interactions": 0.07894398375497216
+      }
+    },
+    "feedback_table_round_1": {
+      "tv": 0.060012420777798337,
+      "paired_decision_regret": 1.7314608395091983e-05,
+      "sampled_tv": 0.06856147754249003,
+      "tv_by_family": {
+        "independent bits": 6.513043383936533e-16,
+        "paired bits": 0.1009653279920263,
+        "three-bit interactions": 0.07907193434136807
+      }
+    }
+  },
+  "paired_tv_comparisons": {
+    "qwen_round_0_to_qwen_round_0": {
+      "tv_reduction": 0.0,
+      "paired_case_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "fixed_joint_to_qwen_round_0": {
+      "tv_reduction": 0.006140013602692562,
+      "paired_case_ci95": [
+        0.0015960974276558626,
+        0.010422397727891428
+      ]
+    },
+    "feedback_table_round_1_to_qwen_round_0": {
+      "tv_reduction": 0.006140013602692562,
+      "paired_case_ci95": [
+        0.0015960974276558626,
+        0.010422397727891428
+      ]
+    },
+    "qwen_round_0_to_qwen_round_1": {
+      "tv_reduction": -0.0059851495687190046,
+      "paired_case_ci95": [
+        -0.010190486750127561,
+        -0.0015180199745553104
+      ]
+    },
+    "fixed_joint_to_qwen_round_1": {
+      "tv_reduction": 0.0001548640339735577,
+      "paired_case_ci95": [
+        8.10171821270011e-05,
+        0.00022448389539023845
+      ]
+    },
+    "feedback_table_round_1_to_qwen_round_1": {
+      "tv_reduction": 0.0001548640339735577,
+      "paired_case_ci95": [
+        8.10171821270011e-05,
+        0.00022448389539023845
+      ]
+    },
+    "qwen_round_0_to_qwen_round_2": {
+      "tv_reduction": -0.006018042472181344,
+      "paired_case_ci95": [
+        -0.010237517036787987,
+        -0.0015388751952076407
+      ]
+    },
+    "fixed_joint_to_qwen_round_2": {
+      "tv_reduction": 0.00012197113051121838,
+      "paired_case_ci95": [
+        6.015319499892333e-05,
+        0.00018096030994302486
+      ]
+    },
+    "feedback_table_round_1_to_qwen_round_2": {
+      "tv_reduction": 0.00012197113051121838,
+      "paired_case_ci95": [
+        6.015319499892333e-05,
+        0.00018096030994302486
+      ]
+    },
+    "qwen_round_0_to_qwen_round_3": {
+      "tv_reduction": -0.006048712359254561,
+      "paired_case_ci95": [
+        -0.010279667716987042,
+        -0.0015634532446861969
+      ]
+    },
+    "fixed_joint_to_qwen_round_3": {
+      "tv_reduction": 9.130124343800089e-05,
+      "paired_case_ci95": [
+        3.6013515125113025e-05,
+        0.00014321788162895407
+      ]
+    },
+    "feedback_table_round_1_to_qwen_round_3": {
+      "tv_reduction": 9.130124343800089e-05,
+      "paired_case_ci95": [
+        3.6013515125113025e-05,
+        0.00014321788162895407
+      ]
+    },
+    "qwen_round_0_to_qwen_round_4": {
+      "tv_reduction": -0.006075713364917398,
+      "paired_case_ci95": [
+        -0.010321903953693234,
+        -0.0015810598723904415
+      ]
+    },
+    "fixed_joint_to_qwen_round_4": {
+      "tv_reduction": 6.430023777516392e-05,
+      "paired_case_ci95": [
+        1.7722593404030704e-05,
+        0.0001082409022235998
+      ]
+    },
+    "feedback_table_round_1_to_qwen_round_4": {
+      "tv_reduction": 6.430023777516392e-05,
+      "paired_case_ci95": [
+        1.7722593404030704e-05,
+        0.0001082409022235998
+      ]
+    }
+  },
+  "case_metrics": [
+    {
+      "family": "independent bits",
+      "case_seed": 657200656,
+      "scores": {
+        "independent": {
+          "tv": 6.455339734978693e-16,
+          "paired_decision_regret": 4.233245041477526e-17,
+          "sampled_tv": 0.023975216605751914
+        },
+        "fixed_joint": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 7.203179420881997e-18,
+          "sampled_tv": 0.018981284066964997
+        },
+        "qwen_round_0": {
+          "tv": 6.607128039126664e-16,
+          "paired_decision_regret": 2.339215764004206e-17,
+          "sampled_tv": 0.025058248570440977
+        },
+        "qwen_round_1": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 7.483208278932876e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 7.523157686779225e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 7.761701369497478e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 9.225715667717496e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.626643678231403e-16,
+          "paired_decision_regret": 7.203179420881997e-18,
+          "sampled_tv": 0.018981284066964997
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3711379541,
+      "scores": {
+        "independent": {
+          "tv": 7.023461673361098e-16,
+          "paired_decision_regret": 4.244599101830769e-17,
+          "sampled_tv": 0.02696251456815829
+        },
+        "fixed_joint": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 3.0662994551695943e-18,
+          "sampled_tv": 0.019775614302787087
+        },
+        "qwen_round_0": {
+          "tv": 6.982261990806649e-16,
+          "paired_decision_regret": 2.1420805395087307e-17,
+          "sampled_tv": 0.022051518424766117
+        },
+        "qwen_round_1": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 3.3888889920393936e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 3.433077729944796e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 3.6947247056617245e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 5.271291071857942e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.89986262569775e-16,
+          "paired_decision_regret": 3.0662994551695943e-18,
+          "sampled_tv": 0.019775614302787087
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3891304345,
+      "scores": {
+        "independent": {
+          "tv": 6.635317295611287e-16,
+          "paired_decision_regret": 5.246004535119317e-17,
+          "sampled_tv": 0.02434821797777121
+        },
+        "fixed_joint": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 1.6860003698334473e-18,
+          "sampled_tv": 0.02195086194674886
+        },
+        "qwen_round_0": {
+          "tv": 6.422813669804128e-16,
+          "paired_decision_regret": 2.557466123708043e-17,
+          "sampled_tv": 0.01890996643801545
+        },
+        "qwen_round_1": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 2.1121563260336974e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 2.1688037440997272e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 2.501303186696617e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 4.46891238255806e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.279698983036042e-16,
+          "paired_decision_regret": 1.6860003698334473e-18,
+          "sampled_tv": 0.02195086194674886
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3652493222,
+      "scores": {
+        "independent": {
+          "tv": 5.37330596683816e-16,
+          "paired_decision_regret": 4.341988875368357e-17,
+          "sampled_tv": 0.0228519695567536
+        },
+        "fixed_joint": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 2.918651788815774e-18,
+          "sampled_tv": 0.021947279685480332
+        },
+        "qwen_round_0": {
+          "tv": 5.199833619240479e-16,
+          "paired_decision_regret": 2.1850683602256805e-17,
+          "sampled_tv": 0.02855838635550154
+        },
+        "qwen_round_1": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 3.255633883848436e-18
+        },
+        "qwen_round_2": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 3.3016543990939306e-18
+        },
+        "qwen_round_3": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 3.5714867349911414e-18
+        },
+        "qwen_round_4": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 5.181531821478362e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 5.173812767100827e-16,
+          "paired_decision_regret": 2.918651788815774e-18,
+          "sampled_tv": 0.021947279685480332
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 2527155049,
+      "scores": {
+        "independent": {
+          "tv": 6.980093586461678e-16,
+          "paired_decision_regret": 4.325438810073618e-17,
+          "sampled_tv": 0.023140800705776888
+        },
+        "fixed_joint": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 4.6471317281709815e-18,
+          "sampled_tv": 0.02563760147682162
+        },
+        "qwen_round_0": {
+          "tv": 7.1579027427493e-16,
+          "paired_decision_regret": 2.2610416123682527e-17,
+          "sampled_tv": 0.022164107603353314
+        },
+        "qwen_round_1": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 4.962894278255571e-18
+        },
+        "qwen_round_2": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 5.006622906195193e-18
+        },
+        "qwen_round_3": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 5.2653869331954336e-18
+        },
+        "qwen_round_4": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 6.823705629818467e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 7.194765616613807e-16,
+          "paired_decision_regret": 4.6471317281709815e-18,
+          "sampled_tv": 0.02563760147682162
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1481668234,
+      "scores": {
+        "independent": {
+          "tv": 7.203439233993691e-16,
+          "paired_decision_regret": 3.4915727837114686e-17,
+          "sampled_tv": 0.01996177337655701
+        },
+        "fixed_joint": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 8.403825657882178e-18,
+          "sampled_tv": 0.02955682533005457
+        },
+        "qwen_round_0": {
+          "tv": 7.316196259932184e-16,
+          "paired_decision_regret": 2.055098232573217e-17,
+          "sampled_tv": 0.02491579242432363
+        },
+        "qwen_round_1": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 8.614357758521388e-18
+        },
+        "qwen_round_2": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 8.645108165447486e-18
+        },
+        "qwen_round_3": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 8.827797043849947e-18
+        },
+        "qwen_round_4": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 9.955618934923591e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 7.26415455565288e-16,
+          "paired_decision_regret": 8.403825657882178e-18,
+          "sampled_tv": 0.02955682533005457
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 432947473,
+      "scores": {
+        "independent": {
+          "tv": 6.184289191857317e-16,
+          "paired_decision_regret": 4.0609163247262666e-17,
+          "sampled_tv": 0.024945486776269846
+        },
+        "fixed_joint": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 8.618397860652667e-18,
+          "sampled_tv": 0.02598572090524194
+        },
+        "qwen_round_0": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 2.3387617543489936e-17,
+          "sampled_tv": 0.023773728783276618
+        },
+        "qwen_round_1": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 8.881121935143765e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 8.918670658309531e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 9.137500706836724e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 1.045554954354315e-17
+        },
+        "feedback_table_round_1": {
+          "tv": 6.379445582904708e-16,
+          "paired_decision_regret": 8.618397860652667e-18,
+          "sampled_tv": 0.02598572090524194
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 190819568,
+      "scores": {
+        "independent": {
+          "tv": 7.190428807923865e-16,
+          "paired_decision_regret": 3.765805421975584e-17,
+          "sampled_tv": 0.02145651537473539
+        },
+        "fixed_joint": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 3.953555483898221e-18,
+          "sampled_tv": 0.016683495714841085
+        },
+        "qwen_round_0": {
+          "tv": 7.225123277443402e-16,
+          "paired_decision_regret": 1.9569661791477413e-17,
+          "sampled_tv": 0.02075017099959023
+        },
+        "qwen_round_1": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 4.227599391445052e-18
+        },
+        "qwen_round_2": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 4.266085057280873e-18
+        },
+        "qwen_round_3": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 4.493597110959981e-18
+        },
+        "qwen_round_4": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 5.873718410521199e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 7.355227538141662e-16,
+          "paired_decision_regret": 3.953555483898221e-18,
+          "sampled_tv": 0.016683495714841085
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1646075535,
+      "scores": {
+        "independent": {
+          "tv": 7.548215524844082e-16,
+          "paired_decision_regret": 4.357755115994086e-17,
+          "sampled_tv": 0.022600720972669647
+        },
+        "fixed_joint": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 2.7895168795553036e-18,
+          "sampled_tv": 0.02284067484035003
+        },
+        "qwen_round_0": {
+          "tv": 7.32920668600201e-16,
+          "paired_decision_regret": 2.1872273858180193e-17,
+          "sampled_tv": 0.022629788903005283
+        },
+        "qwen_round_1": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 3.1261679339038475e-18
+        },
+        "qwen_round_2": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 3.1716800208247357e-18
+        },
+        "qwen_round_3": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 3.4408168394710486e-18
+        },
+        "qwen_round_4": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 5.056246604638491e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 7.298849025172416e-16,
+          "paired_decision_regret": 2.7895168795553036e-18,
+          "sampled_tv": 0.02284067484035003
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 948668864,
+      "scores": {
+        "independent": {
+          "tv": 5.199833619240479e-16,
+          "paired_decision_regret": 5.699486634704799e-17,
+          "sampled_tv": 0.02366432869838927
+        },
+        "fixed_joint": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 1.8525365345695133e-18,
+          "sampled_tv": 0.02184365083615761
+        },
+        "qwen_round_0": {
+          "tv": 5.499073418846478e-16,
+          "paired_decision_regret": 2.77664276182964e-17,
+          "sampled_tv": 0.020875256731701805
+        },
+        "qwen_round_1": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 2.3195941644304712e-18
+        },
+        "qwen_round_2": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 2.3821944801745033e-18
+        },
+        "qwen_round_3": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 2.7457989088713196e-18
+        },
+        "qwen_round_4": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 4.881103529973626e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 5.282232984349378e-16,
+          "paired_decision_regret": 1.8525365345695133e-18,
+          "sampled_tv": 0.02184365083615761
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 2405774332,
+      "scores": {
+        "independent": {
+          "tv": 6.182120787512346e-16,
+          "paired_decision_regret": 4.8124747702953926e-17,
+          "sampled_tv": 0.017816555212836035
+        },
+        "fixed_joint": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 1.5623454081578314e-18,
+          "sampled_tv": 0.022319733203411015
+        },
+        "qwen_round_0": {
+          "tv": 5.880712583561376e-16,
+          "paired_decision_regret": 2.3434977319974028e-17,
+          "sampled_tv": 0.0260495088186944
+        },
+        "qwen_round_1": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 1.9510402195387165e-18
+        },
+        "qwen_round_2": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 2.0030452768803143e-18
+        },
+        "qwen_round_3": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 2.3092452532655766e-18
+        },
+        "qwen_round_4": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 4.1298359591043524e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 1.5623454081578314e-18,
+          "sampled_tv": 0.022319733203411015
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1498333124,
+      "scores": {
+        "independent": {
+          "tv": 6.891189008317866e-16,
+          "paired_decision_regret": 4.2616854710281676e-17,
+          "sampled_tv": 0.02297655428159897
+        },
+        "fixed_joint": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 4.578895220282419e-18,
+          "sampled_tv": 0.02279868023628996
+        },
+        "qwen_round_0": {
+          "tv": 6.520391865327824e-16,
+          "paired_decision_regret": 2.2346585536613227e-17,
+          "sampled_tv": 0.02317822799846826
+        },
+        "qwen_round_1": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 4.895898841525288e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 4.939326454820462e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 5.193267419904937e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 6.70504981718544e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.472686969738461e-16,
+          "paired_decision_regret": 4.578895220282419e-18,
+          "sampled_tv": 0.02279868023628996
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 931729314,
+      "scores": {
+        "independent": {
+          "tv": 5.789639601072594e-16,
+          "paired_decision_regret": 4.0880131689188836e-17,
+          "sampled_tv": 0.023329837524775132
+        },
+        "fixed_joint": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 8.250449701048856e-18,
+          "sampled_tv": 0.024761896579386614
+        },
+        "qwen_round_0": {
+          "tv": 5.906733435701028e-16,
+          "paired_decision_regret": 2.321932590644702e-17,
+          "sampled_tv": 0.02361350875959621
+        },
+        "qwen_round_1": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 8.51096506252468e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 8.548797543482804e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 8.772837096210469e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 1.0148998849147803e-17
+        },
+        "feedback_table_round_1": {
+          "tv": 6.171278765787491e-16,
+          "paired_decision_regret": 8.250449701048856e-18,
+          "sampled_tv": 0.024761896579386614
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3262486686,
+      "scores": {
+        "independent": {
+          "tv": 6.010816844259637e-16,
+          "paired_decision_regret": 4.64141825300516e-17,
+          "sampled_tv": 0.02057244828433874
+        },
+        "fixed_joint": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 3.586290533807765e-18,
+          "sampled_tv": 0.023356360842343254
+        },
+        "qwen_round_0": {
+          "tv": 6.097553018058477e-16,
+          "paired_decision_regret": 2.3423162529336937e-17,
+          "sampled_tv": 0.023738795224484605
+        },
+        "qwen_round_1": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 3.933556769550781e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 3.98224694678984e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 4.270601978987516e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 6.021515300015747e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.292709409105868e-16,
+          "paired_decision_regret": 3.586290533807765e-18,
+          "sampled_tv": 0.023356360842343254
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3502292522,
+      "scores": {
+        "independent": {
+          "tv": 6.650496126026084e-16,
+          "paired_decision_regret": 3.9486158862210956e-17,
+          "sampled_tv": 0.02686951873835554
+        },
+        "fixed_joint": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.1238430408567638e-17,
+          "sampled_tv": 0.01928761383801842
+        },
+        "qwen_round_0": {
+          "tv": 6.808789643208968e-16,
+          "paired_decision_regret": 2.410910210612904e-17,
+          "sampled_tv": 0.021523598166646396
+        },
+        "qwen_round_1": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.145863794794475e-17
+        },
+        "qwen_round_2": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.1491415782628942e-17
+        },
+        "qwen_round_3": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.1687756953358614e-17
+        },
+        "qwen_round_4": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.291044264268904e-17
+        },
+        "feedback_table_round_1": {
+          "tv": 7.034303695085953e-16,
+          "paired_decision_regret": 1.1238430408567638e-17,
+          "sampled_tv": 0.01928761383801842
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3448793600,
+      "scores": {
+        "independent": {
+          "tv": 5.86770215749155e-16,
+          "paired_decision_regret": 5.2263745258461735e-17,
+          "sampled_tv": 0.018965830233453333
+        },
+        "fixed_joint": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 2.4377586429918983e-18,
+          "sampled_tv": 0.022755018885983642
+        },
+        "qwen_round_0": {
+          "tv": 5.859028540111666e-16,
+          "paired_decision_regret": 2.57848350770815e-17,
+          "sampled_tv": 0.022248553076142444
+        },
+        "qwen_round_1": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 2.8555459670624e-18
+        },
+        "qwen_round_2": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 2.9120074865149615e-18
+        },
+        "qwen_round_3": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 3.241686142312328e-18
+        },
+        "qwen_round_4": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 5.196485178576159e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 5.924080670460796e-16,
+          "paired_decision_regret": 2.4377586429918983e-18,
+          "sampled_tv": 0.022755018885983642
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1720144893,
+      "scores": {
+        "independent": {
+          "tv": 7.32920668600201e-16,
+          "paired_decision_regret": 4.86241004999808e-17,
+          "sampled_tv": 0.02211959371417798
+        },
+        "fixed_joint": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 2.9415464209900696e-18,
+          "sampled_tv": 0.023850553100778507
+        },
+        "qwen_round_0": {
+          "tv": 7.316196259932184e-16,
+          "paired_decision_regret": 2.426494634935142e-17,
+          "sampled_tv": 0.024947963929767798
+        },
+        "qwen_round_1": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 3.319102634892454e-18
+        },
+        "qwen_round_2": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 3.3707428111896004e-18
+        },
+        "qwen_round_3": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 3.674697715457171e-18
+        },
+        "qwen_round_4": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 5.4952521718571915e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 7.3075226425523e-16,
+          "paired_decision_regret": 2.9415464209900696e-18,
+          "sampled_tv": 0.023850553100778507
+        }
+      }
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1779072146,
+      "scores": {
+        "independent": {
+          "tv": 6.487865800153259e-16,
+          "paired_decision_regret": 4.5982565936744324e-17,
+          "sampled_tv": 0.02407179416617513
+        },
+        "fixed_joint": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 2.780012469281034e-18,
+          "sampled_tv": 0.022997686780552765
+        },
+        "qwen_round_0": {
+          "tv": 6.561591547882273e-16,
+          "paired_decision_regret": 2.2979149155047024e-17,
+          "sampled_tv": 0.024160037995581363
+        },
+        "qwen_round_1": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 3.1355772088396963e-18
+        },
+        "qwen_round_2": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 3.1837467560528567e-18
+        },
+        "qwen_round_3": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 3.4690892940346434e-18
+        },
+        "qwen_round_4": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 5.180623514678195e-18
+        },
+        "feedback_table_round_1": {
+          "tv": 6.409803243734302e-16,
+          "paired_decision_regret": 2.780012469281034e-18,
+          "sampled_tv": 0.022997686780552765
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 431745299,
+      "scores": {
+        "independent": {
+          "tv": 0.09476681716679236,
+          "paired_decision_regret": 0.09073950708286019,
+          "sampled_tv": 0.1003269371374933
+        },
+        "fixed_joint": {
+          "tv": 0.07035856242552695,
+          "paired_decision_regret": 1.6377607062523697e-17,
+          "sampled_tv": 0.07253966275242191
+        },
+        "qwen_round_0": {
+          "tv": 0.06470864338307357,
+          "paired_decision_regret": 0.0384730847581291,
+          "sampled_tv": 0.061868380775396845
+        },
+        "qwen_round_1": {
+          "tv": 0.07002372955854885,
+          "paired_decision_regret": 0.0006080387920116804
+        },
+        "qwen_round_2": {
+          "tv": 0.07008803309695294,
+          "paired_decision_regret": 0.0004911320020025298
+        },
+        "qwen_round_3": {
+          "tv": 0.07014227542010754,
+          "paired_decision_regret": 0.0003929443689468073
+        },
+        "qwen_round_4": {
+          "tv": 0.07020157696568409,
+          "paired_decision_regret": 0.0002858478326992154
+        },
+        "feedback_table_round_1": {
+          "tv": 0.07035856242552695,
+          "paired_decision_regret": 1.6377607062523697e-17,
+          "sampled_tv": 0.07253966275242191
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 90522889,
+      "scores": {
+        "independent": {
+          "tv": 0.09823946385017812,
+          "paired_decision_regret": 0.08351546974062292,
+          "sampled_tv": 0.09845282241444153
+        },
+        "fixed_joint": {
+          "tv": 0.08941459505048639,
+          "paired_decision_regret": 2.2566459594337273e-17,
+          "sampled_tv": 0.08909999157635833
+        },
+        "qwen_round_0": {
+          "tv": 0.07756751085421174,
+          "paired_decision_regret": 0.035409141136927016,
+          "sampled_tv": 0.0804791590530162
+        },
+        "qwen_round_1": {
+          "tv": 0.089176687499859,
+          "paired_decision_regret": 0.0005595666402752119
+        },
+        "qwen_round_2": {
+          "tv": 0.08922239173490572,
+          "paired_decision_regret": 0.0004519893034348679
+        },
+        "qwen_round_3": {
+          "tv": 0.0892609435039619,
+          "paired_decision_regret": 0.0003616645153843256
+        },
+        "qwen_round_4": {
+          "tv": 0.08930308188399634,
+          "paired_decision_regret": 0.00026315261072908574
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08941459505048639,
+          "paired_decision_regret": 2.2566459594337273e-17,
+          "sampled_tv": 0.08909999157635833
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 413964883,
+      "scores": {
+        "independent": {
+          "tv": 0.1408621212424095,
+          "paired_decision_regret": 0.06924703869207441,
+          "sampled_tv": 0.14105854433414797
+        },
+        "fixed_joint": {
+          "tv": 0.08529853826293593,
+          "paired_decision_regret": 1.2293311622876802e-17,
+          "sampled_tv": 0.08387762023647607
+        },
+        "qwen_round_0": {
+          "tv": 0.10343791535485307,
+          "paired_decision_regret": 0.027652996397452567,
+          "sampled_tv": 0.1004541287471076
+        },
+        "qwen_round_1": {
+          "tv": 0.08552832995863445,
+          "paired_decision_regret": 0.00043759370014872747
+        },
+        "qwen_round_2": {
+          "tv": 0.08548837494409117,
+          "paired_decision_regret": 0.00037264078201466226
+        },
+        "qwen_round_3": {
+          "tv": 0.08545937028639819,
+          "paired_decision_regret": 0.0003394626624157457
+        },
+        "qwen_round_4": {
+          "tv": 0.08542120137924042,
+          "paired_decision_regret": 0.0002738061535189777
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08529853826293593,
+          "paired_decision_regret": 1.2293311622876802e-17,
+          "sampled_tv": 0.08387762023647607
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2064135068,
+      "scores": {
+        "independent": {
+          "tv": 0.12281845580411424,
+          "paired_decision_regret": 0.07267704275257209,
+          "sampled_tv": 0.12525574792546304
+        },
+        "fixed_joint": {
+          "tv": 0.1307023251393737,
+          "paired_decision_regret": 1.431270678199776e-17,
+          "sampled_tv": 0.136603188761726
+        },
+        "qwen_round_0": {
+          "tv": 0.11213899668821505,
+          "paired_decision_regret": 0.029026174120775326,
+          "sampled_tv": 0.1159109346492221
+        },
+        "qwen_round_1": {
+          "tv": 0.13035045055704778,
+          "paired_decision_regret": 0.0004574662409859274
+        },
+        "qwen_round_2": {
+          "tv": 0.13043329476879,
+          "paired_decision_regret": 0.00038951576981667807
+        },
+        "qwen_round_3": {
+          "tv": 0.1305203190232904,
+          "paired_decision_regret": 0.00035541707764335904
+        },
+        "qwen_round_4": {
+          "tv": 0.13059187718836424,
+          "paired_decision_regret": 0.00028787582634650136
+        },
+        "feedback_table_round_1": {
+          "tv": 0.1307023251393737,
+          "paired_decision_regret": 1.431270678199776e-17,
+          "sampled_tv": 0.136603188761726
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 262780528,
+      "scores": {
+        "independent": {
+          "tv": 0.14168402873727504,
+          "paired_decision_regret": 0.06915812879357924,
+          "sampled_tv": 0.135509553981463
+        },
+        "fixed_joint": {
+          "tv": 0.11131341844793247,
+          "paired_decision_regret": 2.4775327814283235e-17,
+          "sampled_tv": 0.11597392660550046
+        },
+        "qwen_round_0": {
+          "tv": 0.1132682202861337,
+          "paired_decision_regret": 0.02558533374066771,
+          "sampled_tv": 0.11497552144920757
+        },
+        "qwen_round_1": {
+          "tv": 0.11127184973895363,
+          "paired_decision_regret": 0.00040317976806476786
+        },
+        "qwen_round_2": {
+          "tv": 0.11131249043228986,
+          "paired_decision_regret": 0.00036747750032237533
+        },
+        "qwen_round_3": {
+          "tv": 0.11138345325118822,
+          "paired_decision_regret": 0.0003849772480521436
+        },
+        "qwen_round_4": {
+          "tv": 0.11141057652626979,
+          "paired_decision_regret": 0.0003404507821613307
+        },
+        "feedback_table_round_1": {
+          "tv": 0.11131341844793247,
+          "paired_decision_regret": 2.4775327814283235e-17,
+          "sampled_tv": 0.11597392660550046
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 4192219759,
+      "scores": {
+        "independent": {
+          "tv": 0.09808449619733209,
+          "paired_decision_regret": 0.04248961714650216,
+          "sampled_tv": 0.10013434889677025
+        },
+        "fixed_joint": {
+          "tv": 0.1086218505853332,
+          "paired_decision_regret": 1.7700577684107154e-17,
+          "sampled_tv": 0.11483461263284346
+        },
+        "qwen_round_0": {
+          "tv": 0.09636322944397319,
+          "paired_decision_regret": 0.015287647412878528,
+          "sampled_tv": 0.0994942452900173
+        },
+        "qwen_round_1": {
+          "tv": 0.1083730257723125,
+          "paired_decision_regret": 0.00024017069270972758
+        },
+        "qwen_round_2": {
+          "tv": 0.10841564095080189,
+          "paired_decision_regret": 0.0002242794749014641
+        },
+        "qwen_round_3": {
+          "tv": 0.10844578913994114,
+          "paired_decision_regret": 0.0002456239036532963
+        },
+        "qwen_round_4": {
+          "tv": 0.10848673147032602,
+          "paired_decision_regret": 0.0002232835327725577
+        },
+        "feedback_table_round_1": {
+          "tv": 0.1086218505853332,
+          "paired_decision_regret": 1.7700577684107154e-17,
+          "sampled_tv": 0.11483461263284346
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 508388747,
+      "scores": {
+        "independent": {
+          "tv": 0.1829345782659318,
+          "paired_decision_regret": 0.076376141949078,
+          "sampled_tv": 0.18379886818515673
+        },
+        "fixed_joint": {
+          "tv": 0.11145112140934801,
+          "paired_decision_regret": 1.3159667576790984e-17,
+          "sampled_tv": 0.1115760237395667
+        },
+        "qwen_round_0": {
+          "tv": 0.1376372867286793,
+          "paired_decision_regret": 0.030626585367874458,
+          "sampled_tv": 0.13873386912686575
+        },
+        "qwen_round_1": {
+          "tv": 0.11177887592863792,
+          "paired_decision_regret": 0.0004824271726032176
+        },
+        "qwen_round_2": {
+          "tv": 0.11173992630231602,
+          "paired_decision_regret": 0.0004094091344681255
+        },
+        "qwen_round_3": {
+          "tv": 0.1117339941707314,
+          "paired_decision_regret": 0.000370743409786327
+        },
+        "qwen_round_4": {
+          "tv": 0.11169045457366411,
+          "paired_decision_regret": 0.00029848264961762893
+        },
+        "feedback_table_round_1": {
+          "tv": 0.11145112140934801,
+          "paired_decision_regret": 1.3159667576790984e-17,
+          "sampled_tv": 0.1115760237395667
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 3782590199,
+      "scores": {
+        "independent": {
+          "tv": 0.08220086238959265,
+          "paired_decision_regret": 0.08059385153341733,
+          "sampled_tv": 0.08181853414954299
+        },
+        "fixed_joint": {
+          "tv": 0.08540298936113751,
+          "paired_decision_regret": 2.278510109631266e-17,
+          "sampled_tv": 0.08618868371094517
+        },
+        "qwen_round_0": {
+          "tv": 0.06681581622647023,
+          "paired_decision_regret": 0.0341689794055227,
+          "sampled_tv": 0.06678473450423918
+        },
+        "qwen_round_1": {
+          "tv": 0.08505970086211896,
+          "paired_decision_regret": 0.0005397019439452476
+        },
+        "qwen_round_2": {
+          "tv": 0.08512561934548823,
+          "paired_decision_regret": 0.00043593774036737576
+        },
+        "qwen_round_3": {
+          "tv": 0.08518122510027082,
+          "paired_decision_regret": 0.00034889131638915976
+        },
+        "qwen_round_4": {
+          "tv": 0.0852420230447351,
+          "paired_decision_regret": 0.00025398268653456415
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08540298936113751,
+          "paired_decision_regret": 2.278510109631266e-17,
+          "sampled_tv": 0.08618868371094517
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 210510443,
+      "scores": {
+        "independent": {
+          "tv": 0.16964139114100724,
+          "paired_decision_regret": 0.0802120161714815,
+          "sampled_tv": 0.17763802990597938
+        },
+        "fixed_joint": {
+          "tv": 0.10654764583839141,
+          "paired_decision_regret": 1.2966237774436551e-17,
+          "sampled_tv": 0.10731427007456555
+        },
+        "qwen_round_0": {
+          "tv": 0.12726806203599086,
+          "paired_decision_regret": 0.031936304620238776,
+          "sampled_tv": 0.13260312464088453
+        },
+        "qwen_round_1": {
+          "tv": 0.10678640544022197,
+          "paired_decision_regret": 0.0005038356642786029
+        },
+        "qwen_round_2": {
+          "tv": 0.10676771863281423,
+          "paired_decision_regret": 0.0004302570315845878
+        },
+        "qwen_round_3": {
+          "tv": 0.10678249355569386,
+          "paired_decision_regret": 0.00039491375868461724
+        },
+        "qwen_round_4": {
+          "tv": 0.10675665509323427,
+          "paired_decision_regret": 0.00032078797115807437
+        },
+        "feedback_table_round_1": {
+          "tv": 0.10654764583839141,
+          "paired_decision_regret": 1.2966237774436551e-17,
+          "sampled_tv": 0.10731427007456555
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 3810025044,
+      "scores": {
+        "independent": {
+          "tv": 0.10559618604714788,
+          "paired_decision_regret": 0.0628949086184141,
+          "sampled_tv": 0.10001590704865312
+        },
+        "fixed_joint": {
+          "tv": 0.1062778997924188,
+          "paired_decision_regret": 2.390692556514554e-17,
+          "sampled_tv": 0.10315657623465148
+        },
+        "qwen_round_0": {
+          "tv": 0.09823616216178259,
+          "paired_decision_regret": 0.025241905489749906,
+          "sampled_tv": 0.09413925094807823
+        },
+        "qwen_round_1": {
+          "tv": 0.10614165496039088,
+          "paired_decision_regret": 0.0003975953647898092
+        },
+        "qwen_round_2": {
+          "tv": 0.10617763271287918,
+          "paired_decision_regret": 0.0003369505048108469
+        },
+        "qwen_round_3": {
+          "tv": 0.10621901741010373,
+          "paired_decision_regret": 0.00030431372211128723
+        },
+        "qwen_round_4": {
+          "tv": 0.10624908999659018,
+          "paired_decision_regret": 0.00024501900902961524
+        },
+        "feedback_table_round_1": {
+          "tv": 0.1062778997924188,
+          "paired_decision_regret": 2.390692556514554e-17,
+          "sampled_tv": 0.10315657623465148
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2794264560,
+      "scores": {
+        "independent": {
+          "tv": 0.11829253814090074,
+          "paired_decision_regret": 0.052176880057292555,
+          "sampled_tv": 0.12327148072992022
+        },
+        "fixed_joint": {
+          "tv": 0.1551356701046881,
+          "paired_decision_regret": 1.625012354699647e-17,
+          "sampled_tv": 0.1525670074142473
+        },
+        "qwen_round_0": {
+          "tv": 0.1282478633054231,
+          "paired_decision_regret": 0.020435524273215096,
+          "sampled_tv": 0.12666062221198018
+        },
+        "qwen_round_1": {
+          "tv": 0.1546082039788076,
+          "paired_decision_regret": 0.00032120554438020744
+        },
+        "qwen_round_2": {
+          "tv": 0.15471472272708703,
+          "paired_decision_regret": 0.00027811324389224345
+        },
+        "qwen_round_3": {
+          "tv": 0.15481042850701238,
+          "paired_decision_regret": 0.000263608724790919
+        },
+        "qwen_round_4": {
+          "tv": 0.15490700384279238,
+          "paired_decision_regret": 0.0002198699856584813
+        },
+        "feedback_table_round_1": {
+          "tv": 0.1551356701046881,
+          "paired_decision_regret": 1.625012354699647e-17,
+          "sampled_tv": 0.1525670074142473
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 3889455074,
+      "scores": {
+        "independent": {
+          "tv": 0.08495153327401796,
+          "paired_decision_regret": 0.08242213234194672,
+          "sampled_tv": 0.08316747576061628
+        },
+        "fixed_joint": {
+          "tv": 0.07440251282751362,
+          "paired_decision_regret": 1.2635616775846967e-17,
+          "sampled_tv": 0.07641966102934131
+        },
+        "qwen_round_0": {
+          "tv": 0.06092003506660986,
+          "paired_decision_regret": 0.033012322850960056,
+          "sampled_tv": 0.06289288473115338
+        },
+        "qwen_round_1": {
+          "tv": 0.07412457205530544,
+          "paired_decision_regret": 0.0005212830590001444
+        },
+        "qwen_round_2": {
+          "tv": 0.07419438590252261,
+          "paired_decision_regret": 0.0004427532429630279
+        },
+        "qwen_round_3": {
+          "tv": 0.07427173091159876,
+          "paired_decision_regret": 0.0004013602964456469
+        },
+        "qwen_round_4": {
+          "tv": 0.07433089934335563,
+          "paired_decision_regret": 0.00032309326067796635
+        },
+        "feedback_table_round_1": {
+          "tv": 0.07440251282751362,
+          "paired_decision_regret": 1.2635616775846967e-17,
+          "sampled_tv": 0.07641966102934131
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 1475588823,
+      "scores": {
+        "independent": {
+          "tv": 0.07314497763741432,
+          "paired_decision_regret": 0.06709246452847692,
+          "sampled_tv": 0.07835576664933934
+        },
+        "fixed_joint": {
+          "tv": 0.07908144768301108,
+          "paired_decision_regret": 1.5168884426263512e-17,
+          "sampled_tv": 0.07995139687500627
+        },
+        "qwen_round_0": {
+          "tv": 0.07226090555226374,
+          "paired_decision_regret": 0.02716285613628702,
+          "sampled_tv": 0.06901978718605717
+        },
+        "qwen_round_1": {
+          "tv": 0.07893382261309187,
+          "paired_decision_regret": 0.0004287485035551154
+        },
+        "qwen_round_2": {
+          "tv": 0.07896182244196706,
+          "paired_decision_regret": 0.00036050748036987537
+        },
+        "qwen_round_3": {
+          "tv": 0.07898507029227607,
+          "paired_decision_regret": 0.0003194676987792463
+        },
+        "qwen_round_4": {
+          "tv": 0.07901101110208225,
+          "paired_decision_regret": 0.00025345095730429633
+        },
+        "feedback_table_round_1": {
+          "tv": 0.07908144768301108,
+          "paired_decision_regret": 1.5168884426263512e-17,
+          "sampled_tv": 0.07995139687500627
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 4137549885,
+      "scores": {
+        "independent": {
+          "tv": 0.09822687450019169,
+          "paired_decision_regret": 0.07139556953916588,
+          "sampled_tv": 0.09618952608529918
+        },
+        "fixed_joint": {
+          "tv": 0.0551983204858154,
+          "paired_decision_regret": 1.7020578890155476e-17,
+          "sampled_tv": 0.05412646596014234
+        },
+        "qwen_round_0": {
+          "tv": 0.06783555994456032,
+          "paired_decision_regret": 0.02850548316404379,
+          "sampled_tv": 0.06902043939926183
+        },
+        "qwen_round_1": {
+          "tv": 0.05534104494527311,
+          "paired_decision_regret": 0.000450232405858444
+        },
+        "qwen_round_2": {
+          "tv": 0.05533326483060966,
+          "paired_decision_regret": 0.0003836479685390253
+        },
+        "qwen_round_3": {
+          "tv": 0.055348719037088205,
+          "paired_decision_regret": 0.0003502251700908738
+        },
+        "qwen_round_4": {
+          "tv": 0.05533530597127251,
+          "paired_decision_regret": 0.00028301348828141913
+        },
+        "feedback_table_round_1": {
+          "tv": 0.0551983204858154,
+          "paired_decision_regret": 1.7020578890155476e-17,
+          "sampled_tv": 0.05412646596014234
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2404604590,
+      "scores": {
+        "independent": {
+          "tv": 0.10490765464437882,
+          "paired_decision_regret": 0.06181692767996841,
+          "sampled_tv": 0.10934623782088806
+        },
+        "fixed_joint": {
+          "tv": 0.13273634746378296,
+          "paired_decision_regret": 2.054718372622897e-17,
+          "sampled_tv": 0.13172954758928007
+        },
+        "qwen_round_0": {
+          "tv": 0.10756977177509257,
+          "paired_decision_regret": 0.024902474517814587,
+          "sampled_tv": 0.10923641222709035
+        },
+        "qwen_round_1": {
+          "tv": 0.13230570223973795,
+          "paired_decision_regret": 0.00039185708938318083
+        },
+        "qwen_round_2": {
+          "tv": 0.1323999194590238,
+          "paired_decision_regret": 0.00033095469395807303
+        },
+        "qwen_round_3": {
+          "tv": 0.13249232233193065,
+          "paired_decision_regret": 0.0002966621244019709
+        },
+        "qwen_round_4": {
+          "tv": 0.13257556052711633,
+          "paired_decision_regret": 0.0002376635373304091
+        },
+        "feedback_table_round_1": {
+          "tv": 0.13273634746378296,
+          "paired_decision_regret": 2.054718372622897e-17,
+          "sampled_tv": 0.13172954758928007
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2025288793,
+      "scores": {
+        "independent": {
+          "tv": 0.07483726856380521,
+          "paired_decision_regret": 0.05751616945880887,
+          "sampled_tv": 0.07614313525996803
+        },
+        "fixed_joint": {
+          "tv": 0.12218118842681125,
+          "paired_decision_regret": 1.3077095262773686e-17,
+          "sampled_tv": 0.12251283229266746
+        },
+        "qwen_round_0": {
+          "tv": 0.08862022822481133,
+          "paired_decision_regret": 0.02290932676622903,
+          "sampled_tv": 0.08515988782028741
+        },
+        "qwen_round_1": {
+          "tv": 0.12161848957124571,
+          "paired_decision_regret": 0.0003604370189053872
+        },
+        "qwen_round_2": {
+          "tv": 0.12172885340897353,
+          "paired_decision_regret": 0.0003073890374027598
+        },
+        "qwen_round_3": {
+          "tv": 0.12182449850106133,
+          "paired_decision_regret": 0.00028180745267017394
+        },
+        "qwen_round_4": {
+          "tv": 0.12192553490327204,
+          "paired_decision_regret": 0.00022978930078108628
+        },
+        "feedback_table_round_1": {
+          "tv": 0.12218118842681125,
+          "paired_decision_regret": 1.3077095262773686e-17,
+          "sampled_tv": 0.12251283229266746
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 696989897,
+      "scores": {
+        "independent": {
+          "tv": 0.05546003336301335,
+          "paired_decision_regret": 0.06300806412500716,
+          "sampled_tv": 0.05520140631466348
+        },
+        "fixed_joint": {
+          "tv": 0.09398574522592357,
+          "paired_decision_regret": 1.5404249120545702e-17,
+          "sampled_tv": 0.09381130501448087
+        },
+        "qwen_round_0": {
+          "tv": 0.07126477779940951,
+          "paired_decision_regret": 0.02671709470965105,
+          "sampled_tv": 0.06486578927292097
+        },
+        "qwen_round_1": {
+          "tv": 0.09346928389910886,
+          "paired_decision_regret": 0.00042132293747648995
+        },
+        "qwen_round_2": {
+          "tv": 0.0935684788849733,
+          "paired_decision_regret": 0.00034029659996647187
+        },
+        "qwen_round_3": {
+          "tv": 0.0936521530400286,
+          "paired_decision_regret": 0.00027248458041421444
+        },
+        "qwen_round_4": {
+          "tv": 0.09374362577635381,
+          "paired_decision_regret": 0.0001986393552205269
+        },
+        "feedback_table_round_1": {
+          "tv": 0.09398574522592357,
+          "paired_decision_regret": 1.5404249120545702e-17,
+          "sampled_tv": 0.09381130501448087
+        }
+      }
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 1245811944,
+      "scores": {
+        "independent": {
+          "tv": 0.04872756506281135,
+          "paired_decision_regret": 0.055283721215149226,
+          "sampled_tv": 0.05317685797632253
+        },
+        "fixed_joint": {
+          "tv": 0.09926572532604322,
+          "paired_decision_regret": 1.1621894728646442e-17,
+          "sampled_tv": 0.10968832084956051
+        },
+        "qwen_round_0": {
+          "tv": 0.06815825043714387,
+          "paired_decision_regret": 0.021881293576810835,
+          "sampled_tv": 0.07534294721828735
+        },
+        "qwen_round_1": {
+          "tv": 0.09875138475598468,
+          "paired_decision_regret": 0.00034424512776788326
+        },
+        "qwen_round_2": {
+          "tv": 0.0988501683130057,
+          "paired_decision_regret": 0.0002952825402082412
+        },
+        "qwen_round_3": {
+          "tv": 0.09893349576706276,
+          "paired_decision_regret": 0.0002741460927546135
+        },
+        "qwen_round_4": {
+          "tv": 0.09902459198339084,
+          "paired_decision_regret": 0.00022536185662313052
+        },
+        "feedback_table_round_1": {
+          "tv": 0.09926572532604322,
+          "paired_decision_regret": 1.1621894728646442e-17,
+          "sampled_tv": 0.10968832084956051
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1572389302,
+      "scores": {
+        "independent": {
+          "tv": 0.13667016319629,
+          "paired_decision_regret": 0.0895619741839421,
+          "sampled_tv": 0.13813651658949339
+        },
+        "fixed_joint": {
+          "tv": 0.08346381211425427,
+          "paired_decision_regret": 0.0003581476509610693,
+          "sampled_tv": 0.08360022200830869
+        },
+        "qwen_round_0": {
+          "tv": 0.08610729954484404,
+          "paired_decision_regret": 0.036481506072707226,
+          "sampled_tv": 0.08940562526612382
+        },
+        "qwen_round_1": {
+          "tv": 0.08342654634337902,
+          "paired_decision_regret": 0.0009142353591309448
+        },
+        "qwen_round_2": {
+          "tv": 0.08343577411249853,
+          "paired_decision_regret": 0.0008241919143521785
+        },
+        "qwen_round_3": {
+          "tv": 0.0834460857004711,
+          "paired_decision_regret": 0.000773281960233098
+        },
+        "qwen_round_4": {
+          "tv": 0.0834250964382667,
+          "paired_decision_regret": 0.0007013238994795222
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08346381211425427,
+          "paired_decision_regret": 0.0003581476509610693,
+          "sampled_tv": 0.08360022200830869
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 162984383,
+      "scores": {
+        "independent": {
+          "tv": 0.09320493312155892,
+          "paired_decision_regret": 0.07584216389011467,
+          "sampled_tv": 0.09802539732582743
+        },
+        "fixed_joint": {
+          "tv": 0.05980903202247472,
+          "paired_decision_regret": 9.43150175240726e-18,
+          "sampled_tv": 0.059244218605765536
+        },
+        "qwen_round_0": {
+          "tv": 0.059831275388328484,
+          "paired_decision_regret": 0.028419970498322084,
+          "sampled_tv": 0.06387714766635182
+        },
+        "qwen_round_1": {
+          "tv": 0.05971193131429816,
+          "paired_decision_regret": 0.0004467523785614985
+        },
+        "qwen_round_2": {
+          "tv": 0.05974692478633395,
+          "paired_decision_regret": 0.00040998478060130615
+        },
+        "qwen_round_3": {
+          "tv": 0.0597978142281239,
+          "paired_decision_regret": 0.00043947612626761025
+        },
+        "qwen_round_4": {
+          "tv": 0.05984929605601345,
+          "paired_decision_regret": 0.00044520059504824346
+        },
+        "feedback_table_round_1": {
+          "tv": 0.05980903202247472,
+          "paired_decision_regret": 9.43150175240726e-18,
+          "sampled_tv": 0.059244218605765536
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1198828849,
+      "scores": {
+        "independent": {
+          "tv": 0.11951388103123742,
+          "paired_decision_regret": 0.06621551781348675,
+          "sampled_tv": 0.12064855314168853
+        },
+        "fixed_joint": {
+          "tv": 0.056467804622000864,
+          "paired_decision_regret": 2.1711887874498664e-05,
+          "sampled_tv": 0.057175825422006554
+        },
+        "qwen_round_0": {
+          "tv": 0.08076970784308057,
+          "paired_decision_regret": 0.025434252434058217,
+          "sampled_tv": 0.07913603452498963
+        },
+        "qwen_round_1": {
+          "tv": 0.05685162736806567,
+          "paired_decision_regret": 0.00042191823886949934
+        },
+        "qwen_round_2": {
+          "tv": 0.056812379654414005,
+          "paired_decision_regret": 0.00038451825789531993
+        },
+        "qwen_round_3": {
+          "tv": 0.056824110533655714,
+          "paired_decision_regret": 0.00040439812038136984
+        },
+        "qwen_round_4": {
+          "tv": 0.056828149324201105,
+          "paired_decision_regret": 0.0004334585984521676
+        },
+        "feedback_table_round_1": {
+          "tv": 0.056467804622000864,
+          "paired_decision_regret": 2.1711887874498664e-05,
+          "sampled_tv": 0.057175825422006554
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 3527214389,
+      "scores": {
+        "independent": {
+          "tv": 0.06339829924849438,
+          "paired_decision_regret": 0.07959778224460956,
+          "sampled_tv": 0.06840799224795238
+        },
+        "fixed_joint": {
+          "tv": 0.10634647638142634,
+          "paired_decision_regret": 1.3610521444021384e-06,
+          "sampled_tv": 0.10473619852469394
+        },
+        "qwen_round_0": {
+          "tv": 0.0670077556887759,
+          "paired_decision_regret": 0.03320533720492643,
+          "sampled_tv": 0.07055810327198965
+        },
+        "qwen_round_1": {
+          "tv": 0.10567178282015201,
+          "paired_decision_regret": 0.0005145220043971542
+        },
+        "qwen_round_2": {
+          "tv": 0.10580250566090695,
+          "paired_decision_regret": 0.0004258355470095257
+        },
+        "qwen_round_3": {
+          "tv": 0.10590673681417126,
+          "paired_decision_regret": 0.00036775336853987593
+        },
+        "qwen_round_4": {
+          "tv": 0.10602565957824102,
+          "paired_decision_regret": 0.0003156442737323237
+        },
+        "feedback_table_round_1": {
+          "tv": 0.10634647638142634,
+          "paired_decision_regret": 1.3610521444021384e-06,
+          "sampled_tv": 0.10473619852469394
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 3246966139,
+      "scores": {
+        "independent": {
+          "tv": 0.054135758476079876,
+          "paired_decision_regret": 0.04980579901580599,
+          "sampled_tv": 0.0593497368518512
+        },
+        "fixed_joint": {
+          "tv": 0.0958762149473539,
+          "paired_decision_regret": 1.6303828394864315e-05,
+          "sampled_tv": 0.100448751594625
+        },
+        "qwen_round_0": {
+          "tv": 0.06979051870285552,
+          "paired_decision_regret": 0.019547328533894227,
+          "sampled_tv": 0.0716662172330135
+        },
+        "qwen_round_1": {
+          "tv": 0.09543691678245816,
+          "paired_decision_regret": 0.0003167404300491483
+        },
+        "qwen_round_2": {
+          "tv": 0.09551089218574244,
+          "paired_decision_regret": 0.0002744540283777918
+        },
+        "qwen_round_3": {
+          "tv": 0.09555707551224946,
+          "paired_decision_regret": 0.00025915720021879883
+        },
+        "qwen_round_4": {
+          "tv": 0.09561307692291665,
+          "paired_decision_regret": 0.00022153902066516425
+        },
+        "feedback_table_round_1": {
+          "tv": 0.0958762149473539,
+          "paired_decision_regret": 1.6303828394864315e-05,
+          "sampled_tv": 0.100448751594625
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2379559376,
+      "scores": {
+        "independent": {
+          "tv": 0.19189490005968762,
+          "paired_decision_regret": 0.06708801921550582,
+          "sampled_tv": 0.19430173251851474
+        },
+        "fixed_joint": {
+          "tv": 0.11676721910786286,
+          "paired_decision_regret": 7.370617869538389e-05,
+          "sampled_tv": 0.11557349801188646
+        },
+        "qwen_round_0": {
+          "tv": 0.1443629479313131,
+          "paired_decision_regret": 0.0251250585555223,
+          "sampled_tv": 0.14273181921169953
+        },
+        "qwen_round_1": {
+          "tv": 0.1171532940056655,
+          "paired_decision_regret": 0.0004593898891053565
+        },
+        "qwen_round_2": {
+          "tv": 0.11711490153296873,
+          "paired_decision_regret": 0.00042177143706017254
+        },
+        "qwen_round_3": {
+          "tv": 0.11712916864814438,
+          "paired_decision_regret": 0.00043831701271094945
+        },
+        "qwen_round_4": {
+          "tv": 0.11709420864042125,
+          "paired_decision_regret": 0.0004242707585561343
+        },
+        "feedback_table_round_1": {
+          "tv": 0.11676721910786286,
+          "paired_decision_regret": 7.370617869538389e-05,
+          "sampled_tv": 0.11557349801188646
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 4075019004,
+      "scores": {
+        "independent": {
+          "tv": 0.06025539031233164,
+          "paired_decision_regret": 0.05971135642840695,
+          "sampled_tv": 0.06090234912238512
+        },
+        "fixed_joint": {
+          "tv": 0.0544102248669975,
+          "paired_decision_regret": 4.055404673620271e-05,
+          "sampled_tv": 0.05868667355165382
+        },
+        "qwen_round_0": {
+          "tv": 0.04382689382739889,
+          "paired_decision_regret": 0.022484631111132778,
+          "sampled_tv": 0.049860148100751026
+        },
+        "qwen_round_1": {
+          "tv": 0.05415023135860928,
+          "paired_decision_regret": 0.0003941456978462471
+        },
+        "qwen_round_2": {
+          "tv": 0.05419305872645336,
+          "paired_decision_regret": 0.000366571990325618
+        },
+        "qwen_round_3": {
+          "tv": 0.05422058833203765,
+          "paired_decision_regret": 0.00039595187136671296
+        },
+        "qwen_round_4": {
+          "tv": 0.05425917006324433,
+          "paired_decision_regret": 0.0004310189842974143
+        },
+        "feedback_table_round_1": {
+          "tv": 0.0544102248669975,
+          "paired_decision_regret": 4.055404673620271e-05,
+          "sampled_tv": 0.05868667355165382
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1924806521,
+      "scores": {
+        "independent": {
+          "tv": 0.050983525843340476,
+          "paired_decision_regret": 0.05826040684379869,
+          "sampled_tv": 0.05825338571781874
+        },
+        "fixed_joint": {
+          "tv": 0.08786944720993214,
+          "paired_decision_regret": 2.0652433382606494e-06,
+          "sampled_tv": 0.08629732682125985
+        },
+        "qwen_round_0": {
+          "tv": 0.06019919887992016,
+          "paired_decision_regret": 0.024062844729895075,
+          "sampled_tv": 0.05741670225708923
+        },
+        "qwen_round_1": {
+          "tv": 0.08730046934702204,
+          "paired_decision_regret": 0.00037659088777041377
+        },
+        "qwen_round_2": {
+          "tv": 0.08739229128284312,
+          "paired_decision_regret": 0.00031650616789694763
+        },
+        "qwen_round_3": {
+          "tv": 0.08744346780158549,
+          "paired_decision_regret": 0.00028379009686537273
+        },
+        "qwen_round_4": {
+          "tv": 0.0874751223274379,
+          "paired_decision_regret": 0.00026203534687668485
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08786944720993214,
+          "paired_decision_regret": 2.0652433382606494e-06,
+          "sampled_tv": 0.08629732682125985
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1722606723,
+      "scores": {
+        "independent": {
+          "tv": 0.1434613625241016,
+          "paired_decision_regret": 0.06919581652639735,
+          "sampled_tv": 0.13915311428634436
+        },
+        "fixed_joint": {
+          "tv": 0.1197033600909213,
+          "paired_decision_regret": 1.553651448980496e-05,
+          "sampled_tv": 0.12916463648319654
+        },
+        "qwen_round_0": {
+          "tv": 0.11867684169560958,
+          "paired_decision_regret": 0.027541965217479345,
+          "sampled_tv": 0.12230861260384238
+        },
+        "qwen_round_1": {
+          "tv": 0.11960167376441985,
+          "paired_decision_regret": 0.0004465413868848783
+        },
+        "qwen_round_2": {
+          "tv": 0.11963026734280371,
+          "paired_decision_regret": 0.00039007618152695427
+        },
+        "qwen_round_3": {
+          "tv": 0.11966420055786708,
+          "paired_decision_regret": 0.00037747214940390787
+        },
+        "qwen_round_4": {
+          "tv": 0.11969481827037606,
+          "paired_decision_regret": 0.000368446161720838
+        },
+        "feedback_table_round_1": {
+          "tv": 0.1197033600909213,
+          "paired_decision_regret": 1.553651448980496e-05,
+          "sampled_tv": 0.12916463648319654
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 4046651290,
+      "scores": {
+        "independent": {
+          "tv": 0.07376911659115974,
+          "paired_decision_regret": 0.0591280260158544,
+          "sampled_tv": 0.07996306565147984
+        },
+        "fixed_joint": {
+          "tv": 0.07430330934438867,
+          "paired_decision_regret": 1.3188102837662032e-05,
+          "sampled_tv": 0.07234808665964584
+        },
+        "qwen_round_0": {
+          "tv": 0.057870186593816694,
+          "paired_decision_regret": 0.022576594598522834,
+          "sampled_tv": 0.06156050414071845
+        },
+        "qwen_round_1": {
+          "tv": 0.07400359363007168,
+          "paired_decision_regret": 0.0003616798132452637
+        },
+        "qwen_round_2": {
+          "tv": 0.07405272919779675,
+          "paired_decision_regret": 0.00032131396310276664
+        },
+        "qwen_round_3": {
+          "tv": 0.07408211971780883,
+          "paired_decision_regret": 0.0003219346560210016
+        },
+        "qwen_round_4": {
+          "tv": 0.07411426009795148,
+          "paired_decision_regret": 0.00029884918624660967
+        },
+        "feedback_table_round_1": {
+          "tv": 0.07430330934438867,
+          "paired_decision_regret": 1.3188102837662032e-05,
+          "sampled_tv": 0.07234808665964584
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2746224067,
+      "scores": {
+        "independent": {
+          "tv": 0.06795086048043308,
+          "paired_decision_regret": 0.08694466220044747,
+          "sampled_tv": 0.06925797616991652
+        },
+        "fixed_joint": {
+          "tv": 0.04905148643126931,
+          "paired_decision_regret": 1.0495969324462459e-07,
+          "sampled_tv": 0.054729306788990933
+        },
+        "qwen_round_0": {
+          "tv": 0.03056305980955855,
+          "paired_decision_regret": 0.03346088703870016,
+          "sampled_tv": 0.03219024237150899
+        },
+        "qwen_round_1": {
+          "tv": 0.048613644791549976,
+          "paired_decision_regret": 0.0005211713720362389
+        },
+        "qwen_round_2": {
+          "tv": 0.04868078509711586,
+          "paired_decision_regret": 0.00046045762819166736
+        },
+        "qwen_round_3": {
+          "tv": 0.048714753429841384,
+          "paired_decision_regret": 0.00045738316707200825
+        },
+        "qwen_round_4": {
+          "tv": 0.04877634353369661,
+          "paired_decision_regret": 0.0004143701089627316
+        },
+        "feedback_table_round_1": {
+          "tv": 0.04905148643126931,
+          "paired_decision_regret": 1.0495969324462459e-07,
+          "sampled_tv": 0.054729306788990933
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 119690996,
+      "scores": {
+        "independent": {
+          "tv": 0.08524936484457996,
+          "paired_decision_regret": 0.10000902411907615,
+          "sampled_tv": 0.08775244676448064
+        },
+        "fixed_joint": {
+          "tv": 0.06982332863925178,
+          "paired_decision_regret": 0.00017715811709437493,
+          "sampled_tv": 0.0698342980570586
+        },
+        "qwen_round_0": {
+          "tv": 0.03206912212398794,
+          "paired_decision_regret": 0.04191544046713426,
+          "sampled_tv": 0.035264934290586275
+        },
+        "qwen_round_1": {
+          "tv": 0.06897011649645544,
+          "paired_decision_regret": 0.0008182142317741373
+        },
+        "qwen_round_2": {
+          "tv": 0.06913344123935877,
+          "paired_decision_regret": 0.0007001260973627999
+        },
+        "qwen_round_3": {
+          "tv": 0.06926051020867077,
+          "paired_decision_regret": 0.0006131423407839281
+        },
+        "qwen_round_4": {
+          "tv": 0.06938773568340095,
+          "paired_decision_regret": 0.0005185843279391188
+        },
+        "feedback_table_round_1": {
+          "tv": 0.06982332863925178,
+          "paired_decision_regret": 0.00017715811709437493,
+          "sampled_tv": 0.0698342980570586
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 427020421,
+      "scores": {
+        "independent": {
+          "tv": 0.04740258513961907,
+          "paired_decision_regret": 0.07063104746170465,
+          "sampled_tv": 0.050116704685045685
+        },
+        "fixed_joint": {
+          "tv": 0.10289871413624425,
+          "paired_decision_regret": 0.00016956677047755202,
+          "sampled_tv": 0.10288822987478868
+        },
+        "qwen_round_0": {
+          "tv": 0.06097408640455614,
+          "paired_decision_regret": 0.02908158670268244,
+          "sampled_tv": 0.06186136745818469
+        },
+        "qwen_round_1": {
+          "tv": 0.10213475881986074,
+          "paired_decision_regret": 0.0006125626564903634
+        },
+        "qwen_round_2": {
+          "tv": 0.10227110747389857,
+          "paired_decision_regret": 0.0005364617026595537
+        },
+        "qwen_round_3": {
+          "tv": 0.10236605289606052,
+          "paired_decision_regret": 0.0004877543530014907
+        },
+        "qwen_round_4": {
+          "tv": 0.1024706200976262,
+          "paired_decision_regret": 0.00043007026826253524
+        },
+        "feedback_table_round_1": {
+          "tv": 0.10289871413624425,
+          "paired_decision_regret": 0.00016956677047755202,
+          "sampled_tv": 0.10288822987478868
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2960863574,
+      "scores": {
+        "independent": {
+          "tv": 0.17795775143029885,
+          "paired_decision_regret": 0.08260151583884268,
+          "sampled_tv": 0.17594256205161854
+        },
+        "fixed_joint": {
+          "tv": 0.09014205031294051,
+          "paired_decision_regret": 5.275745939221811e-06,
+          "sampled_tv": 0.092784198553045
+        },
+        "qwen_round_0": {
+          "tv": 0.12546569320909703,
+          "paired_decision_regret": 0.03367102272797486,
+          "sampled_tv": 0.12442889017661857
+        },
+        "qwen_round_1": {
+          "tv": 0.09062844572633118,
+          "paired_decision_regret": 0.0005317234432223604
+        },
+        "qwen_round_2": {
+          "tv": 0.09054987697007576,
+          "paired_decision_regret": 0.00045484116523333536
+        },
+        "qwen_round_3": {
+          "tv": 0.09050616294190614,
+          "paired_decision_regret": 0.00042352497488669117
+        },
+        "qwen_round_4": {
+          "tv": 0.09046790894885184,
+          "paired_decision_regret": 0.0004077746388589286
+        },
+        "feedback_table_round_1": {
+          "tv": 0.09014205031294051,
+          "paired_decision_regret": 5.275745939221811e-06,
+          "sampled_tv": 0.092784198553045
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 877330440,
+      "scores": {
+        "independent": {
+          "tv": 0.08423757808751897,
+          "paired_decision_regret": 0.09170481029716801,
+          "sampled_tv": 0.08135235816303091
+        },
+        "fixed_joint": {
+          "tv": 0.07635105322009748,
+          "paired_decision_regret": 3.563783676018697e-06,
+          "sampled_tv": 0.07543255978814789
+        },
+        "qwen_round_0": {
+          "tv": 0.045289735126011324,
+          "paired_decision_regret": 0.038281077543672506,
+          "sampled_tv": 0.05117080207657263
+        },
+        "qwen_round_1": {
+          "tv": 0.07564854238724433,
+          "paired_decision_regret": 0.0005980399000318914
+        },
+        "qwen_round_2": {
+          "tv": 0.07577306118413499,
+          "paired_decision_regret": 0.0004960578479890593
+        },
+        "qwen_round_3": {
+          "tv": 0.07586017871536405,
+          "paired_decision_regret": 0.00042992336387258606
+        },
+        "qwen_round_4": {
+          "tv": 0.07595361067152342,
+          "paired_decision_regret": 0.0003752087201234836
+        },
+        "feedback_table_round_1": {
+          "tv": 0.07635105322009748,
+          "paired_decision_regret": 3.563783676018697e-06,
+          "sampled_tv": 0.07543255978814789
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2045735620,
+      "scores": {
+        "independent": {
+          "tv": 0.10131545651649612,
+          "paired_decision_regret": 0.08429100803447973,
+          "sampled_tv": 0.09788802302116542
+        },
+        "fixed_joint": {
+          "tv": 0.08285101865256357,
+          "paired_decision_regret": 2.2123945505358844e-06,
+          "sampled_tv": 0.07914643116102987
+        },
+        "qwen_round_0": {
+          "tv": 0.07337216748754359,
+          "paired_decision_regret": 0.03404658906192593,
+          "sampled_tv": 0.07024859517184583
+        },
+        "qwen_round_1": {
+          "tv": 0.08266287012197461,
+          "paired_decision_regret": 0.000530113968785085
+        },
+        "qwen_round_2": {
+          "tv": 0.08270568880689567,
+          "paired_decision_regret": 0.00045066059046996044
+        },
+        "qwen_round_3": {
+          "tv": 0.08274645170228133,
+          "paired_decision_regret": 0.00041432469243045606
+        },
+        "qwen_round_4": {
+          "tv": 0.08277716237993529,
+          "paired_decision_regret": 0.00037177321771262033
+        },
+        "feedback_table_round_1": {
+          "tv": 0.08285101865256357,
+          "paired_decision_regret": 2.2123945505358844e-06,
+          "sampled_tv": 0.07914643116102987
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 4018694672,
+      "scores": {
+        "independent": {
+          "tv": 0.10606825154282132,
+          "paired_decision_regret": 0.0931663089353157,
+          "sampled_tv": 0.10642066014892834
+        },
+        "fixed_joint": {
+          "tv": 0.06508735655535106,
+          "paired_decision_regret": 3.45325764314625e-05,
+          "sampled_tv": 0.07132453410182421
+        },
+        "qwen_round_0": {
+          "tv": 0.061621153645945,
+          "paired_decision_regret": 0.038985143953696406,
+          "sampled_tv": 0.06677935915852373
+        },
+        "qwen_round_1": {
+          "tv": 0.06486441699112468,
+          "paired_decision_regret": 0.000643966028000064
+        },
+        "qwen_round_2": {
+          "tv": 0.06489781627913278,
+          "paired_decision_regret": 0.0005439128433496344
+        },
+        "qwen_round_3": {
+          "tv": 0.06491409721952363,
+          "paired_decision_regret": 0.0004849581330476461
+        },
+        "qwen_round_4": {
+          "tv": 0.06492938443134257,
+          "paired_decision_regret": 0.0004529544391272384
+        },
+        "feedback_table_round_1": {
+          "tv": 0.06508735655535106,
+          "paired_decision_regret": 3.45325764314625e-05,
+          "sampled_tv": 0.07132453410182421
+        }
+      }
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1870241012,
+      "scores": {
+        "independent": {
+          "tv": 0.06683741890611081,
+          "paired_decision_regret": 0.07580052998528716,
+          "sampled_tv": 0.0636616937510693
+        },
+        "fixed_joint": {
+          "tv": 0.03207290948929445,
+          "paired_decision_regret": 1.355013364545178e-17,
+          "sampled_tv": 0.03960314536454092
+        },
+        "qwen_round_0": {
+          "tv": 0.028993108284359755,
+          "paired_decision_regret": 0.02833541730276505,
+          "sampled_tv": 0.03161608094087753
+        },
+        "qwen_round_1": {
+          "tv": 0.03183398776256316,
+          "paired_decision_regret": 0.00045042197622693106
+        },
+        "qwen_round_2": {
+          "tv": 0.0318580405306261,
+          "paired_decision_regret": 0.00042099080393815
+        },
+        "qwen_round_3": {
+          "tv": 0.031853580645938406,
+          "paired_decision_regret": 0.00046949270001054195
+        },
+        "qwen_round_4": {
+          "tv": 0.03185008412405217,
+          "paired_decision_regret": 0.0005327707584149532
+        },
+        "feedback_table_round_1": {
+          "tv": 0.03207290948929445,
+          "paired_decision_regret": 1.355013364545178e-17,
+          "sampled_tv": 0.03960314536454092
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 23.36534058401594
+}

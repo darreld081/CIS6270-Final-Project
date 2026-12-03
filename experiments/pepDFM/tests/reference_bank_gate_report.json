@@ -1,0 +1,170 @@
+{
+  "scope": "Aggregate scores of observed reference pairs using a gated fixed-record comparison",
+  "inputs_sha256": {
+    "tests/matched_reference_report.json": "bc521125e9eda3c2e649c35b1c188281254d71c539135a660c69ea95c08b7a46",
+    "tests/check_reference_score_ceiling.py": "08072f7649b05a3c1bc1f3b36874d1883e5dd709a23553e23b6f2cf768bb77ae",
+    "tests/matched_reference_context.py": "a81e753ffc071b36094c982d836f666c674189c89d742281129bcd78fd4a93c6",
+    "tests/check_reference_background.py": "64c95a54c3681f9cb0dea9715c6a42425c9370915529b78289b42d0117d1509b",
+    "tests/evaluate_reference_pairs.py": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503",
+    "tests/check_reference_neighbor_counts.py": "faf9b7b190785dd36779620fbd4aa808bfa324400b0d1d9243a67965141e09be",
+    "tests/reference_neighbor_counts_report.json": "b182eb5ebc73e898088024b593dc7add81188b5cd33e84c9d295c0d27e8c1ac8"
+  },
+  "runner_sha256": "367666ef711c06a49b56a3ef138991d7caf4cfc64db0393b10b792366b55b4f2",
+  "validation_seed": 8860,
+  "validation_repeat_seeds": [
+    8867,
+    8868
+  ],
+  "matched_seeds": [
+    8861,
+    8862
+  ],
+  "confirmation_seeds": [
+    8871,
+    8872
+  ],
+  "holdout_minimum_validation_gain": 0.01,
+  "thresholds": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "weights": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "bank_scales": [
+    0.35,
+    0.7,
+    1.0
+  ],
+  "validation_peptides": 1549,
+  "holdout_peptides": 1535,
+  "settings": {
+    "0.35": [
+      0.1,
+      0.0,
+      0.35
+    ],
+    "0.6": [
+      0.5,
+      2.0,
+      0.7
+    ],
+    "0.85": [
+      0.5,
+      0.0,
+      0.7
+    ]
+  },
+  "validation_fit": {
+    "plain_pair_nll": 5.63607924971306,
+    "neighbor_pair_nll": 5.620300471503346,
+    "neighbor_gain": 0.015778778209713757,
+    "neighbor_paired_ci95": [
+      0.00956169383419165,
+      0.02222035940598176
+    ],
+    "gated_pair_nll": 5.5953173508064316,
+    "usage": 0.09737465031202927,
+    "gain": 0.02498312069691385,
+    "paired_ci95": [
+      0.011623077701679313,
+      0.040337684988029296
+    ]
+  },
+  "validation_repeats": {
+    "plain_pair_nll": 5.62406074014165,
+    "neighbor_pair_nll": 5.612488379117517,
+    "neighbor_gain": 0.011572361024132333,
+    "neighbor_paired_ci95": [
+      0.007140819313439244,
+      0.01602156693139027
+    ],
+    "gated_pair_nll": 5.596261453888074,
+    "usage": 0.09850441144824618,
+    "gain": 0.016226925229443512,
+    "paired_ci95": [
+      0.005973542776039279,
+      0.028644150348273466
+    ]
+  },
+  "scores": {
+    "matched": {
+      "plain_pair_nll": 5.628006904924948,
+      "neighbor_pair_nll": 5.607116410218473,
+      "neighbor_gain": 0.020890494706474992,
+      "neighbor_paired_ci95": [
+        0.015708173113265687,
+        0.026176371239524886
+      ],
+      "gated_pair_nll": 5.589194490152263,
+      "usage": 0.09674267100977199,
+      "gain": 0.017921920066208956,
+      "paired_ci95": [
+        0.007800406994451953,
+        0.028895507528569283
+      ]
+    },
+    "confirmation": {
+      "plain_pair_nll": 5.620362901749666,
+      "neighbor_pair_nll": 5.5961078587995665,
+      "neighbor_gain": 0.024255042950099465,
+      "neighbor_paired_ci95": [
+        0.019406122737714054,
+        0.029230602837046288
+      ],
+      "gated_pair_nll": 5.578743040680185,
+      "usage": 0.1010314875135722,
+      "gain": 0.017364818119381984,
+      "paired_ci95": [
+        0.007390381986622801,
+        0.02925193295317876
+      ]
+    }
+  },
+  "same_length_similarity_audit": {
+    "minimum_same_length_training_mismatches": 4,
+    "peptides_audited": 1509,
+    "matched": {
+      "plain_pair_nll": 5.626669827045669,
+      "neighbor_pair_nll": 5.607996493334109,
+      "neighbor_gain": 0.01867333371155937,
+      "neighbor_paired_ci95": [
+        0.013859309353318423,
+        0.023777484729719828
+      ],
+      "gated_pair_nll": 5.60765436291374,
+      "usage": 0.09001546277888227,
+      "gain": 0.00034213042036923265,
+      "paired_ci95": [
+        -0.005044689999868807,
+        0.007474377129314573
+      ]
+    },
+    "confirmation": {
+      "plain_pair_nll": 5.620236844220333,
+      "neighbor_pair_nll": 5.598027274077459,
+      "neighbor_gain": 0.022209570142874217,
+      "neighbor_paired_ci95": [
+        0.01744461282904714,
+        0.027247659656826524
+      ],
+      "gated_pair_nll": 5.596830913212826,
+      "usage": 0.09421250276121051,
+      "gain": 0.0011963608646330497,
+      "paired_ci95": [
+        -0.004341819053505708,
+        0.008702118097071788
+      ]
+    }
+  }
+}

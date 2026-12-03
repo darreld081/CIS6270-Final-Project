@@ -1,0 +1,7 @@
+.deps/
+.tmp/
+__pycache__/
+.pytest_cache/
+smoke_report.json
+matched_reference_smoke.json
+reference_score_ceiling_smoke.json

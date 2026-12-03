@@ -1,0 +1,577 @@
+{
+  "scope": "Frozen PepDFM denoising on the original, padded held-out reference records",
+  "inputs_sha256": {
+    "MOG-DFM/ckpt/peptide/cnn_epoch200_lr0.0001_embed512_hidden256_loss3.1051.ckpt": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+    "MOG-DFM/models/peptide_models.py": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685",
+    "MOG-DFM/PepDFM_train.py": "cc5cfdc42c29768b4056757f9ee5d6732ab84edd4d05f4c8dcb7d83b520dda6b",
+    "MOG-DFM/PepDFM_test.py": "3a5143d45c01fe1f79a3ec06bfe4114ff5ab94bcf18c534fd631bb70984fdc44",
+    "tests/reference_pair_report.json": "47441328f0cb0004fb61973530558d4fb7b0edfab05fbcf161a41288fbc21ce2",
+    "MOG-DFM/flow_matching/path/mixture.py": "23358ea034bc087ce8f553a0b16b22a3fc33603069086e846ed5e81ac5206c0a",
+    "MOG-DFM/flow_matching/path/scheduler/scheduler.py": "c9db19be48cbd0d7da0ea03c6662d0c02ee28a62782bae4a9d3efa0abb24640d",
+    "MOG-DFM/flow_matching/loss/generalized_loss.py": "dd8a8d831d3941aedb069249fc26d2db49ce1567980d03b4db7cb08f37c2a044",
+    "tests/evaluate_reference_pairs.py": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+    "tests/matched_reference_context.py": "a81e753ffc071b36094c982d836f666c674189c89d742281129bcd78fd4a93c6",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+  },
+  "runner_sha256": "48084a0f3a425c72bc72e0683cf0712cd27f48d78859f7d5ec0b30db2676a84e",
+  "configuration": {
+    "device": "cpu",
+    "threads": 4,
+    "batch_size_limit": 96,
+    "noise_times": {
+      "training_time_distribution": null,
+      "0.35": 0.35,
+      "0.60": 0.6,
+      "0.85": 0.85
+    },
+    "training_time_upper_bound": 0.999,
+    "seeds": [
+      9187,
+      9203
+    ],
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  },
+  "split_filter": {
+    "within_split_duplicates": 0,
+    "excluded_prior_split_duplicates": 0,
+    "eligible": 1748
+  },
+  "holdout_peptides": 1748,
+  "well_separated_peptides": 1661,
+  "parameters": 5136664,
+  "checkpoint_load_seconds": 0.005965624994132668,
+  "batches_per_pass": 44,
+  "panels": {
+    "training_time_distribution": {
+      "all_heldout": {
+        "raw": {
+          "scored_residues": 99306,
+          "top1": 0.3863412079834048,
+          "top5": 0.5865003121664351,
+          "nll_per_residue": 2.2076899507812677
+        },
+        "raw_changed": {
+          "scored_residues": 63149,
+          "top1": 0.06788706076105719,
+          "top5": 0.3655481480308477,
+          "nll_per_residue": 3.080350577430122
+        },
+        "residue_only": {
+          "scored_residues": 99306,
+          "top1": 0.3863714176384106,
+          "top5": 0.5865405917064427,
+          "nll_per_residue": 2.207354427099793
+        },
+        "frequency_and_copy": {
+          "scored_residues": 99306,
+          "top1": 0.38110486778240993,
+          "top5": 0.5775481843997342,
+          "nll_per_residue": 2.2303879193218408
+        },
+        "known_changed_model": {
+          "scored_residues": 63149,
+          "top1": 0.11830749497220859,
+          "top5": 0.40746488463791986,
+          "nll_per_residue": 2.811737298287753
+        },
+        "known_changed_frequency": {
+          "scored_residues": 63149,
+          "top1": 0.10041330820757256,
+          "top5": 0.3866094474971892,
+          "nll_per_residue": 2.866765029874123
+        },
+        "peptides": 1748,
+        "changed_fraction": 0.6359031679858216,
+        "copy_top1": 0.3640968320141784,
+        "special_token_top1_fraction": 0.0003725857450707913,
+        "native_generalized_kl_per_residue": 3.5777823173648087,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.023033492222047917,
+          "paired_peptide_ci95": [
+            0.0197553448106517,
+            0.026302292073073046
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.05502773158636985,
+          "paired_peptide_ci95": [
+            0.051171454714891665,
+            0.05878583078008223
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.01789418676463602,
+          "paired_peptide_ci95": [
+            0.015902563000569372,
+            0.01989993242113978
+          ]
+        }
+      },
+      "exclude_same_length_one_substitution_neighbors": {
+        "raw": {
+          "scored_residues": 97522,
+          "top1": 0.3871023974077644,
+          "top5": 0.5869034679354402,
+          "nll_per_residue": 2.2061087926736604
+        },
+        "raw_changed": {
+          "scored_residues": 61950,
+          "top1": 0.06821630347054077,
+          "top5": 0.3656012913640032,
+          "nll_per_residue": 3.0804062685089018
+        },
+        "residue_only": {
+          "scored_residues": 97522,
+          "top1": 0.38713315969729906,
+          "top5": 0.5869444843214864,
+          "nll_per_residue": 2.2057792541816186
+        },
+        "frequency_and_copy": {
+          "scored_residues": 97522,
+          "top1": 0.3817702672217551,
+          "top5": 0.5776645269785279,
+          "nll_per_residue": 2.2291887783132776
+        },
+        "known_changed_model": {
+          "scored_residues": 61950,
+          "top1": 0.11869249394673123,
+          "top5": 0.40760290556900725,
+          "nll_per_residue": 2.8113193701947283
+        },
+        "known_changed_frequency": {
+          "scored_residues": 61950,
+          "top1": 0.100500403551251,
+          "top5": 0.3858918482647296,
+          "nll_per_residue": 2.866979349735189
+        },
+        "peptides": 1661,
+        "changed_fraction": 0.635241278890917,
+        "copy_top1": 0.3647587211090831,
+        "special_token_top1_fraction": 0.00037940157092758556,
+        "native_generalized_kl_per_residue": 3.5709899956538393,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.023409524131658633,
+          "paired_peptide_ci95": [
+            0.020037171801628402,
+            0.02682908085728161
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.05565997954046081,
+          "paired_peptide_ci95": [
+            0.05170300125152678,
+            0.059584203448568455
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.018192090395480226,
+          "paired_peptide_ci95": [
+            0.016142740342785428,
+            0.020182738638489562
+          ]
+        }
+      },
+      "forward_seconds": 24.23464528392651,
+      "reference_passes_per_second": 144.25628925209406
+    },
+    "0.35": {
+      "all_heldout": {
+        "raw": {
+          "scored_residues": 99306,
+          "top1": 0.17729039534368518,
+          "top5": 0.4481300223551447,
+          "nll_per_residue": 2.7819451127597685
+        },
+        "raw_changed": {
+          "scored_residues": 83559,
+          "top1": 0.06551059730250482,
+          "top5": 0.3628693498007396,
+          "nll_per_residue": 2.937273845458724
+        },
+        "residue_only": {
+          "scored_residues": 99306,
+          "top1": 0.1773709544237005,
+          "top5": 0.4481400922401466,
+          "nll_per_residue": 2.7815050880102232
+        },
+        "frequency_and_copy": {
+          "scored_residues": 99306,
+          "top1": 0.17543753650333313,
+          "top5": 0.43709342839304777,
+          "nll_per_residue": 2.811823760476657
+        },
+        "known_changed_model": {
+          "scored_residues": 83559,
+          "top1": 0.11773716774973372,
+          "top5": 0.4072332124606565,
+          "nll_per_residue": 2.8156573836543988
+        },
+        "known_changed_frequency": {
+          "scored_residues": 83559,
+          "top1": 0.10026448377792936,
+          "top5": 0.38436314460441123,
+          "nll_per_residue": 2.8687834545546784
+        },
+        "peptides": 1748,
+        "changed_fraction": 0.8414295208748717,
+        "copy_top1": 0.1585704791251284,
+        "special_token_top1_fraction": 0.0004430749400841842,
+        "native_generalized_kl_per_residue": 2.0028855938149217,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.03031867246643365,
+          "paired_peptide_ci95": [
+            0.026705205071027565,
+            0.0337298501031025
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.05312607090027975,
+          "paired_peptide_ci95": [
+            0.04965044298668075,
+            0.05648301843440804
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.017472683971804355,
+          "paired_peptide_ci95": [
+            0.015837963309768926,
+            0.01908200672251375
+          ]
+        }
+      },
+      "exclude_same_length_one_substitution_neighbors": {
+        "raw": {
+          "scored_residues": 97522,
+          "top1": 0.17760095158015626,
+          "top5": 0.4481142716515248,
+          "nll_per_residue": 2.7813410832706342
+        },
+        "raw_changed": {
+          "scored_residues": 82061,
+          "top1": 0.06592656682224199,
+          "top5": 0.3628398386566091,
+          "nll_per_residue": 2.9363452259966993
+        },
+        "residue_only": {
+          "scored_residues": 97522,
+          "top1": 0.17768298435224872,
+          "top5": 0.44812452574803635,
+          "nll_per_residue": 2.7809067868694513
+        },
+        "frequency_and_copy": {
+          "scored_residues": 97522,
+          "top1": 0.17543733721621788,
+          "top5": 0.43660917536555854,
+          "nll_per_residue": 2.8121191128614424
+        },
+        "known_changed_model": {
+          "scored_residues": 82061,
+          "top1": 0.11819256406819317,
+          "top5": 0.4071361548116645,
+          "nll_per_residue": 2.814952875002682
+        },
+        "known_changed_frequency": {
+          "scored_residues": 82061,
+          "top1": 0.10009626984803988,
+          "top5": 0.3835805071836804,
+          "nll_per_residue": 2.8690539435574705
+        },
+        "peptides": 1661,
+        "changed_fraction": 0.841461413834827,
+        "copy_top1": 0.158538586165173,
+        "special_token_top1_fraction": 0.00044092614999692375,
+        "native_generalized_kl_per_residue": 2.0024331959836905,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.031212325991990836,
+          "paired_peptide_ci95": [
+            0.027553566098441454,
+            0.034639960095745236
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.0541010685547885,
+          "paired_peptide_ci95": [
+            0.050566791639296865,
+            0.05743887790593998
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.0180962942201533,
+          "paired_peptide_ci95": [
+            0.016484566493267922,
+            0.01970667333422536
+          ]
+        }
+      },
+      "forward_seconds": 25.489809753897134,
+      "reference_passes_per_second": 137.15284789308782
+    },
+    "0.60": {
+      "all_heldout": {
+        "raw": {
+          "scored_residues": 99306,
+          "top1": 0.40186897065635513,
+          "top5": 0.6061063782651602,
+          "nll_per_residue": 2.328947973057354
+        },
+        "raw_changed": {
+          "scored_residues": 60972,
+          "top1": 0.038689890441514135,
+          "top5": 0.3608377615954865,
+          "nll_per_residue": 3.2128781847055055
+        },
+        "residue_only": {
+          "scored_residues": 99306,
+          "top1": 0.40189918031136085,
+          "top5": 0.6061063782651602,
+          "nll_per_residue": 2.328724866479703
+        },
+        "frequency_and_copy": {
+          "scored_residues": 99306,
+          "top1": 0.39660242080035446,
+          "top5": 0.5892091112319497,
+          "nll_per_residue": 2.3520244804871173
+        },
+        "known_changed_model": {
+          "scored_residues": 60972,
+          "top1": 0.11769336744735288,
+          "top5": 0.41699468608541623,
+          "nll_per_residue": 2.809157127901723
+        },
+        "known_changed_frequency": {
+          "scored_residues": 60972,
+          "top1": 0.10032473922456209,
+          "top5": 0.384799580135144,
+          "nll_per_residue": 2.869207379676097
+        },
+        "peptides": 1748,
+        "changed_fraction": 0.6139810283366564,
+        "copy_top1": 0.3860189716633436,
+        "special_token_top1_fraction": 0.00017118804503252574,
+        "native_generalized_kl_per_residue": 3.7611956767026764,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.023299614007414458,
+          "paired_peptide_ci95": [
+            0.01958696785012642,
+            0.02691559581860866
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.060050251774374036,
+          "paired_peptide_ci95": [
+            0.055940163926732525,
+            0.06425830863211769
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.01736862822279079,
+          "paired_peptide_ci95": [
+            0.014724419564719239,
+            0.019927687117548307
+          ]
+        }
+      },
+      "exclude_same_length_one_substitution_neighbors": {
+        "raw": {
+          "scored_residues": 97522,
+          "top1": 0.40199134554254423,
+          "top5": 0.606160661184143,
+          "nll_per_residue": 2.3286229905203797
+        },
+        "raw_changed": {
+          "scored_residues": 59877,
+          "top1": 0.03899660971658567,
+          "top5": 0.3609399268500426,
+          "nll_per_residue": 3.2121485651245174
+        },
+        "residue_only": {
+          "scored_residues": 97522,
+          "top1": 0.4020221078320789,
+          "top5": 0.606160661184143,
+          "nll_per_residue": 2.328401916468741
+        },
+        "frequency_and_copy": {
+          "scored_residues": 97522,
+          "top1": 0.3966181989704887,
+          "top5": 0.5889440331412399,
+          "nll_per_residue": 2.352245702185341
+        },
+        "known_changed_model": {
+          "scored_residues": 59877,
+          "top1": 0.11807538787848422,
+          "top5": 0.41712176628755615,
+          "nll_per_residue": 2.8084900662048384
+        },
+        "known_changed_frequency": {
+          "scored_residues": 59877,
+          "top1": 0.10015531840272558,
+          "top5": 0.3840873791272108,
+          "nll_per_residue": 2.8694640452715614
+        },
+        "peptides": 1661,
+        "changed_fraction": 0.6139845368224606,
+        "copy_top1": 0.38601546317753943,
+        "special_token_top1_fraction": 0.00017431964069645824,
+        "native_generalized_kl_per_residue": 3.760452425642955,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.023843785716600324,
+          "paired_peptide_ci95": [
+            0.019911631958191428,
+            0.027553222132983606
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.060973979066722965,
+          "paired_peptide_ci95": [
+            0.05661693220156051,
+            0.06529299844353179
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.017920069475758638,
+          "paired_peptide_ci95": [
+            0.015273997942317895,
+            0.020609948376867734
+          ]
+        }
+      },
+      "forward_seconds": 26.366960666899104,
+      "reference_passes_per_second": 132.59017769116082
+    },
+    "0.85": {
+      "all_heldout": {
+        "raw": {
+          "scored_residues": 99306,
+          "top1": 0.7398848005155781,
+          "top5": 0.8325881618431917,
+          "nll_per_residue": 1.2553312510832404
+        },
+        "raw_changed": {
+          "scored_residues": 26491,
+          "top1": 0.029821448793930012,
+          "top5": 0.37242837189989053,
+          "nll_per_residue": 3.89160205508713
+        },
+        "residue_only": {
+          "scored_residues": 99306,
+          "top1": 0.73989487040058,
+          "top5": 0.8325881618431917,
+          "nll_per_residue": 1.2552366638052508
+        },
+        "frequency_and_copy": {
+          "scored_residues": 99306,
+          "top1": 0.7377197752401667,
+          "top5": 0.8217227559261273,
+          "nll_per_residue": 1.2651701633839887
+        },
+        "known_changed_model": {
+          "scored_residues": 26491,
+          "top1": 0.11996527122418935,
+          "top5": 0.43018383601978033,
+          "nll_per_residue": 2.799659104355509
+        },
+        "known_changed_frequency": {
+          "scored_residues": 26491,
+          "top1": 0.09897701106036012,
+          "top5": 0.38594239553055754,
+          "nll_per_residue": 2.8672917676419285
+        },
+        "peptides": 1748,
+        "changed_fraction": 0.26676132358568466,
+        "copy_top1": 0.7332386764143154,
+        "special_token_top1_fraction": 6.041931001147967e-05,
+        "native_generalized_kl_per_residue": 6.5025880650720325,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.009933499578737895,
+          "paired_peptide_ci95": [
+            0.00693221798347021,
+            0.0129043572600706
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.06763266328641941,
+          "paired_peptide_ci95": [
+            0.061389986908058546,
+            0.07390934902374609
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.020988260163829226,
+          "paired_peptide_ci95": [
+            0.016274551017859976,
+            0.025657677882465448
+          ]
+        }
+      },
+      "exclude_same_length_one_substitution_neighbors": {
+        "raw": {
+          "scored_residues": 97522,
+          "top1": 0.7399971288529767,
+          "top5": 0.8326736531244232,
+          "nll_per_residue": 1.2551043380689553
+        },
+        "raw_changed": {
+          "scored_residues": 26004,
+          "top1": 0.02991847408091063,
+          "top5": 0.3724811567451161,
+          "nll_per_residue": 3.892605971371352
+        },
+        "residue_only": {
+          "scored_residues": 97522,
+          "top1": 0.7400073829494883,
+          "top5": 0.8326736531244232,
+          "nll_per_residue": 1.2550092158028399
+        },
+        "frequency_and_copy": {
+          "scored_residues": 97522,
+          "top1": 0.7378335144890383,
+          "top5": 0.8218043108221734,
+          "nll_per_residue": 1.2648726713581346
+        },
+        "known_changed_model": {
+          "scored_residues": 26004,
+          "top1": 0.11998154130133826,
+          "top5": 0.42997231195200736,
+          "nll_per_residue": 2.7993199075759145
+        },
+        "known_changed_frequency": {
+          "scored_residues": 26004,
+          "top1": 0.09890786032918013,
+          "top5": 0.3855176126749731,
+          "nll_per_residue": 2.867388056014395
+        },
+        "peptides": 1661,
+        "changed_fraction": 0.2666475256865118,
+        "copy_top1": 0.7333524743134883,
+        "special_token_top1_fraction": 6.15245790693382e-05,
+        "native_generalized_kl_per_residue": 6.501086428263666,
+        "residue_model_nll_gain_vs_frequency_and_copy": {
+          "gain": 0.009863455555294803,
+          "paired_peptide_ci95": [
+            0.006689495552564216,
+            0.013087083604063798
+          ]
+        },
+        "known_changed_nll_gain_vs_frequency": {
+          "gain": 0.06806814843848052,
+          "paired_peptide_ci95": [
+            0.061344517327575995,
+            0.07482159839093554
+          ]
+        },
+        "known_changed_top1_gain_vs_frequency": {
+          "gain": 0.02107368097215813,
+          "paired_peptide_ci95": [
+            0.01645909973514392,
+            0.025854704215889406
+          ]
+        }
+      },
+      "forward_seconds": 27.14404858794296,
+      "reference_passes_per_second": 128.79434652769072
+    }
+  }
+}

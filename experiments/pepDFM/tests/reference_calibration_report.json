@@ -1,0 +1,148 @@
+{
+  "scope": "Aggregate scores for existing reference records",
+  "temperature_grid": [
+    0.7,
+    0.85,
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "model_weight_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "validation_seed": 8801,
+  "new_holdout_seeds": [
+    8821,
+    8822
+  ],
+  "validation_peptides": 1748,
+  "holdout_peptides": 1748,
+  "inputs_sha256": {
+    "MOG-DFM/ckpt/peptide/cnn_epoch200_lr0.0001_embed512_hidden256_loss3.1051.ckpt": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+    "MOG-DFM/models/peptide_models.py": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+  },
+  "runner_sha256": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+  "parameters": {
+    "independent": {
+      "0.35": {
+        "temperature": 1.2,
+        "checkpoint_weight": 0.5,
+        "validation_pair_nll": 5.763878322497965
+      },
+      "0.6": {
+        "temperature": 2.0,
+        "checkpoint_weight": 0.25,
+        "validation_pair_nll": 5.805906199068046
+      },
+      "0.85": {
+        "temperature": 3.0,
+        "checkpoint_weight": 0.25,
+        "validation_pair_nll": 5.8212627994070845
+      }
+    },
+    "conditional": {
+      "0.35": {
+        "temperature": 1.2,
+        "checkpoint_weight": 0.5,
+        "validation_pair_nll": 5.762490999215317
+      },
+      "0.6": {
+        "temperature": 2.0,
+        "checkpoint_weight": 0.25,
+        "validation_pair_nll": 5.805256160962816
+      },
+      "0.85": {
+        "temperature": 3.0,
+        "checkpoint_weight": 0.25,
+        "validation_pair_nll": 5.820480932928339
+      }
+    }
+  },
+  "repeats": {
+    "8821": {
+      "frequency_pair_nll": 5.8161832822218535,
+      "independent": {
+        "pair_nll": 5.787125761253368,
+        "gain_vs_frequency": 0.029057520968485073,
+        "gain_vs_frequency_ci95": [
+          0.022756874999032575,
+          0.0353360714992333
+        ]
+      },
+      "conditional": {
+        "pair_nll": 5.786488458171013,
+        "gain_vs_frequency": 0.02969482405084023,
+        "gain_vs_frequency_ci95": [
+          0.023449230364151613,
+          0.03588121772274338
+        ]
+      },
+      "conditional_gain_vs_independent": 0.0006373030823551522,
+      "conditional_gain_vs_independent_ci95": [
+        0.0003511332342102867,
+        0.0009063006939364165
+      ]
+    },
+    "8822": {
+      "frequency_pair_nll": 5.821263403347101,
+      "independent": {
+        "pair_nll": 5.795313793999818,
+        "gain_vs_frequency": 0.025949609347282118,
+        "gain_vs_frequency_ci95": [
+          0.020108276583678822,
+          0.031762909890966404
+        ]
+      },
+      "conditional": {
+        "pair_nll": 5.794369653323847,
+        "gain_vs_frequency": 0.026893750023253376,
+        "gain_vs_frequency_ci95": [
+          0.0210538323809214,
+          0.03280497329685844
+        ]
+      },
+      "conditional_gain_vs_independent": 0.0009441406759712579,
+      "conditional_gain_vs_independent_ci95": [
+        0.0006489613823175007,
+        0.0012432918387565207
+      ]
+    }
+  },
+  "overall": {
+    "frequency_pair_nll": 5.818723342784478,
+    "independent": {
+      "pair_nll": 5.791219777626593,
+      "gain_vs_frequency": 0.0275035651578836,
+      "gain_vs_frequency_ci95": [
+        0.023188547918677287,
+        0.031910150439188385
+      ]
+    },
+    "conditional": {
+      "pair_nll": 5.79042905574743,
+      "gain_vs_frequency": 0.028294287037046808,
+      "gain_vs_frequency_ci95": [
+        0.023960010077616594,
+        0.03277604409588119
+      ]
+    },
+    "conditional_gain_vs_independent": 0.0007907218791632049,
+    "conditional_gain_vs_independent_ci95": [
+      0.0005748245392852451,
+      0.00099403758220479
+    ]
+  }
+}

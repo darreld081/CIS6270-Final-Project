@@ -1,0 +1,128 @@
+{
+  "scope": "Aggregate evaluation of observed reference pairs conditional on the known neighbor",
+  "validation_peptides": 1549,
+  "holdout_peptides": 1535,
+  "validation_seed": 8860,
+  "validation_repeat_seeds": [
+    8867,
+    8868
+  ],
+  "matched_seeds": [
+    8861,
+    8862
+  ],
+  "confirmation_seeds": [
+    8871,
+    8872
+  ],
+  "minimum_validation_gain": 0.01,
+  "inputs_sha256": {
+    "tests/matched_reference_report.json": "bc521125e9eda3c2e649c35b1c188281254d71c539135a660c69ea95c08b7a46",
+    "tests/check_reference_score_ceiling.py": "08072f7649b05a3c1bc1f3b36874d1883e5dd709a23553e23b6f2cf768bb77ae",
+    "tests/matched_reference_context.py": "a81e753ffc071b36094c982d836f666c674189c89d742281129bcd78fd4a93c6",
+    "tests/check_reference_background.py": "64c95a54c3681f9cb0dea9715c6a42425c9370915529b78289b42d0117d1509b",
+    "tests/evaluate_reference_pairs.py": "3b0e1c63eefb0912dccf054fe352c8307051824e88105498eec9328d71c3dc37",
+    "MOG-DFM/dataset/tokenized_peptide/train/data-00000-of-00001.arrow": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+    "MOG-DFM/dataset/tokenized_peptide/val/data-00000-of-00001.arrow": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+    "MOG-DFM/dataset/tokenized_peptide/test/data-00000-of-00001.arrow": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+  },
+  "runner_sha256": "faf9b7b190785dd36779620fbd4aa808bfa324400b0d1d9243a67965141e09be",
+  "candidate_context_weights": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "candidate_smoothing_strengths": [
+    4.0,
+    16.0,
+    64.0
+  ],
+  "base_settings": {
+    "0.35": [
+      1.0,
+      0.5
+    ],
+    "0.6": [
+      1.0,
+      0.5
+    ],
+    "0.85": [
+      1.0,
+      0.5
+    ]
+  },
+  "context_settings": {
+    "0.35": [
+      0.5,
+      64.0
+    ],
+    "0.6": [
+      0.5,
+      64.0
+    ],
+    "0.85": [
+      0.5,
+      64.0
+    ]
+  },
+  "validation_fit": {
+    "plain_pair_nll": 5.63607924971306,
+    "neighbor_pair_nll": 5.620300471503346,
+    "gain": 0.015778778209713757,
+    "paired_ci95": [
+      0.00956169383419165,
+      0.02222035940598176
+    ],
+    "neighbor_pair_nll_by_time": {
+      "0.35": 5.636390149673961,
+      "0.6": 5.623385240542645,
+      "0.85": 5.601126024293433
+    }
+  },
+  "validation_repeats": {
+    "plain_pair_nll": 5.62406074014165,
+    "neighbor_pair_nll": 5.612488379117517,
+    "gain": 0.011572361024132333,
+    "paired_ci95": [
+      0.007140819313439244,
+      0.01602156693139027
+    ],
+    "neighbor_pair_nll_by_time": {
+      "0.35": 5.627087726413558,
+      "0.6": 5.619347966656289,
+      "0.85": 5.591029444282707
+    }
+  },
+  "scores": {
+    "matched": {
+      "plain_pair_nll": 5.628006904924948,
+      "neighbor_pair_nll": 5.607116410218473,
+      "gain": 0.020890494706474992,
+      "paired_ci95": [
+        0.015708173113265687,
+        0.026176371239524886
+      ],
+      "neighbor_pair_nll_by_time": {
+        "0.35": 5.6243634071546325,
+        "0.6": 5.61187823895121,
+        "0.85": 5.585107584549576
+      }
+    },
+    "confirmation": {
+      "plain_pair_nll": 5.620362901749666,
+      "neighbor_pair_nll": 5.5961078587995665,
+      "gain": 0.024255042950099465,
+      "paired_ci95": [
+        0.019406122737714054,
+        0.029230602837046288
+      ],
+      "neighbor_pair_nll_by_time": {
+        "0.35": 5.614641909647513,
+        "0.6": 5.60274793485458,
+        "0.85": 5.570933731896607
+      }
+    }
+  }
+}

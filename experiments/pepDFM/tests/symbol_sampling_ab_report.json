@@ -1,0 +1,1669 @@
+{
+  "scope": "Aggregate sampling results from generated six-bit toy distributions",
+  "configuration": {
+    "width": 6,
+    "steps": 8,
+    "draws_per_seed_and_case": 8192,
+    "validation_seed": 41013,
+    "holdout_seed": 51719,
+    "validation_cases_per_family": 6,
+    "holdout_cases_per_family": 12,
+    "validation_streams": [
+      61031,
+      61043
+    ],
+    "holdout_streams": [
+      62297,
+      62303,
+      62311,
+      62323
+    ],
+    "options": {
+      "independent": {
+        "early_joint": 0.0,
+        "late_joint": 0.0,
+        "shared_clock": 0.0
+      },
+      "always_joint": {
+        "early_joint": 1.0,
+        "late_joint": 1.0,
+        "shared_clock": 0.0
+      },
+      "half_joint": {
+        "early_joint": 0.5,
+        "late_joint": 0.5,
+        "shared_clock": 0.0
+      },
+      "early_joint": {
+        "early_joint": 1.0,
+        "late_joint": 0.0,
+        "shared_clock": 0.0
+      },
+      "late_joint": {
+        "early_joint": 0.0,
+        "late_joint": 1.0,
+        "shared_clock": 0.0
+      },
+      "shared_timing": {
+        "early_joint": 0.0,
+        "late_joint": 0.0,
+        "shared_clock": 0.25
+      }
+    }
+  },
+  "runner_sha256": "cddd9de6c717589149fe48ddcf1255ad5ce545c7ae4dd11610c7774dd7617a0e",
+  "qwen_base_model": "Qwen2.5-0.5B-Instruct",
+  "qwen_file_sha256": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "validation_tv_by_family": {
+    "independent bits": {
+      "independent": 0.02405940851492391,
+      "always_joint": 0.023022727011473065,
+      "half_joint": 0.022913199206677188,
+      "early_joint": 0.025337485468374887,
+      "late_joint": 0.022660707422895318,
+      "shared_timing": 0.02208119002298986
+    },
+    "paired bits": {
+      "independent": 0.12425151648365107,
+      "always_joint": 0.11135827400859165,
+      "half_joint": 0.11156958983655281,
+      "early_joint": 0.11056829452083487,
+      "late_joint": 0.10818778551622761,
+      "shared_timing": 0.18828539870862795
+    },
+    "three-bit interactions": {
+      "independent": 0.10244755858747677,
+      "always_joint": 0.07346216641574012,
+      "half_joint": 0.07396777221333854,
+      "early_joint": 0.08624811128240051,
+      "late_joint": 0.0692780209184207,
+      "shared_timing": 0.2038098528429624
+    }
+  },
+  "validation_selected_policy": {
+    "independent bits": "shared_timing",
+    "paired bits": "late_joint",
+    "three-bit interactions": "late_joint"
+  },
+  "qwen_selected_policy": {
+    "independent bits": "late_joint",
+    "paired bits": "late_joint",
+    "three-bit interactions": "always_joint"
+  },
+  "qwen_inference": {
+    "load_seconds": 2.4168086249846965,
+    "planning_seconds": 1.1565493339730892,
+    "model_calls": 6,
+    "prompts": [
+      {
+        "family": "independent bits",
+        "options_in_order": [
+          "independent",
+          "always_joint",
+          "half_joint",
+          "early_joint",
+          "late_joint",
+          "shared_timing"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 241 error points\nB: 230 error points\nC: 229 error points\nD: 253 error points\nE: 227 error points\nF: 221 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.7006129026412964,
+          "B": -1.3624552488327026,
+          "C": -2.4366302490234375,
+          "D": -1.1185988187789917,
+          "E": -2.060514450073242,
+          "F": -3.9212522506713867
+        }
+      },
+      {
+        "family": "independent bits",
+        "options_in_order": [
+          "shared_timing",
+          "late_joint",
+          "early_joint",
+          "half_joint",
+          "always_joint",
+          "independent"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 221 error points\nB: 227 error points\nC: 253 error points\nD: 229 error points\nE: 230 error points\nF: 241 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.5743521451950073,
+          "B": -1.2355841398239136,
+          "C": -2.3343353271484375,
+          "D": -1.4088629484176636,
+          "E": -2.0134429931640625,
+          "F": -3.598332405090332
+        }
+      },
+      {
+        "family": "paired bits",
+        "options_in_order": [
+          "independent",
+          "always_joint",
+          "half_joint",
+          "early_joint",
+          "late_joint",
+          "shared_timing"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 1243 error points\nB: 1114 error points\nC: 1116 error points\nD: 1106 error points\nE: 1082 error points\nF: 1883 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.703479528427124,
+          "B": -1.3009660243988037,
+          "C": -2.0964505672454834,
+          "D": -1.374509572982788,
+          "E": -1.9219777584075928,
+          "F": -3.7503459453582764
+        }
+      },
+      {
+        "family": "paired bits",
+        "options_in_order": [
+          "shared_timing",
+          "late_joint",
+          "early_joint",
+          "half_joint",
+          "always_joint",
+          "independent"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 1883 error points\nB: 1082 error points\nC: 1106 error points\nD: 1116 error points\nE: 1114 error points\nF: 1243 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.693384051322937,
+          "B": -1.301355242729187,
+          "C": -2.0730323791503906,
+          "D": -1.3784064054489136,
+          "E": -1.9841192960739136,
+          "F": -3.5523910522460938
+        }
+      },
+      {
+        "family": "three-bit interactions",
+        "options_in_order": [
+          "independent",
+          "always_joint",
+          "half_joint",
+          "early_joint",
+          "late_joint",
+          "shared_timing"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 1024 error points\nB: 735 error points\nC: 740 error points\nD: 862 error points\nE: 693 error points\nF: 2038 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.7852504253387451,
+          "B": -1.3478057384490967,
+          "C": -2.117485761642456,
+          "D": -1.2985446453094482,
+          "E": -1.882237195968628,
+          "F": -3.6147544384002686
+        }
+      },
+      {
+        "family": "three-bit interactions",
+        "options_in_order": [
+          "shared_timing",
+          "late_joint",
+          "early_joint",
+          "half_joint",
+          "always_joint",
+          "independent"
+        ],
+        "prompt": "Select the option with the smallest validation error. Smaller numbers are better. Read all six numbers, then answer with one option letter. For example, if A has 142 points and B has 63 points, choose B.\n\nA: 2038 error points\nB: 693 error points\nC: 862 error points\nD: 740 error points\nE: 735 error points\nF: 1024 error points\n\nWhich option has the lowest error?",
+        "allowed_code_log_probabilities": {
+          "A": -1.7511377334594727,
+          "B": -1.4102602005004883,
+          "C": -2.1535139083862305,
+          "D": -1.2730207443237305,
+          "E": -1.7959070205688477,
+          "F": -3.8967952728271484
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "independent": {
+      "tv": 0.08263491588993395,
+      "valid_fraction": 1.0,
+      "mean_distinct_valid_per_batch": 63.80555555555556,
+      "sampling_seconds": 0.6750811669626273,
+      "sampling_plus_policy_setup_seconds": 0.6750811669626273,
+      "valid_draws_per_second_including_policy_setup": 1747416.5444542842,
+      "distinct_valid_per_minute_including_policy_setup": 816612.9155703717,
+      "tv_by_family": {
+        "independent bits": 0.016558214712735594,
+        "paired bits": 0.11653205933870704,
+        "three-bit interactions": 0.11481447361835917
+      }
+    },
+    "always_joint": {
+      "tv": 0.06845574850692498,
+      "valid_fraction": 1.0,
+      "mean_distinct_valid_per_batch": 62.173611111111114,
+      "sampling_seconds": 0.9143489541311283,
+      "sampling_plus_policy_setup_seconds": 0.9143489541311283,
+      "valid_draws_per_second_including_policy_setup": 1290150.7621026104,
+      "distinct_valid_per_minute_including_policy_setup": 587499.9884595069,
+      "tv_by_family": {
+        "independent bits": 0.01722558989213697,
+        "paired bits": 0.0953006192667748,
+        "three-bit interactions": 0.09284103636186315
+      }
+    },
+    "shared_timing": {
+      "tv": 0.13460767544187607,
+      "valid_fraction": 1.0,
+      "mean_distinct_valid_per_batch": 64.0,
+      "sampling_seconds": 0.7286456190340687,
+      "sampling_plus_policy_setup_seconds": 0.7286456190340687,
+      "valid_draws_per_second_including_policy_setup": 1618959.8471254162,
+      "distinct_valid_per_minute_including_policy_setup": 758887.4283400389,
+      "tv_by_family": {
+        "independent bits": 0.01649400824040138,
+        "paired bits": 0.1798227987914763,
+        "three-bit interactions": 0.20750621929375057
+      }
+    },
+    "validation_selector": {
+      "tv": 0.06888101042868508,
+      "valid_fraction": 1.0,
+      "mean_distinct_valid_per_batch": 63.236111111111114,
+      "sampling_seconds": 0.7760979559097905,
+      "sampling_plus_policy_setup_seconds": 0.7760979559097905,
+      "valid_draws_per_second_including_policy_setup": 1519973.0794512182,
+      "distinct_valid_per_minute_including_policy_setup": 703983.2998394162,
+      "tv_by_family": {
+        "independent bits": 0.01649400824040138,
+        "paired bits": 0.09891229382095201,
+        "three-bit interactions": 0.09123672922470183
+      }
+    },
+    "qwen_selector": {
+      "tv": 0.06946773903145471,
+      "valid_fraction": 1.0,
+      "mean_distinct_valid_per_batch": 62.916666666666664,
+      "sampling_seconds": 0.8373183311196044,
+      "sampling_plus_policy_setup_seconds": 4.41067629007739,
+      "valid_draws_per_second_including_policy_setup": 267452.86264916573,
+      "distinct_valid_per_minute_including_policy_setup": 123246.40582282722,
+      "tv_by_family": {
+        "independent bits": 0.016649886911548988,
+        "paired bits": 0.09891229382095201,
+        "three-bit interactions": 0.09284103636186315
+      }
+    }
+  },
+  "paired_tv_comparisons": {
+    "independent_to_shared_timing": {
+      "tv_reduction": -0.051972759551942124,
+      "paired_case_ci95": [
+        -0.05785492398134268,
+        -0.0461589324990963
+      ]
+    },
+    "independent_to_always_joint": {
+      "tv_reduction": 0.014179167383008964,
+      "paired_case_ci95": [
+        0.0014610270717650411,
+        0.026042114109619544
+      ]
+    },
+    "independent_to_qwen_selector": {
+      "tv_reduction": 0.013167176858479235,
+      "paired_case_ci95": [
+        0.0020682948640509792,
+        0.022872872739732552
+      ]
+    },
+    "always_joint_to_qwen_selector": {
+      "tv_reduction": -0.0010119905245297295,
+      "paired_case_ci95": [
+        -0.005312510254444626,
+        0.0035194799026517657
+      ]
+    },
+    "validation_selector_to_qwen_selector": {
+      "tv_reduction": -0.0005867286027696345,
+      "paired_case_ci95": [
+        -0.004099585886102278,
+        0.0026885952144710522
+      ]
+    }
+  },
+  "direct_target_sample_mean_tv": 0.014477245238379162,
+  "case_metrics": [
+    {
+      "family": "independent bits",
+      "case_seed": 641332200,
+      "scores": {
+        "independent": {
+          "tv": 0.014004920315650997,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019400790974032134
+        },
+        "always_joint": {
+          "tv": 0.016596999087213092,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.026316915987990797
+        },
+        "shared_timing": {
+          "tv": 0.016400861472928067,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020740373991429806
+        },
+        "validation_selector": {
+          "tv": 0.016400861472928067,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02082191500812769
+        },
+        "qwen_selector": {
+          "tv": 0.015361011088185404,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02221983202616684
+        }
+      },
+      "direct_target_sample_tv": 0.016765384126167945
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 4183656865,
+      "scores": {
+        "independent": {
+          "tv": 0.01974076803811404,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018453332973876968
+        },
+        "always_joint": {
+          "tv": 0.01904715726159801,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025026709015946835
+        },
+        "shared_timing": {
+          "tv": 0.019515826626607558,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01930308301234618
+        },
+        "validation_selector": {
+          "tv": 0.019515826626607558,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019841543020447716
+        },
+        "qwen_selector": {
+          "tv": 0.01416543150676735,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.022278541029663756
+        }
+      },
+      "direct_target_sample_tv": 0.017578556255304086
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 1273616639,
+      "scores": {
+        "independent": {
+          "tv": 0.017388197137133132,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018141333013772964
+        },
+        "always_joint": {
+          "tv": 0.015120445311748158,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024800999002764
+        },
+        "shared_timing": {
+          "tv": 0.01548865446639859,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01968583295820281
+        },
+        "validation_selector": {
+          "tv": 0.01548865446639859,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019726332975551486
+        },
+        "qwen_selector": {
+          "tv": 0.016447058849972683,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021798750007292256
+        }
+      },
+      "direct_target_sample_tv": 0.017802383961198744
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 429605268,
+      "scores": {
+        "independent": {
+          "tv": 0.01663496406714368,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01794274998246692
+        },
+        "always_joint": {
+          "tv": 0.01749787546673684,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024282790982397273
+        },
+        "shared_timing": {
+          "tv": 0.018197238047479594,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019507541990606114
+        },
+        "validation_selector": {
+          "tv": 0.018197238047479594,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019058624980971217
+        },
+        "qwen_selector": {
+          "tv": 0.015251897137472995,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021352708019549027
+        }
+      },
+      "direct_target_sample_tv": 0.020187806292220004
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 2566858877,
+      "scores": {
+        "independent": {
+          "tv": 0.014678416370549216,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01822225103387609
+        },
+        "always_joint": {
+          "tv": 0.014450102591563959,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024738332984270528
+        },
+        "shared_timing": {
+          "tv": 0.015906166866217313,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019547084026271477
+        },
+        "validation_selector": {
+          "tv": 0.015906166866217313,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019596792000811547
+        },
+        "qwen_selector": {
+          "tv": 0.014651086616911684,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02182866699877195
+        }
+      },
+      "direct_target_sample_tv": 0.01551996219823561
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3235933544,
+      "scores": {
+        "independent": {
+          "tv": 0.01682488760418762,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018635791988344863
+        },
+        "always_joint": {
+          "tv": 0.018935345549768376,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02415954100433737
+        },
+        "shared_timing": {
+          "tv": 0.018487237150181156,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019731418025912717
+        },
+        "validation_selector": {
+          "tv": 0.018487237150181156,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01997212498099543
+        },
+        "qwen_selector": {
+          "tv": 0.016892104868398053,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021571000979747623
+        }
+      },
+      "direct_target_sample_tv": 0.01716965715688735
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 322938876,
+      "scores": {
+        "independent": {
+          "tv": 0.01695270516836,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020246958010829985
+        },
+        "always_joint": {
+          "tv": 0.018198004139549934,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.027051751007093117
+        },
+        "shared_timing": {
+          "tv": 0.014504090495717485,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.0214179580216296
+        },
+        "validation_selector": {
+          "tv": 0.014504090495717485,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021621041028993204
+        },
+        "qwen_selector": {
+          "tv": 0.015088748305761669,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02370774999144487
+        }
+      },
+      "direct_target_sample_tv": 0.014879665092265203
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 3106078198,
+      "scores": {
+        "independent": {
+          "tv": 0.0187655043342903,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018178043013904244
+        },
+        "always_joint": {
+          "tv": 0.01857932082782668,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025026792020071298
+        },
+        "shared_timing": {
+          "tv": 0.015472774412510003,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02007049904204905
+        },
+        "validation_selector": {
+          "tv": 0.015472774412510003,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019094125018455088
+        },
+        "qwen_selector": {
+          "tv": 0.019943897864671975,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021872708981391042
+        }
+      },
+      "direct_target_sample_tv": 0.015934562258536043
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 2666344948,
+      "scores": {
+        "independent": {
+          "tv": 0.017908533768312578,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.017573165998328477
+        },
+        "always_joint": {
+          "tv": 0.018616736051721282,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024956666951766238
+        },
+        "shared_timing": {
+          "tv": 0.01591984837506219,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01982020799187012
+        },
+        "validation_selector": {
+          "tv": 0.01591984837506219,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019913291005650535
+        },
+        "qwen_selector": {
+          "tv": 0.017280817270668804,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021433250978589058
+        }
+      },
+      "direct_target_sample_tv": 0.016233548053764472
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 534772233,
+      "scores": {
+        "independent": {
+          "tv": 0.013105345086012143,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018101583031238988
+        },
+        "always_joint": {
+          "tv": 0.014937949098228431,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02551837600185536
+        },
+        "shared_timing": {
+          "tv": 0.016269312923557742,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020826500025577843
+        },
+        "validation_selector": {
+          "tv": 0.016269312923557742,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01988508299109526
+        },
+        "qwen_selector": {
+          "tv": 0.018688580069481958,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02229287603404373
+        }
+      },
+      "direct_target_sample_tv": 0.015100910713220846
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 543074882,
+      "scores": {
+        "independent": {
+          "tv": 0.015626425906483155,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019689458014909178
+        },
+        "always_joint": {
+          "tv": 0.017821227263031727,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02616129201487638
+        },
+        "shared_timing": {
+          "tv": 0.016101960265837843,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021064041007775813
+        },
+        "validation_selector": {
+          "tv": 0.016101960265837843,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02118083302048035
+        },
+        "qwen_selector": {
+          "tv": 0.019709487318576722,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.023347874986939132
+        }
+      },
+      "direct_target_sample_tv": 0.014426163668251201
+    },
+    {
+      "family": "independent bits",
+      "case_seed": 2449364430,
+      "scores": {
+        "independent": {
+          "tv": 0.017067908756590266,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019403791025979444
+        },
+        "always_joint": {
+          "tv": 0.016905916056657172,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025890833028825
+        },
+        "shared_timing": {
+          "tv": 0.015664127782318998,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021013958001276478
+        },
+        "validation_selector": {
+          "tv": 0.015664127782318998,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020635082037188113
+        },
+        "qwen_selector": {
+          "tv": 0.016318522041718565,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.023105959029635414
+        }
+      },
+      "direct_target_sample_tv": 0.02147315327478055
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 1721654053,
+      "scores": {
+        "independent": {
+          "tv": 0.06306950881566593,
+          "valid": 32768,
+          "distinct_per_batch_total": 251,
+          "sampling_seconds": 0.019134124973788857
+        },
+        "always_joint": {
+          "tv": 0.07959096788245579,
+          "valid": 32768,
+          "distinct_per_batch_total": 228,
+          "sampling_seconds": 0.02546912501566112
+        },
+        "shared_timing": {
+          "tv": 0.1402793736321494,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021402791957370937
+        },
+        "validation_selector": {
+          "tv": 0.05327672589153473,
+          "valid": 32768,
+          "distinct_per_batch_total": 243,
+          "sampling_seconds": 0.02304237600765191
+        },
+        "qwen_selector": {
+          "tv": 0.05327672589153473,
+          "valid": 32768,
+          "distinct_per_batch_total": 243,
+          "sampling_seconds": 0.022341081988997757
+        }
+      },
+      "direct_target_sample_tv": 0.011483420181691434
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 238147182,
+      "scores": {
+        "independent": {
+          "tv": 0.11769235334174337,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.017664207989582792
+        },
+        "always_joint": {
+          "tv": 0.09177360346228171,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024055125017184764
+        },
+        "shared_timing": {
+          "tv": 0.1660586869350578,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01886379098868929
+        },
+        "validation_selector": {
+          "tv": 0.10317709557145012,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02098599896999076
+        },
+        "qwen_selector": {
+          "tv": 0.10317709557145012,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02084266598103568
+        }
+      },
+      "direct_target_sample_tv": 0.011945501289460226
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 1014939551,
+      "scores": {
+        "independent": {
+          "tv": 0.1456946858290874,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019245542003773153
+        },
+        "always_joint": {
+          "tv": 0.1088250986032483,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025129040994215757
+        },
+        "shared_timing": {
+          "tv": 0.20228852666580835,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020782583014806733
+        },
+        "validation_selector": {
+          "tv": 0.12463097012994045,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.023274583043530583
+        },
+        "qwen_selector": {
+          "tv": 0.12463097012994045,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.022587040992220864
+        }
+      },
+      "direct_target_sample_tv": 0.014322610284261593
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 159780534,
+      "scores": {
+        "independent": {
+          "tv": 0.09128771324802276,
+          "valid": 32768,
+          "distinct_per_batch_total": 252,
+          "sampling_seconds": 0.01862112499657087
+        },
+        "always_joint": {
+          "tv": 0.1229790376577789,
+          "valid": 32768,
+          "distinct_per_batch_total": 214,
+          "sampling_seconds": 0.02479070794652216
+        },
+        "shared_timing": {
+          "tv": 0.14780827434692273,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019507583987433463
+        },
+        "validation_selector": {
+          "tv": 0.09353626505104537,
+          "valid": 32768,
+          "distinct_per_batch_total": 241,
+          "sampling_seconds": 0.02139879099559039
+        },
+        "qwen_selector": {
+          "tv": 0.09353626505104537,
+          "valid": 32768,
+          "distinct_per_batch_total": 241,
+          "sampling_seconds": 0.021693499002140015
+        }
+      },
+      "direct_target_sample_tv": 0.01172889654369525
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2108404699,
+      "scores": {
+        "independent": {
+          "tv": 0.10837591132754568,
+          "valid": 32768,
+          "distinct_per_batch_total": 249,
+          "sampling_seconds": 0.01808166698901914
+        },
+        "always_joint": {
+          "tv": 0.10150169984215801,
+          "valid": 32768,
+          "distinct_per_batch_total": 219,
+          "sampling_seconds": 0.025548707984853536
+        },
+        "shared_timing": {
+          "tv": 0.16949825937377838,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01996266798232682
+        },
+        "validation_selector": {
+          "tv": 0.09220516664137668,
+          "valid": 32768,
+          "distinct_per_batch_total": 236,
+          "sampling_seconds": 0.021494500018889084
+        },
+        "qwen_selector": {
+          "tv": 0.09220516664137668,
+          "valid": 32768,
+          "distinct_per_batch_total": 236,
+          "sampling_seconds": 0.02235675000702031
+        }
+      },
+      "direct_target_sample_tv": 0.012400448275845119
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 607175998,
+      "scores": {
+        "independent": {
+          "tv": 0.1459610779636744,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.0183818330115173
+        },
+        "always_joint": {
+          "tv": 0.10664314628301583,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02483154198853299
+        },
+        "shared_timing": {
+          "tv": 0.18796647297055138,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01952799898572266
+        },
+        "validation_selector": {
+          "tv": 0.12708431412259408,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02127387502696365
+        },
+        "qwen_selector": {
+          "tv": 0.12708431412259408,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02216158405644819
+        }
+      },
+      "direct_target_sample_tv": 0.013950658810662011
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2746323363,
+      "scores": {
+        "independent": {
+          "tv": 0.11654565977891693,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.017928126006154343
+        },
+        "always_joint": {
+          "tv": 0.08702793747086843,
+          "valid": 32768,
+          "distinct_per_batch_total": 248,
+          "sampling_seconds": 0.024377793015446514
+        },
+        "shared_timing": {
+          "tv": 0.18789118647832498,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019319457991514355
+        },
+        "validation_selector": {
+          "tv": 0.093113348495138,
+          "valid": 32768,
+          "distinct_per_batch_total": 254,
+          "sampling_seconds": 0.02158099997905083
+        },
+        "qwen_selector": {
+          "tv": 0.093113348495138,
+          "valid": 32768,
+          "distinct_per_batch_total": 254,
+          "sampling_seconds": 0.02127450000261888
+        }
+      },
+      "direct_target_sample_tv": 0.010856835779974768
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 3766980121,
+      "scores": {
+        "independent": {
+          "tv": 0.08071820922222328,
+          "valid": 32768,
+          "distinct_per_batch_total": 253,
+          "sampling_seconds": 0.017757250025169924
+        },
+        "always_joint": {
+          "tv": 0.019810257199583372,
+          "valid": 32768,
+          "distinct_per_batch_total": 250,
+          "sampling_seconds": 0.025806668039876968
+        },
+        "shared_timing": {
+          "tv": 0.16312919642690066,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020038874994497746
+        },
+        "validation_selector": {
+          "tv": 0.043842818566495564,
+          "valid": 32768,
+          "distinct_per_batch_total": 252,
+          "sampling_seconds": 0.02166675095213577
+        },
+        "qwen_selector": {
+          "tv": 0.043842818566495564,
+          "valid": 32768,
+          "distinct_per_batch_total": 252,
+          "sampling_seconds": 0.022551625006599352
+        }
+      },
+      "direct_target_sample_tv": 0.011021489806309286
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 1759275955,
+      "scores": {
+        "independent": {
+          "tv": 0.2096242725369107,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018567333987448364
+        },
+        "always_joint": {
+          "tv": 0.1344785958317825,
+          "valid": 32768,
+          "distinct_per_batch_total": 248,
+          "sampling_seconds": 0.023950333008542657
+        },
+        "shared_timing": {
+          "tv": 0.28835962409941074,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.0194738749996759
+        },
+        "validation_selector": {
+          "tv": 0.1766347705837857,
+          "valid": 32768,
+          "distinct_per_batch_total": 255,
+          "sampling_seconds": 0.0220251259743236
+        },
+        "qwen_selector": {
+          "tv": 0.1766347705837857,
+          "valid": 32768,
+          "distinct_per_batch_total": 255,
+          "sampling_seconds": 0.021432667039334774
+        }
+      },
+      "direct_target_sample_tv": 0.011099052491534218
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2676390670,
+      "scores": {
+        "independent": {
+          "tv": 0.07323565399394,
+          "valid": 32768,
+          "distinct_per_batch_total": 253,
+          "sampling_seconds": 0.018263916979776695
+        },
+        "always_joint": {
+          "tv": 0.11782871289117205,
+          "valid": 32768,
+          "distinct_per_batch_total": 241,
+          "sampling_seconds": 0.024082374991849065
+        },
+        "shared_timing": {
+          "tv": 0.0986114334390821,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019561790977604687
+        },
+        "validation_selector": {
+          "tv": 0.09078638131254994,
+          "valid": 32768,
+          "distinct_per_batch_total": 246,
+          "sampling_seconds": 0.021592998993583024
+        },
+        "qwen_selector": {
+          "tv": 0.09078638131254994,
+          "valid": 32768,
+          "distinct_per_batch_total": 246,
+          "sampling_seconds": 0.021501249982975423
+        }
+      },
+      "direct_target_sample_tv": 0.010290281997717025
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 2544748639,
+      "scores": {
+        "independent": {
+          "tv": 0.08011797913646251,
+          "valid": 32768,
+          "distinct_per_batch_total": 253,
+          "sampling_seconds": 0.019051124982070178
+        },
+        "always_joint": {
+          "tv": 0.08672298523577121,
+          "valid": 32768,
+          "distinct_per_batch_total": 234,
+          "sampling_seconds": 0.02536491703358479
+        },
+        "shared_timing": {
+          "tv": 0.14247823730631268,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019516583037329838
+        },
+        "validation_selector": {
+          "tv": 0.07068792944720106,
+          "valid": 32768,
+          "distinct_per_batch_total": 249,
+          "sampling_seconds": 0.021844249975401908
+        },
+        "qwen_selector": {
+          "tv": 0.07068792944720106,
+          "valid": 32768,
+          "distinct_per_batch_total": 249,
+          "sampling_seconds": 0.022182999993674457
+        }
+      },
+      "direct_target_sample_tv": 0.011745243692094677
+    },
+    {
+      "family": "paired bits",
+      "case_seed": 4150326684,
+      "scores": {
+        "independent": {
+          "tv": 0.16606168687029155,
+          "valid": 32768,
+          "distinct_per_batch_total": 254,
+          "sampling_seconds": 0.018404251022730023
+        },
+        "always_joint": {
+          "tv": 0.08642538884118156,
+          "valid": 32768,
+          "distinct_per_batch_total": 234,
+          "sampling_seconds": 0.024688250006875023
+        },
+        "shared_timing": {
+          "tv": 0.26350431382341655,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01965321000898257
+        },
+        "validation_selector": {
+          "tv": 0.11797174003831255,
+          "valid": 32768,
+          "distinct_per_batch_total": 247,
+          "sampling_seconds": 0.021599541971227154
+        },
+        "qwen_selector": {
+          "tv": 0.11797174003831255,
+          "valid": 32768,
+          "distinct_per_batch_total": 247,
+          "sampling_seconds": 0.02171804101089947
+        }
+      },
+      "direct_target_sample_tv": 0.014119216146041929
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1553782473,
+      "scores": {
+        "independent": {
+          "tv": 0.10338664672124534,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01920729098492302
+        },
+        "always_joint": {
+          "tv": 0.04604074413086467,
+          "valid": 32768,
+          "distinct_per_batch_total": 241,
+          "sampling_seconds": 0.027673917007632554
+        },
+        "shared_timing": {
+          "tv": 0.2273795666431203,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02154149900889024
+        },
+        "validation_selector": {
+          "tv": 0.04296222106155618,
+          "valid": 32768,
+          "distinct_per_batch_total": 246,
+          "sampling_seconds": 0.023244376003276557
+        },
+        "qwen_selector": {
+          "tv": 0.04604074413086467,
+          "valid": 32768,
+          "distinct_per_batch_total": 241,
+          "sampling_seconds": 0.027049041993450373
+        }
+      },
+      "direct_target_sample_tv": 0.011997062198270972
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2830966319,
+      "scores": {
+        "independent": {
+          "tv": 0.15714378503043633,
+          "valid": 32768,
+          "distinct_per_batch_total": 255,
+          "sampling_seconds": 0.019530085002770647
+        },
+        "always_joint": {
+          "tv": 0.09593392939768353,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.026444957999046892
+        },
+        "shared_timing": {
+          "tv": 0.23111839440543633,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021259581990307197
+        },
+        "validation_selector": {
+          "tv": 0.11765078396055609,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.023475458059692755
+        },
+        "qwen_selector": {
+          "tv": 0.09593392939768353,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025735041999723762
+        }
+      },
+      "direct_target_sample_tv": 0.01369565241152518
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2370475357,
+      "scores": {
+        "independent": {
+          "tv": 0.04771703228683409,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020423458016011864
+        },
+        "always_joint": {
+          "tv": 0.12754529805443063,
+          "valid": 32768,
+          "distinct_per_batch_total": 250,
+          "sampling_seconds": 0.027854374988237396
+        },
+        "shared_timing": {
+          "tv": 0.11580011307352595,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020788583002286032
+        },
+        "validation_selector": {
+          "tv": 0.09606661061348326,
+          "valid": 32768,
+          "distinct_per_batch_total": 253,
+          "sampling_seconds": 0.023537542001577094
+        },
+        "qwen_selector": {
+          "tv": 0.12754529805443063,
+          "valid": 32768,
+          "distinct_per_batch_total": 250,
+          "sampling_seconds": 0.026652083033695817
+        }
+      },
+      "direct_target_sample_tv": 0.018087798048485176
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 1402816643,
+      "scores": {
+        "independent": {
+          "tv": 0.1787247311796165,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.0184448339859955
+        },
+        "always_joint": {
+          "tv": 0.11430212375774149,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025001500005600974
+        },
+        "shared_timing": {
+          "tv": 0.2500137936796165,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019495791028020903
+        },
+        "validation_selector": {
+          "tv": 0.1309036862577415,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021509415964828804
+        },
+        "qwen_selector": {
+          "tv": 0.11430212375774149,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024721167981624603
+        }
+      },
+      "direct_target_sample_tv": 0.014724641964081131
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 3246730467,
+      "scores": {
+        "independent": {
+          "tv": 0.15245613885848047,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.017805788957048208
+        },
+        "always_joint": {
+          "tv": 0.09283395707966247,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02497133199358359
+        },
+        "shared_timing": {
+          "tv": 0.22176155878035547,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019782750023296103
+        },
+        "validation_selector": {
+          "tv": 0.10525827078387645,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02177229296648875
+        },
+        "qwen_selector": {
+          "tv": 0.09283395707966247,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02460120798787102
+        }
+      },
+      "direct_target_sample_tv": 0.013488335382322338
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2024004625,
+      "scores": {
+        "independent": {
+          "tv": 0.11984248117337706,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.018673875980312005
+        },
+        "always_joint": {
+          "tv": 0.0621261760845714,
+          "valid": 32768,
+          "distinct_per_batch_total": 245,
+          "sampling_seconds": 0.025192124041495845
+        },
+        "shared_timing": {
+          "tv": 0.24006006288932225,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020392292004544288
+        },
+        "validation_selector": {
+          "tv": 0.06251917232226412,
+          "valid": 32768,
+          "distinct_per_batch_total": 253,
+          "sampling_seconds": 0.022123833012301475
+        },
+        "qwen_selector": {
+          "tv": 0.0621261760845714,
+          "valid": 32768,
+          "distinct_per_batch_total": 245,
+          "sampling_seconds": 0.025580416026059538
+        }
+      },
+      "direct_target_sample_tv": 0.01306683205093979
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 3000615744,
+      "scores": {
+        "independent": {
+          "tv": 0.1270437264347147,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01869762598653324
+        },
+        "always_joint": {
+          "tv": 0.10230559752708573,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02477133201318793
+        },
+        "shared_timing": {
+          "tv": 0.1908867525976945,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01969408296281472
+        },
+        "validation_selector": {
+          "tv": 0.11114587365668746,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021049708971986547
+        },
+        "qwen_selector": {
+          "tv": 0.10230559752708573,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024739167012739927
+        }
+      },
+      "direct_target_sample_tv": 0.01499947360145231
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2298660822,
+      "scores": {
+        "independent": {
+          "tv": 0.03565653799209699,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.019770250015426427
+        },
+        "always_joint": {
+          "tv": 0.12566450101783017,
+          "valid": 32768,
+          "distinct_per_batch_total": 235,
+          "sampling_seconds": 0.025837625027634203
+        },
+        "shared_timing": {
+          "tv": 0.15976640718529483,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02076916699297726
+        },
+        "validation_selector": {
+          "tv": 0.09270551664283015,
+          "valid": 32768,
+          "distinct_per_batch_total": 250,
+          "sampling_seconds": 0.023688666959060356
+        },
+        "qwen_selector": {
+          "tv": 0.12566450101783017,
+          "valid": 32768,
+          "distinct_per_batch_total": 235,
+          "sampling_seconds": 0.02632833199459128
+        }
+      },
+      "direct_target_sample_tv": 0.011812773425269055
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2045842960,
+      "scores": {
+        "independent": {
+          "tv": 0.12337989865581041,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01897791598457843
+        },
+        "always_joint": {
+          "tv": 0.08840060260661142,
+          "valid": 32768,
+          "distinct_per_batch_total": 254,
+          "sampling_seconds": 0.025596708001103252
+        },
+        "shared_timing": {
+          "tv": 0.2248254196817747,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02015070797642693
+        },
+        "validation_selector": {
+          "tv": 0.08902477376796897,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02239908298361115
+        },
+        "qwen_selector": {
+          "tv": 0.08840060260661142,
+          "valid": 32768,
+          "distinct_per_batch_total": 254,
+          "sampling_seconds": 0.024752792029175907
+        }
+      },
+      "direct_target_sample_tv": 0.015686400116418385
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2995092123,
+      "scores": {
+        "independent": {
+          "tv": 0.16938602102915512,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01872133300639689
+        },
+        "always_joint": {
+          "tv": 0.0980506050409104,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.025651500007370487
+        },
+        "shared_timing": {
+          "tv": 0.2533093608729051,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.020075583015568554
+        },
+        "validation_selector": {
+          "tv": 0.11620940280520113,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.022577582974918187
+        },
+        "qwen_selector": {
+          "tv": 0.0980506050409104,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.024615249974885955
+        }
+      },
+      "direct_target_sample_tv": 0.013810017938712235
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 3943581156,
+      "scores": {
+        "independent": {
+          "tv": 0.07740218646883329,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.01919237500987947
+        },
+        "always_joint": {
+          "tv": 0.07884969335655327,
+          "valid": 32768,
+          "distinct_per_batch_total": 236,
+          "sampling_seconds": 0.026262125000357628
+        },
+        "shared_timing": {
+          "tv": 0.2084372714893508,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.021797623980091885
+        },
+        "validation_selector": {
+          "tv": 0.05889437537522905,
+          "valid": 32768,
+          "distinct_per_batch_total": 249,
+          "sampling_seconds": 0.023745583050185814
+        },
+        "qwen_selector": {
+          "tv": 0.07884969335655327,
+          "valid": 32768,
+          "distinct_per_batch_total": 236,
+          "sampling_seconds": 0.02643562399316579
+        }
+      },
+      "direct_target_sample_tv": 0.015243100636007858
+    },
+    {
+      "family": "three-bit interactions",
+      "case_seed": 2791456497,
+      "scores": {
+        "independent": {
+          "tv": 0.08563449758970988,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02054658200358972
+        },
+        "always_joint": {
+          "tv": 0.0820392082884128,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.027065873000537977
+        },
+        "shared_timing": {
+          "tv": 0.16671593022660972,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02255825002794154
+        },
+        "validation_selector": {
+          "tv": 0.0715000634490277,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02384783298475668
+        },
+        "qwen_selector": {
+          "tv": 0.0820392082884128,
+          "valid": 32768,
+          "distinct_per_batch_total": 256,
+          "sampling_seconds": 0.02665458296542056
+        }
+      },
+      "direct_target_sample_tv": 0.01653333245804575
+    }
+  ]
+}
