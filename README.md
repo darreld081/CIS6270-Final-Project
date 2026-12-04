@@ -67,8 +67,6 @@ For a targeted check of the paper's probability path, training loss and joint tr
 python -m pytest -q tests/test_path.py tests/test_guided_sampler.py
 ```
 
-The [mask-path implementation](src/dfm/path.py) defines corruption, masked cross-entropy and the reveal probability. The [guided sampler](src/dfm/guided_sampler.py) implements the timing and value choices and enumerates the exact one-step kernel on small states. The [kernel tests](tests/test_guided_sampler.py) compare sampled transitions with enumeration, check marginal reveal rates, and exercise a frozen checkpoint. When only one motif position remains masked, the sampler sets ρ to zero to preserve its reveal rate.
-
 ## Reproducing Experiments
 
 To inspect the recorded results on CPU, skip to step 5. To sample with the three trained models, run the checkpoint-download cell in the [Colab reproduction notebook](reproduce_experiments.ipynb) or run this command after setup, then start at step 2.
@@ -114,9 +112,7 @@ for k in 16 32; do
 done
 ```
 
-The ablation writes prompts with and without sequence excerpts. The main study used offline GPT-6.2 proposals. The evaluation reads the saved candidates, validates their expressions, and applies each rule during sampling with a frozen denoiser. Replaying the comparison requires no LLM API key. [Saved policy inputs](results/llm_policies)
-
-Pass these prompts into an LLM (for this paper, GPT-6.2 Astra), reasoning High, in a new session with any personalization disabled. Record the LLM output in `llm_with_excerpts.json` and `llm_no_excerpts.json` for the next step.
+The ablation writes prompts with and without sequence excerpts. The main study used offline GPT-6.2 proposals. The evaluation reads the saved candidates, validates their expressions, and applies each rule during sampling with a frozen denoiser. Policy inputs used were saved here: [Saved policy inputs](results/llm_policies)
 
 ### 3. Equal-Budget Policy Selection (Validation `chr2`)
 
