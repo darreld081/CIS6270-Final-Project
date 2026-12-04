@@ -116,6 +116,8 @@ done
 
 The ablation writes prompts with and without sequence excerpts. The main study used offline GPT-6.2 proposals. The evaluation reads the saved candidates, validates their expressions, and applies each rule during sampling with a frozen denoiser. Replaying the comparison requires no LLM API key. [Saved policy inputs](results/llm_policies)
 
+Pass these prompts into an LLM (for this paper, GPT-6.2 Astra), reasoning High, in a new session with any personalization disabled. Record the LLM output in `llm_with_excerpts.json` and `llm_no_excerpts.json` for the next step.
+
 ### 3. Equal-Budget Policy Selection (Validation `chr2`)
 
 Compares constant, hand-written, simple searched, and offline LLM-proposed rules under equal validation budgets (`--budget 8`) and freezes `selected_policies.json`:
@@ -129,9 +131,9 @@ python scripts/run_policy_and_eval.py --mode select_policies \
     --out-dir runs/val_policy_selection
 ```
 
-### 4. Frozen Final Evaluation (Test `chr1`, Second Budget $K$, Held-Out Motifs, Multi-Seed Denoisers)
+### 4. Frozen Final Evaluation on chr1
 
-The three validation-selected base denoiser checkpoints (`base_seed0/1/2/best.ckpt`) are hosted publicly on Hugging Face at [imperorrp/cis6270-dfm-checkpoints](https://huggingface.co/imperorrp/cis6270-dfm-checkpoints) (no token required for download; see `reproduce_experiments.ipynb`).
+The three validation-selected base denoiser checkpoints (`base_seed0/1/2/best.ckpt`) are hosted publicly on Hugging Face at [imperorrp/cis6270-dfm-checkpoints](https://huggingface.co/imperorrp/cis6270-dfm-checkpoints).
 
 ```bash
 python scripts/run_policy_and_eval.py --mode evaluate_final \
@@ -141,7 +143,7 @@ python scripts/run_policy_and_eval.py --mode evaluate_final \
     --num-samples 1024 --seeds 0 1 2 --out-dir runs/final_test_eval
 ```
 
-### 5. Regenerate the four DNA result figures and LaTeX tables (CPU)
+### 5. Regenerate the four DNA result figures and LaTeX tables
 
 ```bash
 python scripts/make_figures_and_tables.py --results-dir results
@@ -149,7 +151,7 @@ python scripts/make_figures_and_tables.py --results-dir results
 
 Writes `results/figures/fig{1..4}_*.{pdf,png}` and `results/tables.tex` directly from the saved JSON logs in `results/`. To plot a fresh run after completing steps 2–4, substitute `--results-dir runs`.
 
-## Upstream Attributions
+## References
 
 - **Denoising CNN architecture (`src/dfm/model.py`):** Adapted from `CNNModel` in [MOG-DFM](https://github.com/ynuozhang/MOG-DFM) (Chen et al., 2025), expanding `token_embedding` from 4 to 5 tokens to include the mask token while keeping 4 nucleotide output logits.
 - **Dataset and chromosome splits (`src/dfm/data.py`):** Uses the 200-bp DHS subset and `chr1` (test) / `chr2` (val) split convention from [DNA-Diffusion](https://github.com/pinellolab/DNA-Diffusion) (DaSilva et al., 2026), adding canonical reverse-complement and exact-duplicate grouping to prevent cross-split leakage.
