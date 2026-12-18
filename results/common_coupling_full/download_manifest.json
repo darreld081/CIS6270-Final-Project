@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed0/best.ckpt",
+    "size": 48121155,
+    "sha256": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6",
+    "expected_sha256": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6"
+  },
+  {
+    "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed1/best.ckpt",
+    "size": 48121155,
+    "sha256": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6",
+    "expected_sha256": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+  },
+  {
+    "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed2/best.ckpt",
+    "size": 48121155,
+    "sha256": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9",
+    "expected_sha256": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9"
+  }
+]

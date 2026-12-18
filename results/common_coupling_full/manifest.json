@@ -1,0 +1,88 @@
+{
+  "protocol": "common_non_llm_v1",
+  "checkpoints": [
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed0/best.ckpt",
+      "sha256": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6"
+    },
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed1/best.ckpt",
+      "sha256": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+    },
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed2/best.ckpt",
+      "sha256": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9"
+    }
+  ],
+  "classifier_sha256": "297a3acaff04b72faaa5871fae74e68e24e3ddbf11423a9c9b6c928e621a6e61",
+  "source_sha256": {
+    "scripts/run_common_coupling_suite.py": "ea4d3c7e5da1e4097392f38f3f808177d7f2ddd7aa842af1b0641ac599fbc34e",
+    "src/dfm/__init__.py": "8921fd99166ccf7b72787ee30965b9c8e48ad577af5a87b69b9c2944e3a2d4bc",
+    "src/dfm/alphabet.py": "b20138bde3ef9097fc9b29c749cc72d4bf80f07776b134ead154592efc92db16",
+    "src/dfm/data.py": "6734df99b288ee1963f79bd5094f459459b8a21eb531d9746ee2951b16649553",
+    "src/dfm/experiment.py": "6826f03583a0f2c1dc67f1201415d872a975d3fece135cfecf12ce9089fb49ee",
+    "src/dfm/fbd.py": "552b55049d238bbc038b1751b43bbefce70921b754de6e5c59b812cbfeab7cc9",
+    "src/dfm/guided_sampler.py": "f982ec79e0b348da6da8bb283290db7921f1ad81be1a6707b76deaf8e6632ef6",
+    "src/dfm/metrics.py": "70666ed811a29a89a6adac5cad8ea75dc27e4a068e709988d10b333a66a24f80",
+    "src/dfm/model.py": "b6b55f7d86a328a05fe8966a56a5bfda823f37e27a553b4d2d4847e33c31e8bb",
+    "src/dfm/module.py": "0f7683fa40fc0d393a59fe67e912c07445d3bb5d3c29e125ed5bc2080a9c86c7",
+    "src/dfm/motif.py": "8eb8543dd68215baa895a44e818ee21670789892fe078b3c28c188db8dbe822d",
+    "src/dfm/path.py": "08ffe69d82eac9ac14337ec4acb310a10ad53f119db9e3ffd79add42a7e5c1f0",
+    "src/dfm/policies.py": "e1e602716773854bade4e5a5d46ee8943c50a946c1471d915ae0cbdb9011e2b3",
+    "src/dfm/sampler.py": "ead0d81508b3e947fc976d6005353440aa2ef94847f391a1fd7bbe98d53116ff",
+    "experiments/learned_timing/advanced_kernel.py": "74654687a39f30704cfbea8157ad31676eeb5e249d812e35ea0875c9dc1ea0da",
+    "experiments/learned_timing/sampler_experiment.py": "9c5ee969c2cd66d8682863b9b011b1f8306212c607d1147a058a0fa0a9c2436d"
+  },
+  "device": "cuda",
+  "batch_size": 64,
+  "torch": "2.11.0+cu128",
+  "numpy": "1.26.4",
+  "validation_samples": 512,
+  "test_samples": 1024,
+  "appendix_test_samples": 384,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "appendix_test_seeds": [
+    1401,
+    1402
+  ],
+  "stages": [
+    "ablation",
+    "guidance",
+    "policies",
+    "appendix",
+    "holdout",
+    "transfer",
+    "appendix_holdout"
+  ],
+  "gamma_values": [
+    0,
+    10,
+    50,
+    200,
+    1000,
+    5000,
+    20000,
+    50000,
+    100000,
+    250000
+  ],
+  "policy_budget": 8,
+  "kmer_sizes": [
+    3,
+    4,
+    6
+  ],
+  "hamming_pairs": 50000,
+  "precision": "float32",
+  "cuda_matmul_allow_tf32": false,
+  "cudnn_allow_tf32": false
+}
