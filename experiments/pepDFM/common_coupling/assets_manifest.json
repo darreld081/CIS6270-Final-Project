@@ -1,0 +1,37 @@
+{
+  "upstream_git": "https://github.com/ynuozhang/MOG-DFM",
+  "upstream_revision": "f96a8046e3694fba8a6036625b070d9ac640578b",
+  "checkpoint_public_mirror": "https://huggingface.co/ChatterjeeLab/moPPIt",
+  "files": [
+    {
+      "path": "ckpt/peptide/cnn_epoch200_lr0.0001_embed512_hidden256_loss3.1051.ckpt",
+      "size": 20561738,
+      "sha256": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442"
+    },
+    {
+      "path": "models/peptide_models.py",
+      "size": 13993,
+      "sha256": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685"
+    },
+    {
+      "path": "PepDFM_unconditional_sample.py",
+      "size": 2482,
+      "sha256": "15be518112cdf8a229a1b75983ce01ddd545f183ea83649de5d6003ac5a650b1"
+    },
+    {
+      "path": "flow_matching/solver/discrete_solver.py",
+      "size": 14930,
+      "sha256": "e881ee50d5532c16fcbde76d5b26e11633212bd3933e0b424c52678c46d8d4df"
+    },
+    {
+      "path": "flow_matching/utils/multi_guidance.py",
+      "size": 9897,
+      "sha256": "7256572cbc93c290e6a2466c6c46c9869d0922019a2b729a7e593f5643cb96ce"
+    },
+    {
+      "path": "models/peptide_classifiers.py",
+      "size": 22918,
+      "sha256": "b07e6cc63735465319358de9c5c6ababf14afb537ed73dfaecfdeb07c1399724"
+    }
+  ]
+}
