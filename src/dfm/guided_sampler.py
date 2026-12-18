@@ -5,8 +5,10 @@ Sections 4.2, 4.4, 5.2, and 5.5:
 - Post-generation motif overwriting (:func:`apply_overwrite`)
 - Hard motif clamping (:func:`sample_clamp`)
 - Matched-marginal single-base guidance (:func:`sample_independent_guidance`)
-- Unified 2x2 timing x value motif sampler (:func:`sample_motif_dfm`), crossing
-  ``timing in {"independent", "shared"}`` with ``value in {"independent", "joint"}``
+- Timing x value motif sampler (:func:`sample_motif_dfm`), crossing
+  ``timing in {"independent", "shared"}`` with
+  ``value in {"independent", "joint", "common"}``. The opt-in ``"common"``
+  mode implements Appendix A.9, Equation (15).
 
 Rate-accounting safety (Equations 5-6):
     Whenever fewer than two motif positions remain masked (``|B| < 2``) or a
@@ -46,7 +48,7 @@ __all__ = [
 ]
 
 TimingMode = Literal["independent", "shared"]
-ValueMode = Literal["independent", "joint"]
+ValueMode = Literal["independent", "joint", "common"]
 
 # Policy signature: (t_k, masked_half1, masked_half2, r) -> rho tensor of shape (B,)
 PolicyFn = Callable[[float, Tensor, Tensor, Tensor], Tensor]
@@ -207,6 +209,31 @@ def _motif_step_update(
         )
         take_target = u_val < w.unsqueeze(1)  # (B, M)
         y_motif = torch.where(take_target, target_grid, y_motif_base)
+    elif value == "common":
+        # Appendix A.9, Eq. (15): couple target indicators using one uniform
+        # per sequence, independent of reveal timing. Residual letters remain
+        # independent conditional on that uniform and exclude the target.
+        u_val = torch.rand(
+            (batch_size, 1), device=device, generator=generator, dtype=torch.float64
+        )
+        q_target = w.unsqueeze(1) + (1.0 - w.unsqueeze(1)) * p_target
+        residual = p_motif.clone()
+        residual.scatter_(-1, target_grid.unsqueeze(-1), 0.0)
+        # A deterministic target has no residual branch. Supply valid dummy
+        # weights to multinomial; that draw is discarded since q_target == 1.
+        residual = torch.where(
+            residual.sum(dim=-1, keepdim=True) > 0.0,
+            residual,
+            torch.ones_like(residual),
+        )
+        alternatives = torch.multinomial(
+            residual.reshape(-1, NUM_BASES), 1, generator=generator
+        ).reshape(batch_size, num_motif)
+        coupled = torch.where(u_val < q_target, target_grid, alternatives)
+        # Match the original sampler and exploratory follow-up: stop coupling
+        # when completion is impossible, including visible mismatches and
+        # zero target probability. Q_i = p_i in these states.
+        y_motif = torch.where((r > 0.0).unsqueeze(1), coupled, y_motif_base)
     else:
         raise ValueError(f"unknown value mode: {value!r}")
 
@@ -293,7 +320,7 @@ def sample_motif_dfm(
     seed: int | None = None,
     return_diagnostics: bool = False,
 ) -> np.ndarray | tuple[np.ndarray, SamplerDiagnostics]:
-    """Generate sequences using the controlled 2x2 motif-jump DFM sampler.
+    """Generate sequences using the controlled motif-jump DFM sampler.
 
     Args:
         model: frozen denoiser taking ``(x, t)`` and returning ``(B, L, 4)`` logits.
@@ -302,7 +329,10 @@ def sample_motif_dfm(
         num_steps: denoiser-call budget ``K``.
         gamma: guidance tilt strength ``gamma >= 0``.
         timing: ``"independent"`` (``rho = 0``) or ``"shared"`` (policy-controlled).
-        value: ``"independent"`` (``prod Q_i``) or ``"joint"`` (``Q_B``).
+        value: ``"independent"`` (``prod Q_i``), ``"joint"`` (``Q_B``), or
+            ``"common"`` (shared target threshold, same ``Q_i`` marginals).
+            Common coupling falls back to independent denoiser draws when
+            ``r == 0``. Even at ``gamma == 0`` it couples feasible states.
         policy: coupling policy ``rho_psi(t, m1, m2, r) -> rho in [0, 1]``;
             defaults to ``constant_policy(0.0)`` when ``timing == "independent"``
             and ``constant_policy(1.0)`` when ``timing == "shared"``.
@@ -317,6 +347,10 @@ def sample_motif_dfm(
         raise ValueError(f"num_steps must be at least 1, got {num_steps}")
     if gamma < 0.0:
         raise ValueError(f"gamma must be non-negative, got {gamma}")
+    if timing not in ("independent", "shared"):
+        raise ValueError(f"unknown timing mode: {timing!r}")
+    if value not in ("independent", "joint", "common"):
+        raise ValueError(f"unknown value mode: {value!r}")
 
     if policy is None:
         policy = constant_policy(0.0 if timing == "independent" else 1.0)
@@ -568,7 +602,7 @@ def exact_motif_step_kernel(
 ) -> dict[tuple[int, ...], float]:
     """Exact discrete transition distribution over masked motif sites ``B``.
 
-    Used for Appendix A.2 correctness checks on small ``|B|`` (1, 2, or 3 sites).
+    Used for Appendix A.2/A.9 correctness checks on small ``|B|``.
     Returns a dict mapping each next-state tuple in ``{0, 1, 2, 3, MASK_ID}^|B|``
     to its exact one-step transition probability.
     """
@@ -579,6 +613,8 @@ def exact_motif_step_kernel(
         raise ValueError("shape mismatch between p_masked and target_ids")
     if m < 1 or m > 4:
         raise ValueError(f"exact enumeration supports 1 <= |B| <= 4, got {m}")
+    if timing not in ("independent", "shared"):
+        raise ValueError(f"unknown timing mode: {timing!r}")
 
     r = float(np.prod([p[i, tgt[i]] for i in range(m)])) if visible_match else 0.0
     w = (gamma * r) / (1.0 + gamma * r) if gamma > 0.0 else 0.0
@@ -600,6 +636,24 @@ def exact_motif_step_kernel(
             prob = (1.0 - w) * p_base + (w if y == tgt_tuple else 0.0)
         elif value == "independent":
             prob = float(np.prod([q_marg[i, y[i]] for i in range(m)]))
+        elif value == "common":
+            if r == 0.0:
+                prob = float(np.prod([p[i, y[i]] for i in range(m)]))
+            else:
+                # All target choices require V < u_i; all residual choices
+                # require V >= u_i. Integrate over their shared interval.
+                lower, upper, residual_prob = 0.0, 1.0, 1.0
+                for i in range(m):
+                    u_i = q_marg[i, tgt[i]]
+                    if y[i] == tgt[i]:
+                        upper = min(upper, u_i)
+                    else:
+                        lower = max(lower, u_i)
+                        non_target_mass = p[i].sum() - p[i, tgt[i]]
+                        residual_prob *= (
+                            p[i, y[i]] / non_target_mass if non_target_mass > 0.0 else 0.0
+                        )
+                prob = max(0.0, upper - lower) * residual_prob
         else:
             raise ValueError(f"unknown value mode: {value!r}")
         y_probs[y] = prob

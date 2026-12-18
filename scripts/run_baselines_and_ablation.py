@@ -68,10 +68,15 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--gamma", type=float, default=5000.0)
     parser.add_argument(
+        "--include-common-coupling",
+        action="store_true",
+        help="Extend the baseline 2x2 ablation with common coupling under both timing modes.",
+    )
+    parser.add_argument(
         "--ablation-expr",
         type=str,
         default="1.0 if (m1 > 0 and m2 > 0) else 0.25",
-        help="Fixed coupling policy used for both shared-timing ablation cells.",
+        help="Fixed coupling policy used for all shared-timing ablation cells.",
     )
     parser.add_argument("--motif-start", type=int, default=92)
     parser.add_argument("--motif-spacer", type=int, default=9)
@@ -245,6 +250,11 @@ def main() -> None:
         ("shared_qi", "Shared reveal, independent Q_i", "shared", "independent", ablation_policy),
         ("shared_qb", "Shared reveal, joint Q_B", "shared", "joint", ablation_policy),
     ]
+    if args.include_common_coupling:
+        ablation_configs.extend([
+            ("ind_common", "Independent reveals, common coupling", "independent", "common", None),
+            ("shared_common", "Shared reveal, common coupling", "shared", "common", ablation_policy),
+        ])
     for key, label, timing, value, pol in ablation_configs:
         res = run_method_seeds(
             "motif_dfm",
@@ -310,6 +320,7 @@ def main() -> None:
                     "num_samples": args.num_samples,
                     "seeds": args.seeds,
                     "gamma": args.gamma,
+                    "include_common_coupling": args.include_common_coupling,
                     "ablation_policy": ablation_policy.to_dict(),
                 },
                 "manifest": manifest,

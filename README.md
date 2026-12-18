@@ -34,7 +34,7 @@ The sampler can couple **when** motif positions are revealed and **which bases**
 │   ├── module.py                # MaskedDFM PyTorch Lightning module
 │   ├── sampler.py               # Unguided Euler DFM sampler
 │   ├── motif.py                 # MotifSpec, hit rates, outside & spanning k-mer JSD
-│   ├── guided_sampler.py        # Overwrite, clamp, 2x2 joint-jump sampler, exact kernels
+│   ├── guided_sampler.py        # Overwrite, clamp, joint/common coupling, exact kernels
 │   ├── policies.py              # Sandboxed AST policies, constant/hand/searched/LLM loaders
 │   ├── experiment.py            # Multi-seed runner, aggregation, bootstrap CIs
 │   ├── metrics.py               # GC content, k-mer JSD, diversity, memorization
@@ -66,6 +66,18 @@ For a targeted check of the paper's probability path, training loss and joint tr
 ```bash
 python -m pytest -q tests/test_path.py tests/test_guided_sampler.py
 ```
+
+## Common coupling (Appendix A.9)
+
+The main sampler supports `sample_motif_dfm(..., value="common")`: one shared
+uniform threshold coordinates motif target-base choices while preserving the
+guided per-position categorical marginals. It works with both existing timing
+modes and uses the same denoiser-call budget. To extend the original 2x2
+ablation to six cells, add `--include-common-coupling` to
+`scripts/run_baselines_and_ablation.py --mode baselines_and_ablation`.
+See [the implementation and evaluation notes](docs/common_coupling.md) for
+the construction, fallback behavior, guarantees, limitations, and a complete
+validation command. Existing defaults and recorded results are unchanged.
 
 ## Reproducing Experiments
 

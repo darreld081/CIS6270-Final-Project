@@ -188,7 +188,8 @@ def run_method_seeds(
         - ``"unguided"``
         - ``"overwrite"`` (reuses ``precomputed_unguided[seed]`` if supplied)
         - ``"clamp"``
-        - ``"motif_dfm"`` (controlled 2x2 sampler with ``gamma, timing, value, policy``)
+        - ``"motif_dfm"`` (controlled sampler with ``gamma, timing, value, policy``;
+          includes Appendix A.9 ``value="common"``)
     """
     per_run: list[dict[str, Any]] = []
     sequences_by_seed: dict[int, np.ndarray] = {}

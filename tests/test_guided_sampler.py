@@ -47,11 +47,11 @@ class _BiasedDummyDenoiser(nn.Module):
 
 @pytest.mark.parametrize("num_sites", [2, 3])
 @pytest.mark.parametrize("timing", ["independent", "shared"])
-@pytest.mark.parametrize("value", ["independent", "joint"])
+@pytest.mark.parametrize("value", ["independent", "joint", "common"])
 def test_exact_kernel_normalization_marginals_and_first_order_rates(
     num_sites: int, timing: str, value: str
 ):
-    """Appendix A.2: enumerate all 4 timing/value kernels for |B| in {2, 3}."""
+    """Appendices A.2/A.9: enumerate all timing/value kernels for |B| in {2, 3}."""
     rng = np.random.default_rng(10 + num_sites)
     p = rng.dirichlet([2.0, 2.0, 2.0, 2.0], size=num_sites)
     tgt = np.arange(num_sites, dtype=np.int64) % NUM_BASES
@@ -102,6 +102,8 @@ def test_exact_kernel_normalization_marginals_and_first_order_rates(
     tgt_tuple = tuple(int(x) for x in tgt)
     if value == "joint":
         q_block_tgt = (1.0 - w) * r + w
+    elif value == "common":
+        q_block_tgt = min(q_marg[i, tgt[i]] for i in range(num_sites))
     else:
         q_block_tgt = float(np.prod([q_marg[i, tgt[i]] for i in range(num_sites)]))
 
@@ -193,7 +195,7 @@ def test_irreversible_mismatch_and_edge_cases():
 
 
 @pytest.mark.parametrize("timing", ["independent", "shared"])
-@pytest.mark.parametrize("value", ["independent", "joint"])
+@pytest.mark.parametrize("value", ["independent", "joint", "common"])
 def test_pytorch_step_matches_exact_kernel_monte_carlo(timing: str, value: str):
     """Empirical transitions from _motif_step_update must match exact_motif_step_kernel."""
     spec = MotifSpec(half1="A", half2="C", spacer=1, start=1, seq_length=6)
@@ -256,9 +258,9 @@ def test_pytorch_step_matches_exact_kernel_monte_carlo(timing: str, value: str):
 
 
 @pytest.mark.parametrize("timing", ["independent", "shared"])
-@pytest.mark.parametrize("value", ["independent", "joint"])
-def test_full_trajectory_mask_survival_across_all_four_configs(timing: str, value: str):
-    """Empirical mask survival Pr(X_{k,i} = M) = 1 - t_k holds across all 4 modes."""
+@pytest.mark.parametrize("value", ["independent", "joint", "common"])
+def test_full_trajectory_mask_survival_across_all_configs(timing: str, value: str):
+    """Empirical mask survival Pr(X_{k,i} = M) = 1 - t_k holds across all modes."""
     spec = MotifSpec(half1="CTG", half2="GATA", spacer=4, start=6, seq_length=24)
     model = _BiasedDummyDenoiser()
     num_steps = 16
@@ -342,6 +344,112 @@ def test_joint_draw_dominance_and_analytical_hit_rate_on_dummy_denoiser():
     assert motif_hit_rates(joint_4, spec)["hit_rate"] > motif_hit_rates(ind_4, spec)["hit_rate"] + 0.05
 
 
+@pytest.mark.parametrize("gamma", [0.0, 25.0, 20_000.0])
+def test_common_coupling_attains_target_intersection_bound(gamma: float):
+    """At a fixed feasible state, common coupling maximizes all-target probability."""
+    p = np.array([[0.1, 0.2, 0.3, 0.4], [0.4, 0.3, 0.2, 0.1],
+                  [0.2, 0.1, 0.3, 0.4]])
+    tgt = np.array([0, 1, 2])
+    kernels = {
+        value: exact_motif_step_kernel(
+            p, tgt, visible_match=True, gamma=gamma, rho=0.0,
+            d_k=1.0, timing="independent", value=value,
+        )
+        for value in ("independent", "joint", "common")
+    }
+    r = np.prod(p[np.arange(3), tgt])
+    w = gamma * r / (1.0 + gamma * r)
+    u = w + (1.0 - w) * p[np.arange(3), tgt]
+    # Check every subset, including pairs with distinct thresholds.
+    for n in (1, 2, 3):
+        for subset in itertools.combinations(range(3), n):
+            hits = {
+                value: sum(prob for state, prob in kernel.items()
+                           if all(state[i] == tgt[i] for i in subset))
+                for value, kernel in kernels.items()
+            }
+            assert hits["common"] == pytest.approx(min(u[list(subset)]))
+            assert hits["common"] >= hits["joint"] - 1e-12
+            assert hits["joint"] >= hits["independent"] - 1e-12
+
+
+@pytest.mark.parametrize("visible_match", [False, True])
+@pytest.mark.parametrize("d_k", [0.0, 0.35, 1.0])
+@pytest.mark.parametrize("p,tgt", [
+    ([[0.1, 0.2, 0.3, 0.4]], [2]),  # singleton
+    ([[1.0, 0.0, 0.0, 0.0], [0.2, 0.3, 0.1, 0.4]], [0, 1]),
+    ([[0.0, 0.2, 0.3, 0.5], [0.2, 0.3, 0.1, 0.4]], [0, 1]),
+])
+def test_common_kernel_edge_cases(p, tgt, d_k: float, visible_match: bool):
+    p, tgt = np.asarray(p), np.asarray(tgt)
+    common = exact_motif_step_kernel(
+        p, tgt, visible_match=visible_match, gamma=25.0, rho=1.0,
+        d_k=d_k, timing="shared", value="common",
+    )
+    independent = exact_motif_step_kernel(
+        p, tgt, visible_match=visible_match, gamma=25.0, rho=1.0,
+        d_k=d_k, timing="shared", value="independent",
+    )
+    assert sum(common.values()) == pytest.approx(1.0)
+    assert all(prob >= 0.0 for prob in common.values())
+    # These cases are independent in law: at most one stochastic target
+    # indicator, or coupling disabled because completion is impossible.
+    for state in set(common) | set(independent):
+        assert common.get(state, 0.0) == pytest.approx(independent.get(state, 0.0))
+
+
+def test_common_live_step_handles_degenerate_and_infeasible_states():
+    spec = MotifSpec(half1="A", half2="C", spacer=1, start=1, seq_length=6)
+    bs = 12_000
+    x = torch.full((bs, 6), MASK_ID, dtype=torch.long)
+    # Mix feasible states with a deterministic target, visible mismatches,
+    # singleton states, and states with no remaining motif masks.
+    x[3000:6000, 1] = 2
+    x[6000:9000, 1] = 0
+    x[9000:, 1] = 0
+    x[9000:, 3] = 1
+    probs = torch.full((bs, 6, NUM_BASES), 0.25)
+    probs[:, 1] = torch.tensor([1.0, 0.0, 0.0, 0.0])
+    probs[:, 3] = torch.tensor([0.2, 0.3, 0.1, 0.4])
+    kwargs = dict(
+        x=x, probs=probs, t_k=0.5, d_k=1.0, is_final_step=True,
+        motif_pos=torch.tensor(spec.positions), half1_local=torch.tensor([0]),
+        half2_local=torch.tensor([1]), target_ids=torch.tensor(spec.target_ids).long(),
+        gamma=25.0, timing="shared", value="common", policy=constant_policy(1.0),
+    )
+    nxt, info = _motif_step_update(**kwargs, generator=torch.Generator().manual_seed(8))
+    replay, _ = _motif_step_update(**kwargs, generator=torch.Generator().manual_seed(8))
+    assert torch.equal(nxt, replay)
+    assert torch.equal(nxt[x != MASK_ID], x[x != MASK_ID])
+    assert not (nxt == MASK_ID).any()
+    assert not info["rho"][3000:].any()
+    # Mismatched sequences retain the unguided categorical law.
+    empirical = torch.bincount(nxt[3000:6000, 3], minlength=4).double() / 3000
+    torch.testing.assert_close(empirical, probs[0, 3].double(), atol=0.03, rtol=0)
+
+
+def test_common_coupling_preserves_denoiser_budget_with_partial_batch():
+    class CountingDenoiser(_BiasedDummyDenoiser):
+        def __init__(self):
+            super().__init__()
+            self.calls = []
+
+        def forward(self, x, t):
+            self.calls.append(len(x))
+            return super().forward(x, t)
+
+    model = CountingDenoiser()
+    spec = MotifSpec(half1="A", half2="C", spacer=1, start=1, seq_length=6)
+    seqs = sample_motif_dfm(
+        model, num_samples=5, spec=spec, num_steps=4, batch_size=2,
+        gamma=25.0, timing="shared", value="common", seed=0,
+    )
+    assert model.calls == [2] * 8 + [1] * 4
+    assert sum(model.calls) == 5 * 4
+    assert seqs.shape == (5, 6)
+    assert model.training  # sampling restores the caller's mode
+
+
 def test_overwrite_and_clamp_baselines():
     spec = default_tal1_motif()
     rng = np.random.default_rng(0)
@@ -377,6 +485,8 @@ def test_real_checkpoint_smoke_all_samplers():
     for kwargs in [
         dict(timing="independent", value="independent", gamma=500.0),
         dict(timing="shared", value="joint", gamma=500.0, policy=constant_policy(0.8)),
+        dict(timing="independent", value="common", gamma=500.0),
+        dict(timing="shared", value="common", gamma=500.0, policy=constant_policy(0.8)),
     ]:
         seqs, diag = sample_motif_dfm(
             module,
