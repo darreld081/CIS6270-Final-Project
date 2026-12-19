@@ -133,7 +133,10 @@ def run(args):
         study_scope='upstream demonstration target, five published objectives; not the ten-target structural/docking study',
         quirk_preservation=['last guided call is a no-op','jump probability excludes dt','original special-token candidate-index mask retained'])
     path=args.out/'manifest.json'
-    if path.exists() and json.loads(path.read_text())!=configuration:raise ValueError('Run configuration changed')
+    if path.exists() and json.loads(path.read_text())!=configuration:
+        if any((args.out/'tasks').glob('*.json')) or (args.out/'preflight.json').exists():
+            raise ValueError('Run configuration changed after samples or preflight; use a new output directory')
+        path.replace(args.out/f'pre_sampling_manifest_{time.time_ns()}.json')
     save(path,configuration)
     model=load_model(args.assets,args.device);splits,audit=read_splits(args.assets)
     scorer=PropertyScorers(args.assets,args.device,args.score_microbatch)

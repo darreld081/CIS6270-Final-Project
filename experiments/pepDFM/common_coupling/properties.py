@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import OrderedDict
 from pathlib import Path
 from types import SimpleNamespace
+import pickle
 import numpy as np
 import torch
 from torch import nn
@@ -24,13 +25,13 @@ AMINO_ACIDS='LAGVSERTIDPKQNFYMHWC'
 def read_checkpoint(path):
     try:
         return torch.load(path,map_location='cpu',weights_only=True,mmap=True)
-    except Exception as exc:
-        if not isinstance(exc,(RuntimeError,ValueError)) and 'Weights only' not in str(exc):
-            raise
-        # Legacy training metadata contains numpy scalars. These constructors
+    except pickle.UnpicklingError:
+        # Legacy training metadata contains numpy scalars and arrays. These constructors
         # are allowed explicitly; arbitrary pickle execution remains disabled.
         import numpy.core.multiarray
-        allowed=[numpy.core.multiarray.scalar,np.dtype,type(np.dtype('float64')),type(np.dtype('float32'))]
+        allowed=[numpy.core.multiarray.scalar,numpy.core.multiarray._reconstruct,np.ndarray,np.dtype]
+        allowed.extend(type(np.dtype(name)) for name in
+                       ['bool','int8','int16','int32','int64','uint8','uint16','uint32','uint64','float16','float32','float64'])
         with torch.serialization.safe_globals(allowed):
             return torch.load(path,map_location='cpu',weights_only=True,mmap=True)
 

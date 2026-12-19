@@ -44,3 +44,15 @@ def test_property_block_updates_keep_boundaries_and_account_for_scorers():
     assert stats['denoiser_sequence_evaluations']==7*4
     assert stats['position_evaluations']==7*3*2
     assert stats['logical_property_sequence_evaluations']==7*3*2*24*2
+
+
+def test_legacy_property_checkpoint_numpy_metadata_loads_safely(tmp_path):
+    from properties import read_checkpoint
+    path=tmp_path/'legacy.pt'
+    expected=dict(model_state_dict={'weight':torch.arange(4.)},
+                  losses=np.array([.3,.2],dtype=np.float64),epoch=np.int64(4),validation=np.float32(.2))
+    torch.save(expected,path)
+    actual=read_checkpoint(path)
+    torch.testing.assert_close(actual['model_state_dict']['weight'],expected['model_state_dict']['weight'])
+    np.testing.assert_array_equal(actual['losses'],expected['losses'])
+    assert actual['epoch']==expected['epoch']
