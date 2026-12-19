@@ -1,23 +1,9 @@
 {
-  "status": "blocked_on_dataset_and_property_checkpoint_access",
-  "requested_order": "after successful completion and export of the current full DNA suite",
-  "dependency_progress": "runs/common_coupling_full/progress.json",
-  "dependency_export": "runs/common_coupling_full/export_complete.json",
+  "status": "native_running_property_queued",
+  "native_run": "runs/peptide_common_native",
+  "property_run": "runs/peptide_common_properties",
   "scope": [
-    "residue_pair_and_motif_completion",
-    "original_five_property_MOG_DFM_benchmark"
-  ],
-  "dataset_repository": "ChatterjeeLab/MOG-DFM",
-  "repository_access": "GatedRepoError with the machine cached login; no access approval submitted",
-  "available_checkpoint_verified": true,
-  "automatic_launch_installed": false,
-  "missing": [
-    "dataset/tokenized_peptide/train",
-    "dataset/tokenized_peptide/val",
-    "dataset/tokenized_peptide/test",
-    "classifier_ckpt/best_model_half_life.pth",
-    "classifier_ckpt/binding_affinity_unpooled.pt",
-    "remaining official property scorers and dependencies"
-  ],
-  "next_action": "Obtain approved official repository access or user-provided local asset paths, finish the native sampler and property-guided benchmark harness, validate on CPU, then install a launch dependency on DNA completion before any peptide GPU work."
+    "residue_and_motif_completion",
+    "original_five_objective_demo_target_with_matched_block_ablations"
+  ]
 }

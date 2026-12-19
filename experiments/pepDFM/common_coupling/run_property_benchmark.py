@@ -141,6 +141,15 @@ def run(args):
     parity=scorer.check_cached_parity(torch.tensor([splits['val'][0],splits['val'][0]],device=args.device))
     save(args.out/'scorer_parity.json',parity)
     guidance=load_guidance(args.assets);lattice_cache={};started=time.time();results={}
+    # Validate the complete real-model path before committing to the full run.
+    a,counts=generate(model,scorer,guidance,8,2,4,1,'independent',list(range(5)),9001,2,True,lattice_cache)
+    b,_=generate(model,scorer,guidance,8,2,4,1,'common',list(range(5)),9001,2,True,lattice_cache)
+    np.testing.assert_array_equal(a,b)
+    block,_=generate(model,scorer,guidance,8,2,4,2,'common',list(range(5)),9002,2,True,lattice_cache)
+    if not np.isfinite(scorer.score(torch.tensor(block,device=args.device)).cpu().numpy()).all():
+        raise RuntimeError('Non-finite property score during preflight')
+    save(args.out/'preflight.json',dict(status='passed',one_site_coupling_identity=True,
+         matched_denoiser_count=counts['denoiser_sequence_evaluations'],two_site_common_completed=True))
     for plan in plans():
         records=[];score_arrays=[]
         tag=f'{plan["objective_name"]}_L{plan["length"]}_K{plan["steps"]}_{plan["name"]}'
@@ -177,6 +186,22 @@ def run(args):
 
 
 def report(out,results):
+    cohorts={}
+    for key,row in results.items():
+        p=row['plan'];cohorts.setdefault((p['objective_name'],p['length'],p['steps']),[]).append((key,row))
+    pareto={}
+    for cohort in cohorts.values():
+        scores=np.concatenate([r['scores'] for _,r in cohort])
+        indices=cohort[0][1]['plan']['objectives'];active=scores[:,indices]
+        dominated=np.zeros(len(active),dtype=bool)
+        for start in range(0,len(active),64):
+            chunk=active[start:start+64]
+            dominates=(active[None,:,:]>=chunk[:,None,:]).all(-1)&(active[None,:,:]>chunk[:,None,:]).any(-1)
+            dominated[start:start+len(chunk)]=dominates.any(1)
+        offset=0
+        for key,row in cohort:
+            n=len(row['scores']);pareto[key]=float((~dominated[offset:offset+n]).mean());offset+=n
+    save(out/'pareto_fractions.json',pareto)
     lines=['# Five-property MOG-DFM common-coupling benchmark','',
            'Official demonstration target; predicted properties only. No binding or safety assay, structural validation, or ten-target reproduction is claimed.',
            'Complete only when progress.json reports complete. Each full configuration uses 100 samples (4 seed blocks x 25).', '',

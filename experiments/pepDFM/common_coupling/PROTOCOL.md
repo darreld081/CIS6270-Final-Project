@@ -1,9 +1,10 @@
 # Requested peptide follow-up
 
-Status: preparation only; blocked on official dataset and property-checkpoint
-access. No peptide GPU benchmark is launched or scheduled yet. The current DNA
-suite and its exporter are untouched. See `followup_status.json` for the exact
-blocker and `assets_manifest.json` for verified downloaded inputs.
+This document preserves the original study-design notes. The access block is
+resolved, the DNA suite completed, and native peptide runs are active. The
+property suite is queued behind native completion and verified downloads.
+See `README.md` for the implemented protocol and `followup_status.json` for
+current execution status.
 
 The user requested both residue/motif completion and the original PepDFM
 property-guided benchmark, starting after the DNA tests finish. Keep all work
@@ -15,9 +16,8 @@ and its exporter to report success before starting peptide GPU work.
 - Official code: https://github.com/ynuozhang/MOG-DFM at revision
   `f96a8046e3694fba8a6036625b070d9ac640578b`.
 - Dataset and property models: https://huggingface.co/ChatterjeeLab/MOG-DFM.
-  The machine has a saved Hugging Face login, but `auth_check` returns
-  `GatedRepoError`. Anonymous downloads also return HTTP 401. No access request
-  has been submitted on the user's behalf.
+  The user completed the access form, and the current login has approved
+  repository access. Dataset split hashes match the prior reference reports.
 - Public checkpoint mirror: https://huggingface.co/ChatterjeeLab/moPPIt.
   The downloaded PepDFM checkpoint SHA-256 is
   `0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442`,
@@ -106,7 +106,7 @@ bound, zero/one target probabilities, seeded reproducibility, the native path
 formula, and property-update marginals. No real-data or generation-performance
 conclusion follows from these kernel checks.
 
-Remaining work after asset access: finish the native and property-guided run
-harnesses, validate against the pinned upstream samplers, lock the full protocol,
-and install the dependency-gated launch and resumable result export. Do not
-report this future work as already queued or running.
+The run harnesses, dependency-gated controller, and result export are now
+implemented. The property controller verifies shared backbone equality, cached
+head parity, and a real-model preflight before the full property run. Consult
+`README.md` and the recorded execution status for completion claims.
