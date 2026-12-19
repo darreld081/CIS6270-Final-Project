@@ -63,3 +63,11 @@ def test_frozen_peptide_checkpoint_native_modes():
         assert x.shape==(3,10)
         assert ((x>=0)&(x<24)).all()
         assert diag['denoiser_batch_calls']==4
+
+
+def test_native_unguided_supports_no_target_positions():
+    model=Toy()
+    x,diag=sample(model,dict(length=4,positions=[],targets=[]),7,4,method='unguided',seed=3)
+    assert x.shape==(7,6)
+    assert ((x>=0)&(x<24)).all()
+    assert diag['denoiser_sequence_evaluations']==28

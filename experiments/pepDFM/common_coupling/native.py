@@ -97,8 +97,8 @@ def sample(model, spec, n, k, *, gamma=0., value='independent', timing='independ
     if k < 1 or n < 1 or gamma < 0 or value not in ('independent','joint','common') or timing not in ('independent','shared','stratified'):
         raise ValueError('Invalid sampler configuration')
     generator = torch.Generator(device=device).manual_seed(seed)
-    positions = torch.tensor(spec['positions'], device=device)
-    targets = torch.tensor(spec['targets'], device=device)
+    positions = torch.tensor(spec['positions'], device=device, dtype=torch.long)
+    targets = torch.tensor(spec['targets'], device=device, dtype=torch.long)
     m, length = len(positions), spec['length']+2
     grid = [i/k for i in range(k)] + [.999]
     if grid[-2] >= .999:
