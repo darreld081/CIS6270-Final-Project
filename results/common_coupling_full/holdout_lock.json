@@ -1,0 +1,299 @@
+{
+  "checkpoint_hashes": [
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed0/best.ckpt",
+      "sha256": "c792851db32839f6d2b823ca5b226f497583e21493a07788248877ef362751c6"
+    },
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed1/best.ckpt",
+      "sha256": "a9e6a8f3fed49c19b78f2c09cb4c2a51cbb758db357b09a931fd70bcf42193f6"
+    },
+    {
+      "path": "/home/pranshav/Documents/Research/Jojo-DFM/CIS6270-Final-Project/runs/downloaded_checkpoints/base_seed2/best.ckpt",
+      "sha256": "ca225f60984e5d082adc23f6510e48b3f92df4e820d70885dd34e4d13849e3e9"
+    }
+  ],
+  "fixed_cells": [
+    {
+      "name": "unguided",
+      "method": "unguided"
+    },
+    {
+      "name": "overwrite",
+      "method": "overwrite"
+    },
+    {
+      "name": "clamp",
+      "method": "clamp"
+    },
+    {
+      "name": "independent_independent",
+      "method": "motif_dfm",
+      "timing": "independent",
+      "value": "independent",
+      "gamma": 20000.0,
+      "expr": "0.0"
+    },
+    {
+      "name": "independent_joint",
+      "method": "motif_dfm",
+      "timing": "independent",
+      "value": "joint",
+      "gamma": 20000.0,
+      "expr": "0.0"
+    },
+    {
+      "name": "independent_common",
+      "method": "motif_dfm",
+      "timing": "independent",
+      "value": "common",
+      "gamma": 20000.0,
+      "expr": "0.0"
+    },
+    {
+      "name": "shared_independent",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "independent",
+      "gamma": 20000.0,
+      "expr": "1.0 if (m1 > 0 and m2 > 0) else 0.25"
+    },
+    {
+      "name": "shared_joint",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "joint",
+      "gamma": 20000.0,
+      "expr": "1.0 if (m1 > 0 and m2 > 0) else 0.25"
+    },
+    {
+      "name": "shared_common",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "common",
+      "gamma": 20000.0,
+      "expr": "1.0 if (m1 > 0 and m2 > 0) else 0.25"
+    }
+  ],
+  "winners": [
+    {
+      "name": "joint_constant_const_0.57",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "joint",
+      "gamma": 20000.0,
+      "expr": "0.5714",
+      "family": "constant"
+    },
+    {
+      "name": "joint_hand_written_hw_ramp_down",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "joint",
+      "gamma": 20000.0,
+      "expr": "clip(1.0 - 0.8 * t, 0.0, 1.0)",
+      "family": "hand_written"
+    },
+    {
+      "name": "joint_searched_search_6",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "joint",
+      "gamma": 20000.0,
+      "expr": "0.85 if (t >= 0.06 and t <= 0.56) else 0.29",
+      "family": "searched"
+    },
+    {
+      "name": "common_constant_const_1.00",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "common",
+      "gamma": 20000.0,
+      "expr": "1.0",
+      "family": "constant"
+    },
+    {
+      "name": "common_hand_written_hw_both_halves",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "common",
+      "gamma": 20000.0,
+      "expr": "1.0 if (m1 > 0 and m2 > 0) else 0.25",
+      "family": "hand_written"
+    },
+    {
+      "name": "common_searched_search_7",
+      "method": "motif_dfm",
+      "timing": "shared",
+      "value": "common",
+      "gamma": 20000.0,
+      "expr": "clip(0.32 + -0.03 * t + 1.0 * ((m1 + m2) / 7.0), 0.0, 1.0)",
+      "family": "searched"
+    }
+  ],
+  "gamma": 20000,
+  "test_seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "test_samples": 1024,
+  "layouts": [
+    {
+      "half1": "CTG",
+      "half2": "GATA",
+      "spacer": 9,
+      "start": 40,
+      "seq_length": 200
+    },
+    {
+      "half1": "CTG",
+      "half2": "GATA",
+      "spacer": 9,
+      "start": 144,
+      "seq_length": 200
+    },
+    {
+      "half1": "CTG",
+      "half2": "GATA",
+      "spacer": 6,
+      "start": 93,
+      "seq_length": 200
+    },
+    {
+      "half1": "CTG",
+      "half2": "GATA",
+      "spacer": 12,
+      "start": 90,
+      "seq_length": 200
+    }
+  ],
+  "appendix_cells": [
+    {
+      "name": "joint_strength_1",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.0
+    },
+    {
+      "name": "joint_strength_1.15",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.15
+    },
+    {
+      "name": "joint_strength_1.4",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.4
+    },
+    {
+      "name": "joint_strength_2",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 2.0
+    },
+    {
+      "name": "joint_shared",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.0,
+      "advanced_timing": 1,
+      "schedule": 1.0
+    },
+    {
+      "name": "joint_stratified",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.0,
+      "advanced_timing": 2,
+      "schedule": 1.0
+    },
+    {
+      "name": "joint_earlier",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.0,
+      "advanced_timing": 0,
+      "schedule": 0.85
+    },
+    {
+      "name": "joint_later",
+      "advanced": true,
+      "coupling": 0,
+      "strength": 1.0,
+      "advanced_timing": 0,
+      "schedule": 1.2
+    },
+    {
+      "name": "common_strength_1",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.0
+    },
+    {
+      "name": "common_strength_1.15",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.15
+    },
+    {
+      "name": "common_strength_1.4",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.4
+    },
+    {
+      "name": "common_strength_2",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 2.0
+    },
+    {
+      "name": "common_shared",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.0,
+      "advanced_timing": 1,
+      "schedule": 1.0
+    },
+    {
+      "name": "common_stratified",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.0,
+      "advanced_timing": 2,
+      "schedule": 1.0
+    },
+    {
+      "name": "common_earlier",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.0,
+      "advanced_timing": 0,
+      "schedule": 0.85
+    },
+    {
+      "name": "common_later",
+      "advanced": true,
+      "coupling": 1,
+      "strength": 1.0,
+      "advanced_timing": 0,
+      "schedule": 1.2
+    }
+  ],
+  "appendix_test_seeds": [
+    1401,
+    1402
+  ],
+  "appendix_test_samples": 384,
+  "stages": [
+    "ablation",
+    "guidance",
+    "policies",
+    "appendix",
+    "holdout",
+    "transfer",
+    "appendix_holdout"
+  ]
+}

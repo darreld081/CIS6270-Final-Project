@@ -1,0 +1,14 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_memory_bytes": 8184725504,
+  "compute_capability": [
+    8,
+    9
+  ],
+  "cuda_runtime": "12.8",
+  "torch": "2.11.0+cu128",
+  "python": "3.10.12",
+  "platform": "Linux-6.17.9-76061709-generic-x86_64-with-glibc2.35",
+  "benchmark_threads": 2,
+  "batch_size": 64
+}
