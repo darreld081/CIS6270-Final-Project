@@ -27,7 +27,8 @@ def sha(path):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    HfApi().auth_check(repo_id='ChatterjeeLab/MOG-DFM', repo_type='model')
+    if any(not (BUNDLE/name).exists() for name in NAMES):
+        HfApi().auth_check(repo_id='ChatterjeeLab/MOG-DFM', repo_type='model')
     previous = json.loads((ROOT/'experiments/pepDFM/tests/reference_pair_report.json').read_text())['inputs_sha256']
     records = []
     for name in NAMES:
@@ -42,7 +43,8 @@ def main():
                                              cache_dir=str(OUT/'http_cache'))
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     # Avoid a second multi-GB copy on this filesystem.
-                    os.link(Path(cached).resolve(), dest)
+                    if not dest.exists():
+                        os.link(Path(cached).resolve(), dest)
                     break
                 except Exception as exc:
                     print(f'Retry {attempt+1}/8 {name}: {type(exc).__name__}', flush=True)
