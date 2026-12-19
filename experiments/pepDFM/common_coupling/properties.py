@@ -36,6 +36,24 @@ def read_checkpoint(path):
             return torch.load(path,map_location='cpu',weights_only=True,mmap=True)
 
 
+def verify_hidden_backbone(left,right):
+    """Require exact token-embedding weights; unused pooler output is irrelevant.
+
+    Both original property heads explicitly consume last_hidden_state. ESM's
+    optional pooler computes a separate output that never feeds that tensor.
+    """
+    if left.keys()!=right.keys():
+        raise ValueError('Property ESM backbone key sets differ')
+    ignored=[]
+    for key,value in left.items():
+        if not torch.equal(value,right[key]):
+            if key in ('pooler.dense.weight','pooler.dense.bias'):
+                ignored.append(key)
+            else:
+                raise ValueError('Property ESM token-embedding weight differs: '+key)
+    return sorted(ignored)
+
+
 class CachedBackbone(nn.Module):
     def __init__(self,provider):
         super().__init__();self.provider=provider
@@ -60,8 +78,7 @@ class PropertyScorers:
         affinity=affinity_blob['model_state_dict']
         left={k.removeprefix('esm_model.'):v for k,v in half.items() if k.startswith('esm_model.')}
         right={k.removeprefix('esm_model.'):v for k,v in affinity.items() if k.startswith('esm_model.')}
-        if left.keys()!=right.keys() or any(not torch.equal(v,right[k]) for k,v in left.items()):
-            raise ValueError('Property ESM backbones differ: cannot share them without a separate implementation')
+        self.unused_pooler_differences=verify_hidden_backbone(left,right)
         # Read the original ESM architecture configuration, cached during setup.
         config=EsmConfig.from_pretrained(str(self.assets/'esm_config'),local_files_only=True)
         self.backbone=EsmModel(config)
@@ -143,5 +160,7 @@ class PropertyScorers:
         finally:self.uncached=False
         expected=torch.stack([half,affinity],-1).double()
         torch.testing.assert_close(cached[:,-2:],expected,rtol=1e-4,atol=1e-4)
-        self.parity=dict(backbones_tensor_identical=True,maximum_head_difference=float((cached[:,-2:]-expected).abs().max()),tolerance=1e-4)
+        self.parity=dict(token_embedding_backbones_tensor_identical=True,
+                        ignored_unused_pooler_differences=self.unused_pooler_differences,
+                        maximum_head_difference=float((cached[:,-2:]-expected).abs().max()),tolerance=1e-4)
         return self.parity

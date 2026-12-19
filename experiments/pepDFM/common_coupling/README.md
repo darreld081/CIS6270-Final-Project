@@ -77,8 +77,11 @@ Denoiser evaluations, scored positions, logical property evaluations and actual
 ESM evaluations are recorded separately. Multi-position comparisons use equal
 blocks; their scorer budgets differ from the one-site control.
 
-The ESM backbones in the two neural property checkpoints are shared only if
-all their tensors are identical. Original head class bodies are used unchanged;
+The ESM token-embedding backbones in the two neural property checkpoints are
+shared only if all encoder/embedding tensors are identical. Differences in the
+unused `pooler.dense` weights are recorded and allowed: both original heads
+consume only `last_hidden_state`, which does not depend on that separate pooler
+output. Original head class bodies are used unchanged;
 cached and uncached neural scores must agree within 1e-4 before generation.
 The tree scorers use the same frozen ESM mean embeddings and original score
 orientations. Identical sequence scores are cached across arms, so elapsed time

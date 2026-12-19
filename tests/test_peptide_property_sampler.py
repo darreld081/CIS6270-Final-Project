@@ -56,3 +56,13 @@ def test_legacy_property_checkpoint_numpy_metadata_loads_safely(tmp_path):
     torch.testing.assert_close(actual['model_state_dict']['weight'],expected['model_state_dict']['weight'])
     np.testing.assert_array_equal(actual['losses'],expected['losses'])
     assert actual['epoch']==expected['epoch']
+
+
+def test_backbone_verification_allows_only_unused_pooler_differences():
+    from properties import verify_hidden_backbone
+    a={'encoder.weight':torch.ones(2),'pooler.dense.weight':torch.zeros(2)}
+    b={'encoder.weight':torch.ones(2),'pooler.dense.weight':torch.ones(2)}
+    assert verify_hidden_backbone(a,b)==['pooler.dense.weight']
+    b['encoder.weight'][0]=2
+    with pytest.raises(ValueError,match='token-embedding weight differs'):
+        verify_hidden_backbone(a,b)
