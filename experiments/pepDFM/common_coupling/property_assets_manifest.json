@@ -1,0 +1,105 @@
+{
+  "repository": "ChatterjeeLab/MOG-DFM",
+  "revision": "fe115ca03bb2dab2f5aac2f2fbaae56e65c876d6",
+  "files": [
+    {
+      "path": "dataset/tokenized_peptide/train/data-00000-of-00001.arrow",
+      "remote_path": "dataset/tokenized_peptide/train/data-00000-of-00001.arrow",
+      "sha256": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+      "expected_sha256": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+      "bytes": 5793056
+    },
+    {
+      "path": "dataset/tokenized_peptide/train/dataset_info.json",
+      "remote_path": "dataset/tokenized_peptide/train/dataset_info.json",
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null,
+      "bytes": 682
+    },
+    {
+      "path": "dataset/tokenized_peptide/train/state.json",
+      "remote_path": "dataset/tokenized_peptide/train/state.json",
+      "sha256": "232ab263fdc6f4816e3fcedc4956e58db2c06f68850d96e1167c9b03bc4a1c78",
+      "expected_sha256": null,
+      "bytes": 247
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/data-00000-of-00001.arrow",
+      "remote_path": "dataset/tokenized_peptide/val/data-00000-of-00001.arrow",
+      "sha256": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+      "expected_sha256": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+      "bytes": 726824
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/dataset_info.json",
+      "remote_path": "dataset/tokenized_peptide/val/dataset_info.json",
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null,
+      "bytes": 682
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/state.json",
+      "remote_path": "dataset/tokenized_peptide/val/state.json",
+      "sha256": "b132b03d14a14581149cf7f372323054d9f36ba1fb7603f431fd7e9fef769f7d",
+      "expected_sha256": null,
+      "bytes": 247
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/data-00000-of-00001.arrow",
+      "remote_path": "dataset/tokenized_peptide/test/data-00000-of-00001.arrow",
+      "sha256": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503",
+      "expected_sha256": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503",
+      "bytes": 721752
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/dataset_info.json",
+      "remote_path": "dataset/tokenized_peptide/test/dataset_info.json",
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null,
+      "bytes": 682
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/state.json",
+      "remote_path": "dataset/tokenized_peptide/test/state.json",
+      "sha256": "69cf88e179791e64b2553837f5a4867ab1d7099506c30f212f611fa4d826ac00",
+      "expected_sha256": null,
+      "bytes": 247
+    },
+    {
+      "path": "classifier_ckpt/best_model_hemolysis.json",
+      "remote_path": "classifier_ckpt/best_model_hemolysis.json",
+      "sha256": "09b90730272d48f061bf41c79a5ae44f5c977f331d48600c8615852806308be1",
+      "expected_sha256": null,
+      "bytes": 1938117
+    },
+    {
+      "path": "classifier_ckpt/best_model_nonfouling.json",
+      "remote_path": "classifier_ckpt/best_model_nonfouling.json",
+      "sha256": "bc50e344298c5db6f45ba65b09c61f80ee47c8b4b33f7193b068618520c948d1",
+      "expected_sha256": null,
+      "bytes": 2275245
+    },
+    {
+      "path": "classifier_ckpt/best_model_solubility.json",
+      "remote_path": "classifier_ckpt/best_model_solubility.json",
+      "sha256": "948ac245c158aacd51f36cc71f4ee7bbbf3568c92666c637689790a01677fa59",
+      "expected_sha256": null,
+      "bytes": 3698748
+    },
+    {
+      "path": "classifier_ckpt/best_model_half_life.pth",
+      "remote_path": "classifier_ckpt/best_model_half_life_old.pth",
+      "sha256": "f80f1b20e90ba30503804c738aad4b3bb253424ff2e6e8a86c8e13a2fa1669f9",
+      "expected_sha256": "f80f1b20e90ba30503804c738aad4b3bb253424ff2e6e8a86c8e13a2fa1669f9",
+      "bytes": 2623795199
+    },
+    {
+      "path": "classifier_ckpt/binding_affinity_unpooled.pt",
+      "remote_path": "classifier_ckpt/binding_affinity_unpooled.pt",
+      "sha256": "fc28ae9f09b981b07547a773ca2e07f241cb08b3b8aa901e66627ff153f3aa8b",
+      "expected_sha256": "fc28ae9f09b981b07547a773ca2e07f241cb08b3b8aa901e66627ff153f3aa8b",
+      "bytes": 2731670995
+    }
+  ],
+  "status": "complete"
+}

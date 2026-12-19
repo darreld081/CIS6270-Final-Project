@@ -1,8 +1,8 @@
 # PepDFM common coupling
 
-The DNA suite completed before any peptide GPU run. The native peptide study
-is now running; the five-property study runs after native completion and
-verified property downloads. `followup_status.json` records actual orchestration
+The DNA suite completed before any peptide GPU run. The native peptide study completed all 954 runs and exported its results.
+The five-property study is running after verified property downloads and
+real-model parity/preflight checks. `followup_status.json` records actual orchestration
 status. Approved access and dataset downloads replaced the earlier access block.
 
 ## Native residue/motif study
@@ -104,6 +104,11 @@ python3 -u experiments/pepDFM/common_coupling/run_property_benchmark.py \
 - The orchestrator `continue_suite.py` exports native results, waits for the
   property assets, and then starts/exports the property study. It records a
   failure explicitly and never labels partial runs complete.
+
+Legacy-checkpoint compatibility preserves the unused absolute-position table
+under the rotary ESM configuration and permits differences only in the unused
+pooler. Real cached/uncached neural-head parity passed with a maximum absolute
+difference of 1.43e-6 (tolerance 1e-4).
 
 The exact source/data/configuration manifest must match when resuming a run.
 Use a new output directory if the protocol or implementation changes.

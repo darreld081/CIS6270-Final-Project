@@ -66,3 +66,16 @@ def test_backbone_verification_allows_only_unused_pooler_differences():
     b['encoder.weight'][0]=2
     with pytest.raises(ValueError,match='token-embedding weight differs'):
         verify_hidden_backbone(a,b)
+
+
+def test_legacy_position_table_is_preserved_only_for_rotary_models():
+    from properties import preserve_legacy_position_table
+    from types import SimpleNamespace
+    backbone=SimpleNamespace(embeddings=nn.Module(),config=SimpleNamespace(position_embedding_type='rotary',pad_token_id=1))
+    weight=torch.randn(12,8)
+    assert preserve_legacy_position_table(backbone,{'embeddings.position_embeddings.weight':weight})
+    torch.testing.assert_close(backbone.embeddings.position_embeddings.weight,weight)
+    assert not preserve_legacy_position_table(backbone,{'embeddings.position_embeddings.weight':weight})
+    backbone=SimpleNamespace(embeddings=nn.Module(),config=SimpleNamespace(position_embedding_type='absolute',pad_token_id=1))
+    with pytest.raises(ValueError,match='architecture mismatch'):
+        preserve_legacy_position_table(backbone,{'embeddings.position_embeddings.weight':weight})

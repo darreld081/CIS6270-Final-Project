@@ -54,6 +54,18 @@ def verify_hidden_backbone(left,right):
     return sorted(ignored)
 
 
+def preserve_legacy_position_table(backbone,state):
+    """Retain the old, unused absolute table under ESM-2's rotary configuration."""
+    key='embeddings.position_embeddings.weight'
+    if key in state and not hasattr(backbone.embeddings,'position_embeddings'):
+        if backbone.config.position_embedding_type!='rotary':
+            raise ValueError('Unexpected positional-embedding architecture mismatch')
+        backbone.embeddings.position_embeddings=nn.Embedding.from_pretrained(
+            state[key],freeze=True,padding_idx=backbone.config.pad_token_id)
+        return True
+    return False
+
+
 class CachedBackbone(nn.Module):
     def __init__(self,provider):
         super().__init__();self.provider=provider
@@ -82,6 +94,7 @@ class PropertyScorers:
         # Read the original ESM architecture configuration, cached during setup.
         config=EsmConfig.from_pretrained(str(self.assets/'esm_config'),local_files_only=True)
         self.backbone=EsmModel(config)
+        self.legacy_position_table_preserved=preserve_legacy_position_table(self.backbone,left)
         self.backbone.load_state_dict(left,strict=True,assign=True)
         self.backbone=self.backbone.eval().requires_grad_(False).to(device)
         self.binding_hidden=None;self.binding_tokens=None
@@ -162,5 +175,6 @@ class PropertyScorers:
         torch.testing.assert_close(cached[:,-2:],expected,rtol=1e-4,atol=1e-4)
         self.parity=dict(token_embedding_backbones_tensor_identical=True,
                         ignored_unused_pooler_differences=self.unused_pooler_differences,
+                        legacy_unused_position_table_preserved=self.legacy_position_table_preserved,
                         maximum_head_difference=float((cached[:,-2:]-expected).abs().max()),tolerance=1e-4)
         return self.parity

@@ -1,0 +1,86 @@
+{
+  "protocol": "native_peptide_common_v1",
+  "checkpoint_sha256": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+  "model_source_sha256": "8ca98c1ebf1d2b09bd4ce3e98f936b8cde68a8f404446e083155c5564981a685",
+  "source_hashes": {
+    "run_native_benchmark.py": "058a024543b0057b3d039989995484c29282b6ab0aa852cda21a0e2b59c56d08",
+    "native.py": "ecb3f33199f7bdadb81d0f44834f9894334847efc963ab75302e82fc3672c1c8",
+    "kernel.py": "27f64c4d3c6bf52641b7140fa7f5389aa17f5d572b994ff3053940d3383b8226"
+  },
+  "split_audit": {
+    "train": {
+      "records": 13983,
+      "duplicates": 0,
+      "prior_overlap": 0,
+      "eligible": 13983
+    },
+    "val": {
+      "records": 1748,
+      "duplicates": 0,
+      "prior_overlap": 0,
+      "eligible": 1748
+    },
+    "test": {
+      "records": 1748,
+      "duplicates": 0,
+      "prior_overlap": 0,
+      "eligible": 1748
+    }
+  },
+  "canonical": {
+    "name": "motif",
+    "length": 20,
+    "positions": [
+      5,
+      6,
+      13,
+      14
+    ],
+    "targets": [
+      7,
+      15,
+      5,
+      13
+    ],
+    "training_pattern_count": 4
+  },
+  "val_samples": 512,
+  "test_samples": 1024,
+  "val_seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "budgets": [
+    16,
+    32,
+    100
+  ],
+  "gamma_grid": [
+    0,
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000,
+    10000000
+  ],
+  "policy_budget": 8,
+  "device": "cuda",
+  "batch_size": 64,
+  "precision": "float32; float64 coupling",
+  "TF32": false,
+  "torch": "2.11.0+cu128",
+  "quality_selection": {
+    "outside_2mer_js_increase": 0.01,
+    "diversity_drop": 0.02
+  },
+  "source_distribution": "uniform amino-acid IDs 4..23, initial BOS/EOS; all 24 predicted labels retained",
+  "boundary_handling": "native solver updates all sites, including boundary tokens; invalid output explicitly reported"
+}

@@ -1,0 +1,433 @@
+{
+  "spec": {
+    "name": "motif",
+    "length": 20,
+    "positions": [
+      5,
+      6,
+      13,
+      14
+    ],
+    "targets": [
+      7,
+      15,
+      5,
+      13
+    ],
+    "training_pattern_count": 4
+  },
+  "split": "val",
+  "steps": 32,
+  "results": {
+    "unguided": {
+      "cell": {
+        "name": "unguided",
+        "method": "unguided"
+      },
+      "summary": {
+        "num_samples": {
+          "mean": 512.0,
+          "std": 0.0
+        },
+        "reference_size": {
+          "mean": 1748.0,
+          "std": 0.0
+        },
+        "hit_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "valid_fraction": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "residue_only_valid_fraction": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "special_token_fraction": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unique_fraction": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "diversity": {
+          "mean": 0.9393896666666667,
+          "std": 0.00018690728539398947
+        },
+        "memorization_fraction": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "mean_nearest_training_hamming": {
+          "mean": 0.75380859375,
+          "std": 0.0004256737249552152
+        },
+        "all_1mer_js": {
+          "mean": 0.005197856669368921,
+          "std": 0.000430824348615833
+        },
+        "outside_1mer_js": {
+          "mean": 0.005313328001472043,
+          "std": 0.0003690620823762678
+        },
+        "spanning_1mer_js": {
+          "mean": 0.006791526625679069,
+          "std": 0.0015853904265780664
+        },
+        "all_2mer_js": {
+          "mean": 0.019608469997981565,
+          "std": 0.001720550933215315
+        },
+        "outside_2mer_js": {
+          "mean": 0.02437198539374633,
+          "std": 0.0026661872194939894
+        },
+        "spanning_2mer_js": {
+          "mean": 0.04238175937780018,
+          "std": 0.002212836247807272
+        },
+        "all_3mer_js": {
+          "mean": 0.22699019293174608,
+          "std": 0.0014513854667999352
+        },
+        "outside_3mer_js": {
+          "mean": 0.3391326500881897,
+          "std": 0.0013214724270000828
+        },
+        "spanning_3mer_js": {
+          "mean": 0.42786291477200594,
+          "std": 0.004153047691860178
+        },
+        "mean_sequence_entropy_bits": {
+          "mean": 3.3878028615309943,
+          "std": 0.004951103305577673
+        },
+        "seed": {
+          "mean": 1.0,
+          "std": 1.0
+        },
+        "ms_per_seq": {
+          "mean": 1.6990095677081503,
+          "std": 0.0051885445267662355
+        }
+      },
+      "per_run": [
+        {
+          "num_samples": 512,
+          "reference_size": 1748,
+          "hit_rate": 0.0,
+          "site_hit_rates": [
+            0.0390625,
+            0.048828125,
+            0.095703125,
+            0.044921875
+          ],
+          "valid_fraction": 1.0,
+          "residue_only_valid_fraction": 1.0,
+          "special_token_fraction": 0.0,
+          "unique_fraction": 1.0,
+          "diversity": 0.939532,
+          "memorization_fraction": 0.0,
+          "mean_nearest_training_hamming": 0.7542968750000001,
+          "all_1mer_js": 0.004830861645074437,
+          "outside_1mer_js": 0.004893093079867776,
+          "spanning_1mer_js": 0.007288038618788789,
+          "all_2mer_js": 0.01823289033296337,
+          "outside_2mer_js": 0.02279340522196555,
+          "spanning_2mer_js": 0.04232190436468255,
+          "all_3mer_js": 0.22634229778324638,
+          "outside_3mer_js": 0.3402024465555023,
+          "spanning_3mer_js": 0.42783619023094477,
+          "mean_sequence_entropy_bits": 3.389408274159643,
+          "seed": 0,
+          "ms_per_seq": 1.694124800780905,
+          "diagnostics": {
+            "ms_per_seq": 1.694124800780905,
+            "elapsed_seconds": 0.8673918979998234,
+            "denoiser_sequence_evaluations": 16384,
+            "denoiser_batch_calls": 256,
+            "motif_hit_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_w_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "num_samples": 512,
+          "reference_size": 1748,
+          "hit_rate": 0.0,
+          "site_hit_rates": [
+            0.05078125,
+            0.068359375,
+            0.107421875,
+            0.044921875
+          ],
+          "valid_fraction": 1.0,
+          "residue_only_valid_fraction": 1.0,
+          "special_token_fraction": 0.0,
+          "unique_fraction": 1.0,
+          "diversity": 0.939459,
+          "memorization_fraction": 0.0,
+          "mean_nearest_training_hamming": 0.7535156249999999,
+          "all_1mer_js": 0.0050905009393689,
+          "outside_1mer_js": 0.005462136583258991,
+          "spanning_1mer_js": 0.005017305463988044,
+          "all_2mer_js": 0.01905483687570071,
+          "outside_2mer_js": 0.022872254341608833,
+          "spanning_2mer_js": 0.044623915916955595,
+          "all_3mer_js": 0.2259755988814467,
+          "outside_3mer_js": 0.3376554456334908,
+          "spanning_3mer_js": 0.4320292602450121,
+          "mean_sequence_entropy_bits": 3.391752040280656,
+          "seed": 1,
+          "ms_per_seq": 1.7044561621091248,
+          "diagnostics": {
+            "ms_per_seq": 1.7044561621091248,
+            "elapsed_seconds": 0.8726815549998719,
+            "denoiser_sequence_evaluations": 16384,
+            "denoiser_batch_calls": 256,
+            "motif_hit_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_w_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "num_samples": 512,
+          "reference_size": 1748,
+          "hit_rate": 0.0,
+          "site_hit_rates": [
+            0.05859375,
+            0.056640625,
+            0.0625,
+            0.072265625
+          ],
+          "valid_fraction": 1.0,
+          "residue_only_valid_fraction": 1.0,
+          "special_token_fraction": 0.0,
+          "unique_fraction": 1.0,
+          "diversity": 0.939178,
+          "memorization_fraction": 0.0,
+          "mean_nearest_training_hamming": 0.75361328125,
+          "all_1mer_js": 0.0056722074236634275,
+          "outside_1mer_js": 0.005584754341289362,
+          "spanning_1mer_js": 0.008069235794260374,
+          "all_2mer_js": 0.021537682785280614,
+          "outside_2mer_js": 0.027450296617664616,
+          "spanning_2mer_js": 0.0401994578517624,
+          "all_3mer_js": 0.2286526821305452,
+          "outside_3mer_js": 0.3395400580755761,
+          "spanning_3mer_js": 0.423723293840061,
+          "mean_sequence_entropy_bits": 3.382248270152684,
+          "seed": 2,
+          "ms_per_seq": 1.6984477402344211,
+          "diagnostics": {
+            "ms_per_seq": 1.6984477402344211,
+            "elapsed_seconds": 0.8696052430000236,
+            "denoiser_sequence_evaluations": 16384,
+            "denoiser_batch_calls": 256,
+            "motif_hit_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_w_trajectory": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

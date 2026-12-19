@@ -1,0 +1,61 @@
+{
+  "repository": "ChatterjeeLab/MOG-DFM",
+  "revision": "fe115ca03bb2dab2f5aac2f2fbaae56e65c876d6",
+  "access": "approved",
+  "files": [
+    {
+      "path": "dataset/tokenized_peptide/train/data-00000-of-00001.arrow",
+      "size": 5793056,
+      "sha256": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76",
+      "expected_sha256": "c509d2ce81a84515a3d3292d7d0b11ab77662c3ab37b0a5df188e6fd1fa52d76"
+    },
+    {
+      "path": "dataset/tokenized_peptide/train/dataset_info.json",
+      "size": 682,
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null
+    },
+    {
+      "path": "dataset/tokenized_peptide/train/state.json",
+      "size": 247,
+      "sha256": "232ab263fdc6f4816e3fcedc4956e58db2c06f68850d96e1167c9b03bc4a1c78",
+      "expected_sha256": null
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/data-00000-of-00001.arrow",
+      "size": 726824,
+      "sha256": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8",
+      "expected_sha256": "cd67d994788ebe52037fee017da3500617b5d9ab792e5942150e9a8e67e3dcf8"
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/dataset_info.json",
+      "size": 682,
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null
+    },
+    {
+      "path": "dataset/tokenized_peptide/val/state.json",
+      "size": 247,
+      "sha256": "b132b03d14a14581149cf7f372323054d9f36ba1fb7603f431fd7e9fef769f7d",
+      "expected_sha256": null
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/data-00000-of-00001.arrow",
+      "size": 721752,
+      "sha256": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503",
+      "expected_sha256": "43dd36a7d4177f3ea37a8c26995fa562055e68362e9784766f16bbb29382a503"
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/dataset_info.json",
+      "size": 682,
+      "sha256": "59be0a34bb393c65fb0f2bcec36283771ed7f3d753aa4e9c1e5e207e846a3164",
+      "expected_sha256": null
+    },
+    {
+      "path": "dataset/tokenized_peptide/test/state.json",
+      "size": 247,
+      "sha256": "69cf88e179791e64b2553837f5a4867ab1d7099506c30f212f611fa4d826ac00",
+      "expected_sha256": null
+    }
+  ]
+}
