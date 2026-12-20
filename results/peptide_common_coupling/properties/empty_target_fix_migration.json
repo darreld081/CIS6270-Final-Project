@@ -1,0 +1,9 @@
+{
+  "old_native_sha256": "ecb3f33199f7bdadb81d0f44834f9894334847efc963ab75302e82fc3672c1c8",
+  "new_native_sha256": "851897e7884678f9b2d01c0fcb16102fad83d927dd4d37b3a488a5b10f2ed7bc",
+  "retained_seed_runs": 20,
+  "retained_runs_all_use_property_generator": true,
+  "nonempty_target_sampler_bitwise_checks": 9,
+  "change": "Explicit integer dtype for target index tensors; fixes only previously failing empty-target calls",
+  "prior_manifest": "manifest_before_empty_target_fix_1797669785196774388.json"
+}

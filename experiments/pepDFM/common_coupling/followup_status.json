@@ -1,5 +1,5 @@
 {
-  "status": "property_running_native_complete",
+  "status": "complete",
   "native_run": "runs/peptide_common_native",
   "property_run": "runs/peptide_common_properties",
   "scope": [

@@ -1,0 +1,9 @@
+{
+  "token_embedding_backbones_tensor_identical": true,
+  "ignored_unused_pooler_differences": [
+    "pooler.dense.weight"
+  ],
+  "legacy_unused_position_table_preserved": true,
+  "maximum_head_difference": 1.430511474609375e-06,
+  "tolerance": 0.0001
+}

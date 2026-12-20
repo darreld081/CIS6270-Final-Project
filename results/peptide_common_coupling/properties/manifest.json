@@ -1,0 +1,1256 @@
+{
+  "protocol": "five_property_common_blocks_v1",
+  "target_sequence": "GSHMIEPNVISVRLFKRKVGGLGFLVKERVSKPPVIISDLIRGGAAEQSGLIQAGDIILAVNDRPLVDLSYDSALEVLRGIASETHVVLILRGPEGFTTHLETTFTGDGTPKTIRVTQPLGPPTKAV",
+  "classifier_source_sha256": "b07e6cc63735465319358de9c5c6ababf14afb537ed73dfaecfdeb07c1399724",
+  "esm_config_hashes": {
+    "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+    "config.json": "539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b",
+    "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "property_names": [
+    "anti_hemolysis",
+    "nonfouling",
+    "solubility",
+    "log10_half_life",
+    "affinity"
+  ],
+  "source_hashes": {
+    "properties.py": "926a0d25ea8ebfeda2a8984c96dabbd406f749f65b46bcb9c4288d006d4f80a1",
+    "run_property_benchmark.py": "760f669a215c1cf1d8c1bbb388cc220515a5849666b4a280092014d41efc8fd1",
+    "native.py": "851897e7884678f9b2d01c0fcb16102fad83d927dd4d37b3a488a5b10f2ed7bc",
+    "kernel.py": "27f64c4d3c6bf52641b7140fa7f5389aa17f5d572b994ff3053940d3383b8226"
+  },
+  "checkpoint_hashes": {
+    "best_model_half_life.pth": "f80f1b20e90ba30503804c738aad4b3bb253424ff2e6e8a86c8e13a2fa1669f9",
+    "binding_affinity_unpooled.pt": "fc28ae9f09b981b07547a773ca2e07f241cb08b3b8aa901e66627ff153f3aa8b",
+    "best_model_hemolysis.json": "09b90730272d48f061bf41c79a5ae44f5c977f331d48600c8615852806308be1",
+    "best_model_solubility.json": "948ac245c158aacd51f36cc71f4ee7bbbf3568c92666c637689790a01677fa59",
+    "best_model_nonfouling.json": "bc50e344298c5db6f45ba65b09c61f80ee47c8b4b33f7193b068618520c948d1"
+  },
+  "native_checkpoint_sha256": "0b7040a7f28bc7a96fa99a809b001236d5215ec520aa42d8a5a704adcd9aa442",
+  "guidance_source_sha256": "7256572cbc93c290e6a2466c6c46c9869d0922019a2b729a7e593f5643cb96ce",
+  "plans": [
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 8,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "name": "native_unguided",
+      "block": 0,
+      "coupling": "independent",
+      "hypercone": true
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "name": "native_unguided",
+      "block": 0,
+      "coupling": "independent",
+      "hypercone": true
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 16,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "name": "native_unguided",
+      "block": 0,
+      "coupling": "independent",
+      "hypercone": true
+    },
+    {
+      "length": 12,
+      "steps": 16,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 16,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 16,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 16,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 16,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 32,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 32,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 32,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 32,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 32,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "all_five",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_anti_hemolysis",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_anti_hemolysis",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_anti_hemolysis",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_anti_hemolysis",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_anti_hemolysis",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0
+      ],
+      "objective_name": "only_anti_hemolysis",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0
+      ],
+      "objective_name": "only_anti_hemolysis",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0
+      ],
+      "objective_name": "only_anti_hemolysis",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0
+      ],
+      "objective_name": "only_anti_hemolysis",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0
+      ],
+      "objective_name": "only_anti_hemolysis",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_nonfouling",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_nonfouling",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_nonfouling",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_nonfouling",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "without_nonfouling",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1
+      ],
+      "objective_name": "only_nonfouling",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1
+      ],
+      "objective_name": "only_nonfouling",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1
+      ],
+      "objective_name": "only_nonfouling",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1
+      ],
+      "objective_name": "only_nonfouling",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        1
+      ],
+      "objective_name": "only_nonfouling",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "objective_name": "without_solubility",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "objective_name": "without_solubility",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "objective_name": "without_solubility",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "objective_name": "without_solubility",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "objective_name": "without_solubility",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        2
+      ],
+      "objective_name": "only_solubility",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        2
+      ],
+      "objective_name": "only_solubility",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        2
+      ],
+      "objective_name": "only_solubility",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        2
+      ],
+      "objective_name": "only_solubility",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        2
+      ],
+      "objective_name": "only_solubility",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "objective_name": "without_log10_half_life",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "objective_name": "without_log10_half_life",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "objective_name": "without_log10_half_life",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "objective_name": "without_log10_half_life",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "objective_name": "without_log10_half_life",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        3
+      ],
+      "objective_name": "only_log10_half_life",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        3
+      ],
+      "objective_name": "only_log10_half_life",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        3
+      ],
+      "objective_name": "only_log10_half_life",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        3
+      ],
+      "objective_name": "only_log10_half_life",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        3
+      ],
+      "objective_name": "only_log10_half_life",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objective_name": "without_affinity",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objective_name": "without_affinity",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objective_name": "without_affinity",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objective_name": "without_affinity",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "objective_name": "without_affinity",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        4
+      ],
+      "objective_name": "only_affinity",
+      "hypercone": true,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        4
+      ],
+      "objective_name": "only_affinity",
+      "hypercone": true,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        4
+      ],
+      "objective_name": "only_affinity",
+      "hypercone": true,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        4
+      ],
+      "objective_name": "only_affinity",
+      "hypercone": true,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        4
+      ],
+      "objective_name": "only_affinity",
+      "hypercone": true,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "no_hypercone",
+      "hypercone": false,
+      "name": "original_one_site",
+      "block": 1,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "no_hypercone",
+      "hypercone": false,
+      "name": "block2_independent",
+      "block": 2,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "no_hypercone",
+      "hypercone": false,
+      "name": "block2_common",
+      "block": 2,
+      "coupling": "common"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "no_hypercone",
+      "hypercone": false,
+      "name": "block4_independent",
+      "block": 4,
+      "coupling": "independent"
+    },
+    {
+      "length": 12,
+      "steps": 100,
+      "objectives": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective_name": "no_hypercone",
+      "hypercone": false,
+      "name": "block4_common",
+      "block": 4,
+      "coupling": "common"
+    }
+  ],
+  "seeds": [
+    2501,
+    2502,
+    2503,
+    2504
+  ],
+  "samples_per_seed": 25,
+  "batch_size": 5,
+  "score_microbatch": 32,
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "TF32": false,
+  "study_scope": "upstream demonstration target, five published objectives; not the ten-target structural/docking study",
+  "quirk_preservation": [
+    "last guided call is a no-op",
+    "jump probability excludes dt",
+    "original special-token candidate-index mask retained"
+  ]
+}
